@@ -159,6 +159,7 @@ Newly deployed, never previously crawlable (from the pending build):
 | Check | Result |
 |---|---|
 | `npx tsc --noEmit` | clean, no output |
+| `npm test` | 191 + 24 assertions, 0 failures |
 | `npm run audit` | 656/656 PASS, 0 FAIL |
 | `npm run build` | 639 pages prerendered |
 | Prerender SEO audit | passed — 640 HTML files, 336 sitemap URLs, canonical and indexation checks |
@@ -172,10 +173,34 @@ Newly deployed, never previously crawlable (from the pending build):
 
 ## 7. Deployment status
 
-Deployed on 27 November 2026 by pushing `main` to
-`https://github.com/luckycungwa/calculate-daily`, which triggers the Vercel
-build defined in `vercel.json`. Post-deploy verification is recorded in
-section 9.
+Deployed on 27 November 2026. Commit `e6f83d3`, pushed to
+`https://github.com/luckycungwa/calculate-daily` on `main`, which triggers the
+Vercel build defined in `vercel.json`.
+
+The remote had moved ahead of the local clone: 7 commits, including PR #5
+(`seo/growth-recovery-nov-2026`), which had already upgraded the ratio
+calculator into a multi-mode tool with its own component and tests. That work
+was integrated, not overwritten. The ratio page now carries the concurrent
+branch's simplify/compare/divide modes and this batch's ratio table, with the
+conflicting FAQ and metadata resolved in favour of the newer tool.
+
+### Post-deploy verification (27 November 2026)
+
+| Check | Result |
+|---|---|
+| Live sitemap | 336 URLs (was 326) |
+| `/calculators/south-africa-paye-calculator` | 200 |
+| `/calculators/south-africa-uif-calculator` | 200 |
+| `/calculators/south-africa-transfer-duty-calculator` | 200 |
+| `/calculators/south-africa-cost-to-company-calculator` | 200 |
+| `/calculators/south-africa-retirement-lump-sum-tax-calculator` | 200 |
+| `/calculators/eskom-tariff-calculator` | 200 |
+| `/widgets` | 200 |
+| Rendered tables on the 7 rebuilt pages | confirmed in production HTML |
+| Rendered titles (changed pages) | 62–69 characters, all ≤70 |
+
+The IndexNow workflow (`indexnow.yml`) runs after production deploys and
+submits the live sitemap. It could not be confirmed from this environment.
 
 ## 8. Remaining risks
 
