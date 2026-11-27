@@ -201,13 +201,30 @@ export const ConfigCalculator: React.FC<ConfigCalculatorProps> = ({ name, slug, 
                 const errorId = `config-${name}-${field.id}-error`;
                 const describedBy = error ? errorId : undefined;
                 return (
-                <div key={field.id} className="space-y-1.5">
+                <div key={field.id} className={`space-y-1.5 ${field.type === 'select' ? 'sm:col-span-2' : ''}`}>
                   <div className="flex justify-between items-center">
                     <Label htmlFor={`config-${name}-${field.id}`}>{field.label}</Label>
                     {(field.unit || field.suffix) && (
                       <span className="text-xs text-zinc-400 font-mono">{field.unit || field.suffix}</span>
                     )}
                   </div>
+                  {field.type === 'select' && field.options ? (
+                    <select
+                      id={`config-${name}-${field.id}`}
+                      value={formValues[field.id] ?? field.defaultValue}
+                      onChange={(e) => commitValue(field.id, Number(e.target.value))}
+                      aria-describedby={describedBy}
+                      className={`flex h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-xs text-foreground shadow-xs transition-[border-color,box-shadow] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/25 focus-visible:border-ring dark:bg-zinc-900 dark:text-zinc-50 ${
+                        error ? 'border-red-500 focus-visible:ring-red-500' : ''
+                      }`}
+                    >
+                      {field.options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
                   <div className="relative">
                     {field.prefix && (
                       <span className="absolute left-3 top-2 text-xs font-mono font-bold text-zinc-400">
@@ -234,6 +251,7 @@ export const ConfigCalculator: React.FC<ConfigCalculatorProps> = ({ name, slug, 
                       </span>
                     )}
                   </div>
+                  )}
                   {error && (
                     <p id={errorId} role="alert" className="text-xs text-red-600 dark:text-red-400">
                       {field.label}: {error}

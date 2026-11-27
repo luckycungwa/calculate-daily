@@ -140,6 +140,7 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({ slug, onSaveHist
             content={entry.content}
             currentSlug={entry.slug}
             converter={converterPair}
+            updatedAt={entry.seo?.updatedAt}
           />
         </>
       ) : loading ? (

@@ -30,6 +30,7 @@ const LOADERS: Record<PageRouteName, () => Promise<AnyPage>> = {
   terms: async () => (await import('../pages/TermsPage')).TermsPage,
   disclaimer: async () => (await import('../pages/DisclaimerPage')).DisclaimerPage,
   contact: async () => (await import('../pages/ContactPage')).ContactPage,
+  widgets: async () => (await import('../pages/WidgetsPage')).WidgetsPage,
   guides: async () => (await import('../pages/GuideListingPage')).GuideListingPage,
   guide: async () => (await import('../pages/GuideDetailPage')).GuideDetailPage,
 };
@@ -53,6 +54,7 @@ export const PAGE_SOURCES: Record<PageRouteName, string> = {
   terms: 'src/pages/TermsPage.tsx',
   disclaimer: 'src/pages/DisclaimerPage.tsx',
   contact: 'src/pages/ContactPage.tsx',
+  widgets: 'src/pages/WidgetsPage.tsx',
   guides: 'src/pages/GuideListingPage.tsx',
   guide: 'src/pages/GuideDetailPage.tsx',
 };

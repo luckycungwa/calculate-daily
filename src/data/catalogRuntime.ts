@@ -40,6 +40,8 @@ const CHUNK_LOADERS: Record<CatalogChunkId, () => Promise<void>> = {
   science: async () => register((await import('./catalog/science')).SCIENCE_CALCULATORS),
   foodAndAuto: async () => register((await import('./catalog/foodAndAuto')).FOOD_AND_AUTO_CALCULATORS),
   sportsAndHome: async () => register((await import('./catalog/sportsAndHome')).SPORTS_AND_HOME_CALCULATORS),
+  southAfrica: async () => register((await import('./catalog/southAfrica')).SOUTH_AFRICA_CALCULATORS),
+  percentIntents: async () => register((await import('./catalog/percentIntents')).PERCENT_INTENT_CALCULATORS),
   ai: async () => register((await import('./catalog/ai')).AI_CALCULATORS),
 };
 

@@ -9,6 +9,7 @@ import {
   GitBranch,
   Info,
   FileText,
+  Table2,
 } from 'lucide-react';
 import { ToolContent } from '../../types';
 import { getCalculatorLink } from '../../data/catalogLinks';
@@ -16,15 +17,23 @@ import { getIcon } from './iconMap';
 import { Link } from '../../lib/router';
 import { Card, CardContent } from '../ui/card';
 import { ConversionReference } from './ConversionReference';
+import { ReviewByline } from './ReviewByline';
 
 interface ToolInfoSectionProps {
   content: ToolContent;
   currentSlug: string;
   /** Present on unit converter pages: the unit pair the tool opens with. */
   converter?: { unitGroup: string; from: string; to: string };
+  /** ISO date of the last real content change, shown in the review byline. */
+  updatedAt?: string;
 }
 
-export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({ content, currentSlug, converter }) => {
+export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
+  content,
+  currentSlug,
+  converter,
+  updatedAt,
+}) => {
   const related = (content.related || [])
     .map((slug) => {
       const link = getCalculatorLink(slug);
@@ -39,6 +48,8 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({ content, curre
 
   return (
     <div className="space-y-5">
+      <ReviewByline updatedAt={updatedAt} />
+
       <Card>
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center gap-2 text-primary dark:text-primary-tint">
@@ -72,6 +83,57 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({ content, curre
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{content.example}</p>
         </CardContent>
       </Card>
+
+      {content.tables?.map((table, tIdx) => (
+        <Card key={`table-${tIdx}`}>
+          <CardContent className="p-6 space-y-4">
+            <div className="flex items-center gap-2 text-primary dark:text-primary-tint">
+              <Table2 className="w-4 h-4" />
+              <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">{table.caption}</h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                    {table.columns.map((col, idx) => (
+                      <th
+                        key={idx}
+                        scope="col"
+                        className={`py-2 text-[11px] font-mono uppercase tracking-wider text-zinc-500 ${
+                          idx === 0 ? 'pr-4 text-left' : 'pl-3 text-right'
+                        }`}
+                      >
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="border-b border-zinc-100 dark:border-zinc-800/60">
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={
+                            cIdx === 0
+                              ? 'py-2 pr-4 text-zinc-900 dark:text-zinc-100'
+                              : 'py-2 pl-3 text-right font-mono font-bold text-zinc-900 dark:text-zinc-100'
+                          }
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {table.note && (
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">{table.note}</p>
+            )}
+          </CardContent>
+        </Card>
+      ))}
 
       {content.formulas && content.formulas.length > 0 && (
         <Card>

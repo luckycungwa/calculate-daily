@@ -3082,7 +3082,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
           a: 'That is a common starting point, but the best size depends on net metering, export rates, battery economics, and budget. In some tariffs, offsetting evening load with a battery is worth more than adding panels that export at a low rate. Model the tariff, not just the kWh.',
         },
       ],
-      related: ['electricity-cost-calculator', 'generator-size-calculator', 'btu-calculator'],
+      related: ['electricity-cost-calculator', 'generator-size-calculator', 'btu-calculator', 'eskom-tariff-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.84, updatedAt: '2026-10-26' },
   },

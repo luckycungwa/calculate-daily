@@ -25,6 +25,8 @@ import { SCIENCE_CALCULATORS } from '../src/data/catalog/science';
 import { FOOD_AND_AUTO_CALCULATORS } from '../src/data/catalog/foodAndAuto';
 import { SPORTS_AND_HOME_CALCULATORS } from '../src/data/catalog/sportsAndHome';
 import { AI_CALCULATORS } from '../src/data/catalog/ai';
+import { SOUTH_AFRICA_CALCULATORS } from '../src/data/catalog/southAfrica';
+import { PERCENT_INTENT_CALCULATORS } from '../src/data/catalog/percentIntents';
 
 export const CATALOG_SOURCES = [
   ['math', MATH_CALCULATORS],
@@ -40,6 +42,8 @@ export const CATALOG_SOURCES = [
   ['science', SCIENCE_CALCULATORS],
   ['foodAndAuto', FOOD_AND_AUTO_CALCULATORS],
   ['sportsAndHome', SPORTS_AND_HOME_CALCULATORS],
+  ['southAfrica', SOUTH_AFRICA_CALCULATORS],
+  ['percentIntents', PERCENT_INTENT_CALCULATORS],
   ['ai', AI_CALCULATORS],
 ] as const;
 
@@ -57,6 +61,8 @@ export const CHUNK_IDS: CatalogChunkId[] = [
   'science',
   'foodAndAuto',
   'sportsAndHome',
+  'southAfrica',
+  'percentIntents',
   'ai',
 ];
 

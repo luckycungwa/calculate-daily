@@ -856,10 +856,28 @@ export const FOOD_AND_AUTO_CALCULATORS: CalculatorMeta[] = [
           q: 'Can I use this for a flight or a boat trip?',
           a: 'Yes, as long as the distance and speed use the same units. It assumes a constant speed over the whole distance, so it will be approximate for anything affected by wind, current, or intermediate stops.',
         },
+        {
+          q: 'How long does it take to drive 100 km?',
+          a: 'At a steady 100 km/h it takes exactly one hour. At 80 km/h it takes 1 hour 15 minutes, at 60 km/h 1 hour 40 minutes, and at 40 km/h 2 hours 30 minutes. Real roads add time for traffic, junctions, and stops, so treat these as a floor rather than a promise.',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Journey time at common average speeds',
+          columns: ['Average speed', '10 km', '25 km', '50 km', '100 km', '200 km'],
+          rows: [
+            ['40 km/h', '15 min', '37 min 30 s', '1 h 15', '2 h 30', '5 h 00'],
+            ['60 km/h', '10 min', '25 min', '50 min', '1 h 40', '3 h 20'],
+            ['80 km/h', '7 min 30 s', '18 min 45 s', '37 min 30 s', '1 h 15', '2 h 30'],
+            ['100 km/h', '6 min', '15 min', '30 min', '1 h 00', '2 h 00'],
+            ['120 km/h', '5 min', '12 min 30 s', '25 min', '50 min', '1 h 40'],
+          ],
+          note: 'Time = distance / speed, with the result converted to hours and minutes. These are averages: a 100 km motorway trip at a 100 km/h average still includes the slower sections at each end, so the arrival estimate needs a margin.',
+        },
       ],
       related: ['running-pace-calculator', 'fuel-cost-calculator', 'speed-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-17', title: 'Speed, Distance & Time Calculator | Solve Any One', description: 'Calculate speed, distance or travel time from the other two values. Includes the formula, worked examples and common speed units.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-27', title: 'Speed, Distance & Time Calculator | Solve Any One', description: 'Solve for speed, distance, or time: enter two values and the third is calculated, shown as clock time and pace. Includes a journey-time table at common speeds.' },
   },
   {
     id: 'ev-charging-cost',
@@ -1048,7 +1066,7 @@ export const FOOD_AND_AUTO_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['fuel-cost-calculator', 'gas-mileage-calculator', 'ev-charging-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.88, updatedAt: '2026-11-13', title: 'Trip Cost Calculator - Fuel, Tolls & Per Person', description: 'Budget a whole trip: fuel, tolls, parking, lodging, and food, then split the total per person and per mile. Includes a worked example.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.88, updatedAt: '2026-11-13', title: 'Trip Cost Calculator - Fuel & Per Person', description: 'Budget a whole trip: fuel, tolls, parking, lodging, and food, then split the total per person and per mile. Includes a worked example.' },
   },
   {
     id: 'brine',

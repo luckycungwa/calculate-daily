@@ -15,10 +15,24 @@ export type CalculatorCategory =
   | 'misc'
   | 'all';
 
+/**
+ * One choice in a `select` field. The value is a number so that `formulaCode`
+ * keeps receiving numbers for every field and never has to branch on strings.
+ */
+export interface ConfigFieldOption {
+  label: string;
+  value: number;
+}
+
 export interface ConfigField {
   id: string;
   label: string;
-  type: 'number';
+  type: 'number' | 'select';
+  /**
+   * Required when `type` is `'select'`: the choices offered.
+   * `defaultValue` must match one of the option values.
+   */
+  options?: ConfigFieldOption[];
   defaultValue: number;
   min?: number;
   max?: number;
@@ -104,11 +118,36 @@ export interface ResultExplanation {
   explanation: string;
 }
 
+/**
+ * A reference table of real figures - tax bands, tariff rates, worked values.
+ *
+ * This exists because a data table is the one part of a page a template cannot
+ * manufacture: either the numbers are specific and true, or the table is empty
+ * padding. Pages without one read as interchangeable however many words they
+ * carry, so tables are the preferred way to make a page worth its own URL.
+ *
+ * Values are pre-formatted strings rather than numbers. They are published
+ * figures and calculated results together, formatted for reading ("R17,820",
+ * "355.56 c"), and a shared number formatter would imply a common provenance
+ * the rows do not have.
+ */
+export interface ContentTable {
+  /** Section heading. Should say what the table contains, not just repeat the tool name. */
+  caption: string;
+  /** Column headers. The first column is the row label and is left-aligned. */
+  columns: string[];
+  /** One array of cells per row, in `columns` order. */
+  rows: string[][];
+  /** Effective date, source, or the assumptions the figures rest on. */
+  note?: string;
+}
+
 export interface ToolContent {
   intro: string;
   howItWorks: string;
   example: string;
   faqs: FaqItem[];
+  tables?: ContentTable[];
   related?: string[];
   sources?: FormulaSource[];
   formulas?: FormulaSource[];

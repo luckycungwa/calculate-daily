@@ -280,7 +280,7 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
       reviewStatus: 'reviewed',
       priority: 0.8,
       updatedAt: '2026-11-13',
-      title: 'Length Converter - Metres, Feet, Inches & Miles',
+      title: 'Length Converter - Metres, Feet & Miles',
       description: 'Convert length between millimetres, metres, centimetres, inches, feet, yards and miles, with the exact factors and a conversion table.',
     },
   },
@@ -440,7 +440,9 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-11-14',
+      title: 'Area Converter - m2, ft2, Acres & Hectares',
+      description: 'Convert an area between square metres, square feet, acres, hectares and square kilometres, with the exact factors and a conversion table.',
     },
   },
   {
@@ -1188,7 +1190,7 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['stone-to-pounds-calculator', 'weight-converter', 'bmi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-13', title: 'Pounds to Stone - 1 lb = 0.157473 st', description: 'Convert pounds to stone with the exact factor: 1 lb = 0.157473 st. Includes a conversion table and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Pounds to Stone Converter - Stones & Pounds', description: 'Convert pounds to stone and split the result into whole stones plus pounds, as the UK actually writes it: 1 lb = 0.157473 st.' },
   },
   {
     id: 'mb-gb',

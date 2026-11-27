@@ -12,6 +12,7 @@ import { CalculatorRenderer } from '../components/calculators/CalculatorRenderer
 import { usePageMeta } from '../lib/seo';
 import { useToast } from '../components/ui/toast';
 import { getIcon } from '../components/common/iconMap';
+import { ReviewByline } from '../components/common/ReviewByline';
 
 interface GuideDetailPageProps {
   slug: string;
@@ -129,6 +130,8 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ slug }) => {
           </Button>
         </div>
       </header>
+
+      <ReviewByline updatedAt={guide.seo?.updatedAt ?? guide.publishedAt} />
 
       <div className="prose prose-zinc dark:prose-invert max-w-none">
         <p className="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed">

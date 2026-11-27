@@ -1,6 +1,6 @@
 import React from 'react';
 import { Table2 } from 'lucide-react';
-import { UNIT_GROUPS } from '../../data/unitGroups';
+import { UNIT_GROUPS, type UnitDef } from '../../data/unitGroups';
 import { Card, CardContent } from '../ui/card';
 
 interface ConversionReferenceProps {
@@ -10,14 +10,35 @@ interface ConversionReferenceProps {
 }
 
 /**
- * A short unit label for the table and the quick answer ("kg", "ft", "C").
+ * A short unit label for the table and the quick answer ("kg", "ft", "fl oz").
  * The full label from the unit group reads badly inside a table cell.
+ *
+ * The symbol is taken from the parentheses, which is right for "Fluid Ounce
+ * (fl oz)" but wrong for "Cup (US)" and "Month (30 days)": those parentheses
+ * hold a region and a definition, not a symbol. Reading them as symbols
+ * produced "1 US = 0.499999 US" on the pints page. Units whose parentheses are
+ * not symbols therefore declare `short` themselves, and that always wins.
  */
-function shortLabel(label: string): string {
-  const match = label.match(/\(([^)]+)\)/);
-  if (match) return match[1].replace(/\s+/g, '');
-  const first = label.split(/[\s(/]/)[0];
-  return first;
+function baseLabel(unit: UnitDef): string {
+  if (unit.short) return unit.short;
+  const match = unit.label.match(/\(([^)]+)\)/);
+  if (match) return match[1].trim();
+  return unit.label.split(/[\s(/]/)[0];
+}
+
+/**
+ * The label for a specific quantity: "1 day", "30 days". A symbol never takes
+ * a plural ("2 kg", not "2 kgs"), so only a spelled-out unit does.
+ */
+function shortLabel(unit: UnitDef, count = 1): string {
+  const base = baseLabel(unit);
+  if (Math.abs(count) === 1) return base;
+  return unit.shortPlural ?? base;
+}
+
+/** Plural form, for column headers and prose where no single quantity is named. */
+function pluralLabel(unit: UnitDef): string {
+  return unit.shortPlural ?? baseLabel(unit);
 }
 
 /**
@@ -27,9 +48,9 @@ function shortLabel(label: string): string {
  */
 const COMMON_VALUES: Record<string, number[]> = {
   // Length
-  m: [1, 2, 3, 5, 10, 20, 25, 50, 100, 200, 500, 1000],
-  ft: [1, 2, 3, 6, 10, 20, 50, 100, 200, 500, 1000, 5280],
-  in: [1, 2, 3, 4, 6, 12, 24, 36, 48, 60, 72],
+  m: [1, 1.5, 1.6, 1.7, 1.75, 1.8, 1.9, 2, 2.5, 3, 5, 10, 20, 50, 100, 200, 500, 1000],
+  ft: [1, 1.5, 2, 3, 4, 5, 5.5, 5.75, 6, 6.25, 6.5, 6.75, 7, 10, 20, 50, 100, 500, 1000],
+  in: [1, 2, 3, 4, 6, 12, 18, 24, 36, 48, 60, 72],
   cm: [1, 2, 3, 5, 10, 30, 50, 100, 150, 200],
   mi: [1, 2, 5, 10, 20, 26.2, 50, 100, 200, 500],
   km: [1, 5, 10, 21.1, 42.2, 50, 100, 200, 500],
@@ -37,7 +58,7 @@ const COMMON_VALUES: Record<string, number[]> = {
   mm: [1, 5, 10, 50, 100, 500],
   // Weight
   kg: [1, 2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200],
-  lb: [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 100, 150, 200],
+  lb: [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 100, 120, 150, 180, 200],
   oz: [1, 2, 4, 8, 12, 16, 32, 64],
   g: [1, 5, 10, 20, 50, 100, 250, 500, 1000],
   mg: [1, 10, 100, 500, 1000],
@@ -82,6 +103,15 @@ const COMMON_VALUES: Record<string, number[]> = {
   bar: [1, 2, 5, 10, 20, 50, 100],
   kpa: [1, 5, 10, 20, 50, 100, 200, 500],
   mmhg: [1, 10, 20, 50, 100, 200, 500],
+  // Time
+  ms: [1, 10, 100, 500, 1000, 5000],
+  s: [1, 10, 30, 60, 120, 300, 600, 1800, 3600],
+  min: [1, 5, 10, 15, 20, 30, 45, 60, 90, 120],
+  hr: [1, 2, 4, 6, 8, 10, 12, 24, 36, 48, 72],
+  day: [1, 2, 3, 5, 7, 10, 14, 21, 30, 60, 90, 180, 365],
+  week: [1, 2, 4, 6, 8, 12, 16, 26, 52],
+  month: [1, 2, 3, 4, 6, 9, 12, 18, 24, 36],
+  year: [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50],
 };
 
 /**
@@ -129,10 +159,12 @@ export const ConversionReference: React.FC<ConversionReferenceProps> = ({ unitGr
     return Number.isFinite(out) ? out : NaN;
   };
 
-  const fromShort = shortLabel(fromUnit.label);
-  const toShort = shortLabel(toUnit.label);
   const one = convert(1);
   const oneReverse = convertReverse(1);
+  const fromShort = shortLabel(fromUnit, 1);
+  const toShort = shortLabel(toUnit, one);
+  const fromPlural = pluralLabel(fromUnit);
+  const toPlural = pluralLabel(toUnit);
   const values = COMMON_VALUES[fromUnit.value] ?? [1, 2, 5, 10, 20, 50, 100];
 
   return (
@@ -147,8 +179,8 @@ export const ConversionReference: React.FC<ConversionReferenceProps> = ({ unitGr
             1 {fromShort} = {formatValue(one)} {toShort}
           </p>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Multiply {fromShort} by {formatValue(one)} to get {toShort}, and multiply {toShort} by{' '}
-            {formatValue(oneReverse)} to get back to {fromShort}. The table below runs the same factor over the
+            Multiply {fromPlural} by {formatValue(one)} to get {toPlural}, and multiply {toPlural} by{' '}
+            {formatValue(oneReverse)} to get back to {fromPlural}. The table below runs the same factor over the
             values people look up most often.
           </p>
         </CardContent>
@@ -159,7 +191,7 @@ export const ConversionReference: React.FC<ConversionReferenceProps> = ({ unitGr
           <div className="flex items-center gap-2 text-primary dark:text-primary-tint">
             <Table2 className="w-4 h-4" />
             <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
-              Common {fromShort} to {toShort} Conversions
+              Common {fromPlural} to {toPlural} conversions
             </h2>
           </div>
           <div className="overflow-x-auto">
@@ -167,10 +199,10 @@ export const ConversionReference: React.FC<ConversionReferenceProps> = ({ unitGr
               <thead>
                 <tr className="border-b border-zinc-200 dark:border-zinc-800 text-left">
                   <th className="py-2 pr-4 text-[11px] font-mono uppercase tracking-wider text-zinc-500">
-                    {fromShort}
+                    {fromPlural}
                   </th>
                   <th className="py-2 text-[11px] font-mono uppercase tracking-wider text-zinc-500">
-                    {toShort}
+                    {toPlural}
                   </th>
                 </tr>
               </thead>

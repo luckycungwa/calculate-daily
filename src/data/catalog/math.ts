@@ -50,6 +50,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         },
       ],
       workflowLinks: [
+        { slug: 'percent-of-number-calculator', step: 'Go straight to "what is X% of Y" with its own formula.' },
+        { slug: 'percent-change-calculator', step: 'Compare a before and after value.' },
+        { slug: 'percent-difference-calculator', step: 'Compare two values with no starting point.' },
         { slug: 'discount-sales-tax-calculator', step: 'Apply your percentage savings to an actual purchase.' },
         { slug: 'fraction-to-percent-calculator', step: 'Convert the same relationship from fraction to percent form.' },
       ],
@@ -58,13 +61,16 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'How do I calculate a percentage increase?', a: 'Subtract the original value from the new value, divide by the original value, and multiply by 100. A rise from 80 to 100 is a 25% increase.' },
         { q: 'Can this calculator work with negative deltas?', a: 'Yes. When the final value is lower than the initial value, the calculator reports a negative percentage, shown as a decrease.' },
       ],
-      related: ['fraction-to-percent-calculator', 'markup-margin-calculator', 'discount-sales-tax-calculator'],
+      related: ['percent-of-number-calculator', 'percent-change-calculator', 'percent-difference-calculator', 'fraction-to-percent-calculator', 'markup-margin-calculator', 'discount-sales-tax-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-14',
+      title: 'Percentage Calculator - All Percentage Problems',
+      description:
+        'The all-in-one percentage calculator: percent of a number, percent change, and what percent one value is of another, with the formula for each.',
     },
   },
   {
@@ -194,16 +200,32 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'How do I simplify a ratio?', a: 'Enter the two terms and choose Simplify a ratio. The calculator divides both terms by their greatest common divisor. Decimal terms are supported up to six decimal places.' },
         { q: 'How do I compare two ratios?', a: 'Choose Compare two ratios and enter A, B, C and D. The calculator compares A × D with B × C to tell you whether the ratios are equivalent or which is larger.' },
         { q: 'How do I divide an amount in a ratio?', a: 'Choose Divide a total in a ratio, enter the two ratio terms and the total. Each share is calculated as the total multiplied by its term and divided by the sum of both terms.' },
+        { q: 'What is the difference between a ratio and a proportion?', a: 'A ratio compares two quantities, such as 2:5. A proportion says two ratios are equal, such as 2:5 = 8:20. Simplify and compare work on ratios; solve and scale work on proportions.' }
       ],
-      related: ['percentage-calculator', 'recipe-scaling-calculator', 'fraction-to-percent-calculator'],
+      tables: [
+        {
+          caption: 'Common ratios written as a fraction, a decimal, and a percentage',
+          columns: ['Ratio', 'Fraction', 'Decimal', 'Percentage'],
+          rows: [
+            ['1:2', '1/2', '0.5', '50%'],
+            ['1:3', '1/3', '0.333', '33.3%'],
+            ['2:3', '2/3', '0.667', '66.7%'],
+            ['3:4', '3/4', '0.75', '75%'],
+            ['4:5', '4/5', '0.8', '80%'],
+            ['5:8', '5/8', '0.625', '62.5%'],
+          ],
+          note: 'Each row divides the first term by the second (1:2 means one part to two parts, so the first part is half the second). Reading a ratio this way is what lets you compare a 3:4 mix against a 4:5 one instead of guessing which is stronger.',
+        },
+      ],
+      related: ['percentage-calculator', 'recipe-scaling-calculator', 'fraction-to-percent-calculator', 'aspect-ratio-calculator', 'coffee-ratio-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-17',
-      title: 'Ratio Calculator | Simplify, Compare & Solve Proportions',
-      description: 'Simplify ratios, solve missing proportion terms, scale values, compare two ratios and divide totals proportionally. Includes formulas and worked examples.',
+      updatedAt: '2026-11-27',
+      title: 'Ratio Calculator | Simplify & Solve Proportions',
+      description: 'Simplify ratios, solve missing proportion terms, scale values, compare two ratios and divide totals proportionally, with formulas, worked examples and a ratio table.',
     },
   },
   {
@@ -1826,10 +1848,26 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is the difference between volume and surface area?', a: 'Volume measures the three-dimensional space inside a solid and uses cubic units. Surface area measures the total area of its outside faces or curved surface and uses square units.' },
         { q: 'Can I mix centimetres and metres for dimensions?', a: 'No. Convert every dimension to the same linear unit first. The result is displayed in the selected unit cubed.' },
         { q: 'Does this estimate gravel, concrete, or material needed?', a: 'No. It calculates ideal geometric volume only. Construction estimates may require shape-specific adjustments, depth, compaction, waste, and product coverage.' },
+        { q: 'What if my shape is not on the list?', a: 'Split it into shapes that are. An L-shaped room is two prisms, a capsule is a cylinder plus two half-spheres, and a frustum (a cone with the top cut off) is a whole cone minus the missing tip.' }
       ],
-      related: ['scientific-calculator', 'graphing-calculator'],
+      tables: [
+        {
+          caption: 'Each solid worked through with real dimensions',
+          columns: ['Solid', 'Formula', 'Dimensions used', 'Volume'],
+          rows: [
+            ['Cube', 'V = s³', 's = 5 cm', '125 cm³'],
+            ['Rectangular prism', 'V = lwh', '5 x 4 x 3 cm', '60 cm³'],
+            ['Sphere', 'V = 4πr³ / 3', 'r = 3 cm', '113.10 cm³'],
+            ['Cylinder', 'V = πr²h', 'r = 2, h = 5 cm', '62.83 cm³'],
+            ['Cone', 'V = πr²h / 3', 'r = 2, h = 5 cm', '20.94 cm³'],
+            ['Square pyramid', 'V = a²h / 3', 'a = 4, h = 6 cm', '32 cm³'],
+          ],
+          note: 'Each row is evaluated with the same formula the calculator uses, at the dimensions shown. A cone is exactly one third of the cylinder with the same radius and height, which is why its row is 62.83 / 3.',
+        },
+      ],
+      related: ['room-volume-calculator', 'volume-converter', 'density-calculator', 'aquarium-volume-calculator', 'scientific-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-13', title: 'Volume Calculator - Cube, Sphere & Cylinder', description: 'Find the volume of a cube, rectangular prism, sphere, cylinder, or cone from the dimensions you enter, with the formula for each shape shown.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-27', title: 'Volume Calculator - Cube, Sphere & Cylinder', description: 'Find the volume of a cube, rectangular prism, sphere, cylinder, cone, or pyramid from the dimensions you enter, with the formula and a worked example for each.' },
   },
   {
     id: 'density',
@@ -2053,7 +2091,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['standard-deviation-calculator', 'z-score-calculator', 'sample-size-calculator', 'mean-median-mode-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Confidence Interval Calculator - 95% CI', description: 'Build a confidence interval for a population mean from a sample mean, standard deviation and sample size, with the critical value shown.' },
   },
   {
     id: 'sample-size',
@@ -2534,7 +2572,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['combinations-permutations-calculator', 'percentage-calculator', 'z-score-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Probability Calculator - Odds & Percentage', description: 'Turn favourable and total outcomes into a probability, a decimal, and odds in favour, with the formula and the complement worked out.' },
   },
   {
     id: 'normal-distribution',

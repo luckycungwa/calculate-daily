@@ -1154,7 +1154,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['css-clamp-calculator', 'pixels-per-inch-calculator', 'contrast-ratio-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.78, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.78, updatedAt: '2026-11-14', title: 'REM to PX Converter - Root Font Size Formula', description: 'Convert rem to pixels and back at any root font size, with the rem basis shown: 1 rem equals the root font size in pixels.' },
   },
   {
     id: 'video-file-size',

@@ -816,7 +816,7 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
           a: 'Your nominal pay rises but your purchasing power falls. That is still useful information for a negotiation: the real value of the role, and the market rate for it, are stronger arguments than the inflation figure alone.',
         },
       ],
-      related: ['inflation-calculator', 'take-home-pay-calculator', 'salary-to-hourly-calculator'],
+      related: ['inflation-calculator', 'take-home-pay-calculator', 'salary-to-hourly-calculator', 'south-africa-cost-to-company-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-13', title: 'Salary Increase Calculator - Raise & Inflation', description: 'See what a raise is worth per month and per year, and what it is worth after inflation once you account for the cost of living.' },
   },

@@ -81,7 +81,9 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-10-26',
+      updatedAt: '2026-11-14',
+      title: 'Work Hours Calculator - Shift Hours & Breaks',
+      description: 'Turn a start time, an end time and an unpaid break into the hours you actually worked, in decimal hours and in minutes, overnight shifts included.',
     },
   },
   {
@@ -307,7 +309,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['age-calculator', 'days-until-calculator', 'days-to-weeks-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Date Difference Calculator - Days Between Dates', description: 'Count the days between two dates four ways: total days, weeks and days, years months and days, and the working days between them.' },
   },
   {
     id: 'days-until',
@@ -399,7 +401,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['time-zone-converter', 'weekly-hours-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Time Adder - Add Hours and Minutes', description: 'Add two or three blocks of hours and minutes and get the total in hours and minutes, with the carry from minutes to hours shown.' },
   },
   {
     id: 'timezone-converter',
@@ -542,14 +544,36 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { slug: 'weekly-hours-calculator', step: 'Add up the hours across a working week.' }
       ],
       faqs: [
+        { q: 'How many hours is 20 minutes?', a: '20 minutes is 0.33 hours, or one third of an hour (20 / 60 = 0.3333). As whole hours and minutes it is 0 hours 20 minutes. 30 minutes is 0.5 hours, 45 minutes is 0.75 hours, and 90 minutes is 1 hour 30 minutes.' },
         { q: 'How do I convert 90 minutes?', a: '90 / 60 = 1 hour with 30 minutes remaining.' },
         { q: 'Can I use this for decimal hours?', a: 'Yes. Divide minutes by 60 to get decimal hours. 90 minutes = 1.5 hours.' },
         { q: 'Does it round up or down?', a: 'It rounds down to complete hours and reports the rest as minutes, so 119 minutes is 1 hour 59 minutes, not 2 hours.' },
         { q: 'What is this useful for?', a: 'Payroll calculations, time tracking, project management, and scheduling.' }
       ],
-      related: ['seconds-to-time-calculator', 'weekly-hours-calculator'],
+      tables: [
+        {
+          caption: 'Minutes converted to hours, minutes, and decimal hours',
+          columns: ['Minutes', 'Hours and minutes', 'Decimal hours'],
+          rows: [
+            ['5', '0 h 05 min', '0.083'],
+            ['10', '0 h 10 min', '0.167'],
+            ['15', '0 h 15 min', '0.250'],
+            ['20', '0 h 20 min', '0.333'],
+            ['30', '0 h 30 min', '0.500'],
+            ['45', '0 h 45 min', '0.750'],
+            ['60', '1 h 00 min', '1.000'],
+            ['75', '1 h 15 min', '1.250'],
+            ['90', '1 h 30 min', '1.500'],
+            ['120', '2 h 00 min', '2.000'],
+            ['150', '2 h 30 min', '2.500'],
+            ['180', '3 h 00 min', '3.000'],
+          ],
+          note: 'Decimal hours are minutes divided by 60 and are what payroll systems expect. The two right-hand columns describe the same duration, so a timesheet reading 2.5 and a clock reading 2 h 30 min agree.',
+        },
+      ],
+      related: ['seconds-to-time-calculator', 'weekly-hours-calculator', 'hours-to-minutes-calculator', 'decimal-hours-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-13', title: 'Minutes to Hours Converter - 60 min = 1 hr', description: 'Convert minutes to hours, decimal hours, and seconds: 60 minutes equals 1 hour. Includes a conversion table and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-27', title: 'Minutes to Hours Converter - 60 min = 1 hr', description: 'Convert minutes to hours and decimals: 20 minutes is 0.33 hours, 60 minutes is 1 hour, 90 minutes is 1.5 hours. Table and worked examples included.' },
   },
   {
     id: 'hours-until',

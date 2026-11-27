@@ -156,6 +156,8 @@ export default function App() {
         return <Page />;
       case 'contact':
         return <Page />;
+      case 'widgets':
+        return <Page />;
       case 'guides':
         return <Page />;
       case 'guide':

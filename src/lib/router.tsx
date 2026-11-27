@@ -12,6 +12,7 @@ export type Route =
   | { name: 'terms' }
   | { name: 'disclaimer' }
   | { name: 'contact' }
+  | { name: 'widgets' }
   | { name: 'guides' }
   | { name: 'guide'; slug: string }
   | { name: 'not-found' };
@@ -46,6 +47,8 @@ export function parsePath(path: string): Route {
   if (segments.length === 1 && segments[0] === 'terms') return { name: 'terms' };
   if (segments.length === 1 && segments[0] === 'disclaimer') return { name: 'disclaimer' };
   if (segments.length === 1 && segments[0] === 'contact') return { name: 'contact' };
+
+  if (segments.length === 1 && segments[0] === 'widgets') return { name: 'widgets' };
 
   if (segments[0] === 'guides') {
     if (segments.length === 1) return { name: 'guides' };

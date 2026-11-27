@@ -116,7 +116,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'Should I choose a 15 or 30 year term?', a: 'A 15-year term has a higher monthly payment but far less total interest. Compare both in the tool to see the trade-off in dollars.' },
         { q: 'Does the estimate include PMI?', a: 'Yes. Enter your annual PMI in the optional section. It is typically required when your down payment is under 20%.' },
       ],
-      related: ['refinance-calculator', 'amortization-schedule-calculator', 'mortgage-affordability-calculator', 'rent-vs-buy-calculator', 'closing-cost-calculator', 'down-payment-savings-calculator', 'home-equity-calculator'],
+      related: ['refinance-calculator', 'amortization-schedule-calculator', 'mortgage-affordability-calculator', 'rent-vs-buy-calculator', 'closing-cost-calculator', 'down-payment-savings-calculator', 'home-equity-calculator', 'south-africa-transfer-duty-calculator'],
     },
     seo: {
       status: 'index',
@@ -372,7 +372,9 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.8,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-14',
+      title: 'Down Payment Savings Calculator - Daily Pace',
+      description: 'Turn a down payment target into the daily, weekly and monthly deposit that reaches it on time, with the target date and the amount saved so far.',
     },
   },
   {
@@ -724,7 +726,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'Is this gross or net income?', a: 'The calculator reports gross income before taxes and deductions. Net pay depends on your tax bracket and withholdings.' },
         { q: 'How do I convert an annual salary to hourly?', a: 'Divide the annual salary by the hours worked per year. $52,000 / 2,080 equals $25 per hour.' },
       ],
-      related: ['roi-calculator', 'markup-margin-calculator', 'emergency-fund-calculator'],
+      related: ['roi-calculator', 'markup-margin-calculator', 'emergency-fund-calculator', 'south-africa-cost-to-company-calculator'],
     },
     seo: {
       status: 'index',
@@ -962,13 +964,15 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'What counts as essential expenses?', a: 'Housing, utilities, groceries, insurance, transport, and minimum debt payments. Discretionary spending is usually excluded.' },
         { q: 'Where should I keep the fund?', a: 'In a high-yield savings account that is liquid and separate from everyday spending, so it is never accidentally touched.' },
       ],
-      related: ['compound-interest-calculator', 'credit-card-interest-calculator'],
+      related: ['compound-interest-calculator', 'credit-card-interest-calculator', 'south-africa-uif-calculator', 'south-africa-retirement-lump-sum-tax-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-14',
+      title: 'Emergency Fund Calculator - Months of Expenses',
+      description: 'Size the cash cushion for a job loss or a surprise bill from your monthly expenses and the months you want covered, with a weekly savings pace.',
     },
   },
   {
@@ -1011,8 +1015,24 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is a good loan-to-value ratio?', a: 'Lenders prefer LTV below 80%. Above that, private mortgage insurance is typically required and refinancing options narrow.' },
         { q: 'How is home equity used?', a: 'Equity can back home-improvement loans, HELOCs, cash-out refinancing, or a bigger down payment on a future home.' },
         { q: 'Does the calculator know my home value?', a: 'No. The current value is your best estimate, based on recent sales in your area, an appraisal, or an automated valuation.' },
+        { q: 'Why can equity exist with nothing to borrow against it?', a: 'A HELOC needs unused room under a lender cap, not equity as such. At 80% combined loan-to-value, a mortgage already at 80% leaves zero borrowing capacity even though the owner has real equity. That gap is the most common surprise on this page.' }
       ],
-      related: ['mortgage-calculator', 'loan-payment-calculator', 'refinance-calculator'],
+      tables: [
+        {
+          caption: 'Equity, LTV, and HELOC room at an 80% combined LTV cap',
+          columns: ['Home value', 'Mortgage balance', 'Equity', 'LTV', 'HELOC capacity'],
+          rows: [
+            ['$300,000', '$240,000', '$60,000', '80.0%', '$0'],
+            ['$300,000', '$180,000', '$120,000', '60.0%', '$60,000'],
+            ['$450,000', '$280,000', '$170,000', '62.2%', '$80,000'],
+            ['$450,000', '$405,000', '$45,000', '90.0%', '$0'],
+            ['$600,000', '$300,000', '$300,000', '50.0%', '$180,000'],
+            ['$600,000', '$480,000', '$120,000', '80.0%', '$0'],
+          ],
+          note: 'Computed from this calculator\u2019s own formula: capacity = MAX(0, 80% of value - balance). Lenders set their own caps, and some use 90% on a first lien but 80% combined. The two middle rows are the point: identical home, very different borrowing power.',
+        },
+      ],
+      related: ['mortgage-calculator', 'loan-payment-calculator', 'refinance-calculator', 'south-africa-transfer-duty-calculator'],
       workflowLinks: [
         { slug: 'mortgage-calculator', step: 'Model your payment and remaining balance over time.' },
         { slug: 'refinance-calculator', step: 'See if tapping equity via a refi makes sense.' },
@@ -1169,7 +1189,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['compound-interest-calculator', 'inflation-adjusted-return', 'retirement-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-14', title: 'Present Value Calculator - Discount Rate Formula', description: 'Discount a future amount back to today with the discounting formula, the discount rate and the number of periods, and a worked example.' },
   },
   {
     id: 'cagr',
@@ -1303,11 +1323,24 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'Is a negative net worth bad?', a: 'Not necessarily. Many young adults have negative net worth due to student loans. The trend over time matters most.' },
         { q: 'How often should I calculate net worth?', a: 'Monthly or quarterly. Tracking the trend reveals whether your financial situation is improving.' },
-        { q: 'Should I include my home in net worth?', a: 'Yes. Your home is an asset. Include its current market value, not the purchase price.' }
+        { q: 'Should I include my home in net worth?', a: 'Yes. Your home is an asset. Include its current market value, not the purchase price.' },
+        { q: 'What does net worth leave out?', a: 'Future tax on retirement accounts, the cost of selling a home, and the value of a pension you cannot cash in. It is a balance-sheet snapshot, not a liquidation estimate, so treat it as a trend line rather than a price tag.' }
       ],
-      related: ['debt-to-income-calculator', 'investment-roi-calculator', 'retirement-calculator'],
+      tables: [
+        {
+          caption: 'Three illustrative balance sheets, and what they hide',
+          columns: ['Household', 'Assets', 'Liabilities', 'Net worth', 'Debt as % of assets'],
+          rows: [
+            ['Renter, early career', '$22,000', '$41,000', '-$19,000', '186%'],
+            ['Homeowner, mid career', '$620,000', '$380,000', '$240,000', '61%'],
+            ['Homeowner, near retirement', '$1,450,000', '$120,000', '$1,330,000', '8%'],
+          ],
+          note: 'Illustrative figures, not survey averages. Net worth = assets - liabilities; debt ratio = liabilities / assets. The first household is not failing: a large student loan against a small savings balance produces negative net worth for years, and paying it down moves the number faster than saving does.',
+        },
+      ],
+      related: ['debt-to-income-calculator', 'investment-roi-calculator', 'retirement-calculator', 'south-africa-retirement-lump-sum-tax-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-21' },
   },
   {
     id: 'credit-card-payoff',
@@ -1383,7 +1416,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     content: {
       intro: 'The Loan Affordability Calculator estimates the maximum loan amount you can comfortably handle based on your income, existing debts, and desired monthly payment. It helps you set realistic borrowing limits before applying.',
       howItWorks: 'Based on your monthly payment capacity and interest rate, the calculator determines the maximum principal you can borrow. Most financial advisors recommend keeping total debt payments under 36% of gross income.',
-      example: 'With $6,000 monthly income, $1,800 existing debt, and wanting to keep DTI at 36%, you can afford about $360/month for a new loan, giving you roughly $20,000 at 7% for 5 years.',
+      example: 'With $6,000 monthly income, $1,800 existing debt, and wanting to keep DTI at 36%, you can afford about $360/month for a new loan, giving you roughly $18,200 at 7% over 5 years.',
       formulas: [{ label: 'Loan Amount', expression: 'Max Loan = payment x [(1+r)^n - 1] / [r(1+r)^n]' }],
       resultExplanations: [
         { resultLabel: 'Max Monthly Payment', explanation: 'The most you should spend on a new loan each month, keeping DTI at 36%.' },
@@ -1396,11 +1429,25 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'What is the 36% rule?', a: 'Financial advisors recommend keeping total monthly debt payments below 36% of gross income for healthy finances.' },
         { q: 'Can I borrow more than this?', a: 'Some lenders allow DTI up to 43-50%, but stretching your budget increases financial risk.' },
-        { q: 'Does this include all debt?', a: 'Yes, include rent, car loans, student loans, credit cards, and any other recurring debt obligations.' }
+        { q: 'Does this include all debt?', a: 'Yes, include rent, car loans, student loans, credit cards, and any other recurring debt obligations.' },
+        { q: 'Why is the maximum loan lower than a lender quoted?', a: 'Lenders publish their own DTI ceilings, some as high as 43-50%, and they may exclude items you included. This page holds to 36%, so it reports the amount that leaves room for savings and rate changes rather than the largest number anyone will approve.' }
+      ],
+      tables: [
+        {
+          caption: 'Maximum loan by income and existing debt at a 36% DTI cap',
+          columns: ['Gross monthly income', 'No existing debt', '$600 existing debt', '$1,800 existing debt'],
+          rows: [
+            ['$4,000', '$72,700', '$42,400', '$0'],
+            ['$6,000', '$109,100', '$78,800', '$18,200'],
+            ['$8,000', '$145,400', '$115,100', '$54,500'],
+            ['$12,000', '$218,100', '$187,800', '$127,300'],
+          ],
+          note: 'Assumes 7% over 5 years (60 monthly payments) and that all existing debt already counts toward the 36% cap. Rounded to the nearest $100. Every figure halves or doubles if you change the term, so read the table as a shape rather than a limit.',
+        },
       ],
       related: ['debt-to-income-calculator', 'mortgage-calculator', 'loan-payment-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-21' },
   },
   {
     id: 'inflation-adjusted',
@@ -1437,11 +1484,26 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'Why does inflation matter for returns?', a: 'Inflation erodes purchasing power. A 5% return with 5% inflation means zero real growth.' },
         { q: 'What is a good real return?', a: 'Historically, the S&P 500 averages about 7% nominal, giving roughly 4-5% real return after inflation.' },
-        { q: 'Can real returns be negative?', a: 'Yes. If inflation exceeds your nominal return, you are losing purchasing power even if the account balance grows.' }
+        { q: 'Can real returns be negative?', a: 'Yes. If inflation exceeds your nominal return, you are losing purchasing power even if the account balance grows.' },
+        { q: 'What does a real return not tell you?', a: 'It says nothing about risk, fees, or tax. A 4% real return before fees is not 4% in your pocket, and two investments with the same real return can carry very different chances of a bad decade.' }
+      ],
+      tables: [
+        {
+          caption: 'Real return for any mix of nominal return and inflation',
+          columns: ['Nominal return', '1% inflation', '2% inflation', '3% inflation', '4% inflation', '5% inflation'],
+          rows: [
+            ['4%', '2.97%', '1.96%', '0.97%', '0.00%', '-0.95%'],
+            ['6%', '4.95%', '3.92%', '2.91%', '1.92%', '0.95%'],
+            ['8%', '6.93%', '5.88%', '4.85%', '3.85%', '2.86%'],
+            ['10%', '8.91%', '7.84%', '6.80%', '5.77%', '4.76%'],
+            ['12%', '10.89%', '9.80%', '8.74%', '7.69%', '6.67%'],
+          ],
+          note: 'Real return = (nominal return - inflation) / (1 + inflation), the Fisher relation as this calculator applies it. The row that reads 0.00% is the trap: the account still grew 4%, and the holder still lost ground.',
+        },
       ],
       related: ['compound-interest-calculator', 'cagr-calculator', 'investment-roi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-21' },
   },
   {
     id: 'debt-consolidation',
@@ -1470,7 +1532,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     content: {
       intro: 'The Debt Consolidation Calculator compares your current debt payments with a consolidated loan to show potential savings in interest and payoff time. It helps you decide if combining multiple debts into one payment makes financial sense.',
       howItWorks: 'Enter each debt with its balance, interest rate, and monthly payment. Then enter the proposed consolidation loan terms. The calculator compares total interest paid under both scenarios.',
-      example: 'Three credit cards totaling $12,000 at rates of 18%, 22%, and 15% with combined payments of $500/month cost $3,200 in interest. A consolidation loan at 9% for 36 months costs $1,720 in interest, saving $1,480.',
+      example: '$12,000 at an 18% average APR with $500 a month clears in 30 months and costs about $3,000 in interest. The same balance on a 9% loan at $400 a month costs about $2,000 over 35 months: $1,000 less interest, but five extra months of payments. The lower payment is the reason to check both columns, not the interest figure alone.',
       formulas: [{ label: 'Savings', expression: 'Savings = Current Interest - Consolidation Interest' }],
       resultExplanations: [
         { resultLabel: 'Current Total Interest', explanation: 'How much interest you pay keeping your current debt structure.' },
@@ -1483,11 +1545,26 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'Should I consolidate my debt?', a: 'If the new rate is lower and you can pay it off faster, consolidation saves money. Watch for origination fees.' },
         { q: 'Does consolidation hurt my credit?', a: 'Initially it may lower your score slightly, but consistent on-time payments on the new loan help your score over time.' },
-        { q: 'What debts can I consolidate?', a: 'Credit cards, personal loans, medical bills, and some student loans. Secured debts like mortgages are typically not consolidated.' }
+        { q: 'What debts can I consolidate?', a: 'Credit cards, personal loans, medical bills, and some student loans. Secured debts like mortgages are typically not consolidated.' },
+        { q: 'Why does a lower payment sometimes cost more?', a: 'Because interest accrues on the balance for longer. Stretching $12,000 over a longer term at a lower rate can beat the old arrangement, or lose to it, depending on which moves further: the rate or the length. The table below shows both.' }
+      ],
+      tables: [
+        {
+          caption: 'Same $12,000 balance, same $400 payment, different rates',
+          columns: ['APR', 'Months to clear', 'Total paid', 'Interest paid'],
+          rows: [
+            ['9%', '35', '$14,000', '$2,000'],
+            ['15%', '38', '$15,200', '$3,200'],
+            ['18%', '41', '$16,400', '$4,400'],
+            ['22%', '44', '$17,600', '$5,600'],
+            ['26%', '49', '$19,600', '$7,600'],
+          ],
+          note: 'Balance and payment held constant so only the rate changes; months rounded up to the next full payment. At a fixed payment, moving from 26% to 9% saves $5,600 and 14 months. The rate is doing the work here, not the consolidation itself.',
+        },
       ],
       related: ['credit-card-payoff-calculator', 'budget-calculator', 'loan-payment-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-21' },
   },
   {
     id: 'retirement',
@@ -1530,7 +1607,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is the 4% rule?', a: 'The rule says you can safely withdraw 4% of your portfolio annually in retirement without running out of money over 30 years.' },
         { q: 'Should I include Social Security?', a: 'Yes, but do not rely on it fully. Treat it as supplemental income, not your primary retirement funding source.' }
       ],
-      related: ['compound-interest-calculator', 'inflation-adjusted-return', 'net-worth-calculator'],
+      related: ['compound-interest-calculator', 'inflation-adjusted-return', 'net-worth-calculator', 'south-africa-retirement-lump-sum-tax-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-08-22' },
   },
@@ -1574,7 +1651,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'Should I count minimum payments as needs?', a: 'Yes. Minimum debt payments are obligations and belong in the needs category. Extra payments come from the savings bucket.' },
         { q: 'How do I track my spending?', a: 'Use a spreadsheet, bank app, or budgeting app to categorize transactions. Review weekly until habits form.' }
       ],
-      related: ['net-worth-calculator', 'credit-card-payoff-calculator', 'retirement-calculator'],
+      related: ['net-worth-calculator', 'credit-card-payoff-calculator', 'retirement-calculator', 'eskom-tariff-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-08-22' },
   },
@@ -1603,7 +1680,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     content: {
       intro: 'The Savings Goal Calculator tells you exactly how much to set aside each month to reach a specific financial target by your deadline. Whether saving for a vacation, down payment, or emergency fund, it gives you a concrete monthly number.',
       howItWorks: 'Divide the goal amount by the number of months to get a baseline. Then the calculator adjusts for any interest earned in a high-yield savings account, giving you the exact monthly deposit needed.',
-      example: 'You need $10,000 for a down payment in 18 months. At 4.5% APY in a savings account, you need to save $530 per month instead of $556 without interest.',
+      example: 'You need $10,000 for a down payment in 18 months. At 4.5% APY in a savings account, you need to save $538 per month instead of $556 without interest. The interest saves $18 a month, which is the real size of the head start: compounding only matters here because the monthly deposit is large.',
       formulas: [{ label: 'Monthly Savings', expression: 'Payment = Goal / [(1+r)^n - 1] / r' }],
       resultExplanations: [
         { resultLabel: 'Monthly Savings Needed', explanation: 'The exact amount to deposit each month to reach your goal on time.' },
@@ -1616,11 +1693,25 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'What interest rate should I assume?', a: 'Use current high-yield savings rates, typically 4-5% APY. Check your bank for the current rate.' },
         { q: 'Should I save or invest for short-term goals?', a: 'For goals under 3 years, keep savings in a high-yield account. For longer goals, investing may earn more but with risk.' },
-        { q: 'What if I cannot save enough monthly?', a: 'Extend your timeline, reduce the goal amount, or find ways to increase income temporarily.' }
+        { q: 'What if I cannot save enough monthly?', a: 'Extend your timeline, reduce the goal amount, or find ways to increase income temporarily.' },
+        { q: 'Why does the interest rate barely change the answer?', a: 'Because a monthly deposit reaches its target quickly, so the balance is small for most of the period and earns little. Over 12-18 months the rate moves the monthly figure by a few percent. On a 10-year goal the same rate matters far more.' }
+      ],
+      tables: [
+        {
+          caption: 'Monthly deposit needed to reach $10,000',
+          columns: ['Months to goal', '0% (cash)', '2% APY', '4.5% APY'],
+          rows: [
+            ['12', '$833.33', '$825.73', '$816.30'],
+            ['18', '$555.56', '$547.72', '$538.05'],
+            ['24', '$416.67', '$408.75', '$398.98'],
+            ['36', '$277.78', '$269.76', '$259.98'],
+          ],
+          note: 'Deposits at the end of each month, rate divided by 12. The 4.5% column saves $126 a month over 12 months and $17.80 a month over 36 - the shorter the deadline, the less the rate can help, which is why a short goal should not be delayed in search of a better rate.',
+        },
       ],
       related: ['emergency-fund-calculator', 'budget-calculator', 'retirement-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-21' },
   },
   {
     id: 'break-even',
@@ -1740,9 +1831,9 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'Does this include overtime?', a: 'No. This calculates based on standard hours. If you work overtime, your effective hourly rate is higher.' },
         { q: 'How do I compare salary vs hourly jobs?', a: 'Convert the salary to hourly using this calculator, then compare. Also consider benefits, stability, and flexibility differences.' }
       ],
-      related: ['budget-calculator', 'net-worth-calculator'],
+      related: ['budget-calculator', 'net-worth-calculator', 'south-africa-cost-to-company-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-14', title: 'Salary to Hourly Calculator - Real Hourly Rate', description: 'Convert an annual salary into an hourly, daily, weekly and monthly rate, and see the real hourly figure once unpaid time is taken out.' },
   },
   {
     id: 'debt-payoff',
@@ -1985,7 +2076,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
           a: 'No. Add expected bonuses to gross salary to see their effect, but remember they are often taxed at a higher marginal rate, so the estimate will be slightly optimistic on that portion.',
         },
       ],
-      related: ['income-tax-calculator', 'budget-calculator', 'salary-to-hourly-calculator'],
+      related: ['income-tax-calculator', 'budget-calculator', 'salary-to-hourly-calculator', 'south-africa-paye-calculator', 'south-africa-cost-to-company-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
   },
@@ -2202,7 +2293,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
           a: 'No. It estimates the gap between tax owed and tax withheld. A real refund also depends on credits, other income, penalties, and how the return is assessed.',
         },
       ],
-      related: ['take-home-pay-calculator', 'capital-gains-tax-calculator', 'budget-calculator'],
+      related: ['take-home-pay-calculator', 'capital-gains-tax-calculator', 'budget-calculator', 'south-africa-paye-calculator', 'south-africa-cost-to-company-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
   },
@@ -2434,7 +2525,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['income-tax-calculator', 'property-tax-calculator', 'roi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-14', title: 'Capital Gains Tax Calculator - Tax on a Sale', description: 'Work out the gain on a sale, the part that is taxable, the tax due and what you keep, using the tax-free allowance and rate you enter.' },
   },
   {
     id: 'property-tax',
@@ -2552,7 +2643,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
           a: 'Yes. A sale can trigger reassessment, and rates are set annually by local budgets. Budget for an increase in the first year after purchase, especially where assessments lag the market.',
         },
       ],
-      related: ['mortgage-calculator', 'rental-yield-calculator', 'closing-cost-calculator'],
+      related: ['mortgage-calculator', 'rental-yield-calculator', 'closing-cost-calculator', 'south-africa-transfer-duty-calculator'],
     },
     seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
   },
@@ -3055,9 +3146,21 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
           a: 'The rate rises. That is the honest signal: either raise the rate, reduce expenses, or treat the shortfall as a decision to work less rather than a pricing failure. Re-run the calculator with the hours you actually billed.',
         },
       ],
+      tables: [
+        {
+          caption: 'Hourly rate needed, by target income and billable hours',
+          columns: ['Target after tax', '20 h/week', '25 h/week', '30 h/week'],
+          rows: [
+            ['$60,000', '$101.79', '$81.43', '$67.86'],
+            ['$80,000', '$131.55', '$105.24', '$87.70'],
+            ['$100,000', '$161.31', '$129.05', '$107.54'],
+          ],
+          note: 'Assumes a 30% combined tax rate, $12,000 of business expenses, and 4 weeks off, so billable hours are 48 x the weekly figure. The same income costs 50% more per hour at 20 billable hours than at 30, which is the whole argument for protecting billable time.',
+        },
+      ],
       related: ['hourly-to-annual-salary-calculator', 'salary-to-hourly-calculator', 'take-home-pay-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.88, updatedAt: '2026-11-17', title: 'Freelance Hourly Rate Calculator | Hourly & Day Rate', description: 'Calculate the hourly and day rate needed to reach your income target after tax, business expenses and unpaid time. Includes a worked example.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.88, updatedAt: '2026-11-27', title: 'Freelance Rate Calculator | Hourly & Day Rate', description: 'Work backwards from the income you want to the hourly rate you need, after tax, business costs, and unpaid admin time, with a rate table by billable hours.' },
   },
   {
     id: 'overtime',

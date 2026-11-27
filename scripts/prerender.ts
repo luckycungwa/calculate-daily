@@ -464,6 +464,23 @@ async function main() {
         'What Total Calculation results mean: estimates for general information, the assumptions behind them, and the limits of financial, health and legal advice.',
     },
     {
+      path: '/widgets',
+      file: 'widgets.html',
+      title: withBrand('Free Calculator Widgets for Your Website'),
+      description:
+        'Embed any Total Calculation calculator on your site, blog or finance page. Free iframe widget, no signup, keeps a link back to the full tool.',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Widgets', item: `${SITE_URL}/widgets` },
+          ],
+        },
+      ],
+    },
+    {
       path: '/contact',
       file: 'contact.html',
       title: withBrand('Contact Us'),
@@ -652,6 +669,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
     `${SITE_URL}/privacy`,
     `${SITE_URL}/terms`,
     `${SITE_URL}/disclaimer`,
+    `${SITE_URL}/widgets`,
     `${SITE_URL}/contact`,
   ];
   CATEGORIES.forEach((cat) => sitemapUrls.push(`${SITE_URL}/categories/${cat.id}`));
@@ -683,6 +701,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
   const STATIC_PAGE_DATES: Record<string, string> = {
     '/about': '2026-11-13',
     '/contact': '2026-11-13',
+    '/widgets': '2026-11-14',
     '/privacy': '2026-11-13',
     '/terms': '2026-11-13',
     '/disclaimer': '2026-11-13',
@@ -740,6 +759,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
     '/terms': 0.3,
     '/disclaimer': 0.4,
     '/contact': 0.5,
+    '/widgets': 0.6,
   };
   CATEGORIES.forEach((cat) => {
     pagePriority[`/categories/${cat.id}`] = 0.6;

@@ -3,6 +3,15 @@ export interface UnitDef {
   label: string;
   toBaseFactor: number;
   toBaseOffset?: number;
+  /**
+   * Symbol used in the Quick Answer line and the reference table ("m", "kg").
+   * Only needed where it cannot be read off `label`: a parenthetical that is a
+   * region ("Cup (US)") or a definition ("Month (30 days)") is not a symbol,
+   * and deriving one produced "1 US = 0.499999 US".
+   */
+  short?: string;
+  /** Plural form, for units whose symbol is a word ("month" -> "months"). */
+  shortPlural?: string;
 }
 
 export interface UnitGroup {
@@ -46,9 +55,9 @@ export const UNIT_GROUPS: Record<string, UnitGroup> = {
       { value: 'mg', label: 'Milligram (mg)', toBaseFactor: 0.000001 },
       { value: 'g', label: 'Gram (g)', toBaseFactor: 0.001 },
       { value: 'kg', label: 'Kilogram (kg)', toBaseFactor: 1 },
-      { value: 'oz', label: 'Ounce (oz)', toBaseFactor: 0.0283495 },
-      { value: 'lb', label: 'Pound (lb)', toBaseFactor: 0.453592 },
-      { value: 'st', label: 'Stone (st)', toBaseFactor: 6.35029 },
+      { value: 'oz', label: 'Ounce (oz)', toBaseFactor: 0.028349523125 },
+      { value: 'lb', label: 'Pound (lb)', toBaseFactor: 0.45359237 },
+      { value: 'st', label: 'Stone (st)', toBaseFactor: 6.35029318 },
       { value: 't', label: 'Metric Ton (t)', toBaseFactor: 1000 },
     ],
   },
@@ -59,13 +68,13 @@ export const UNIT_GROUPS: Record<string, UnitGroup> = {
     units: [
       { value: 'ml', label: 'Milliliter (ml)', toBaseFactor: 0.001 },
       { value: 'l', label: 'Liter (L)', toBaseFactor: 1 },
-      { value: 'tsp', label: 'Teaspoon (tsp)', toBaseFactor: 0.00492892 },
-      { value: 'tbsp', label: 'Tablespoon (tbsp)', toBaseFactor: 0.0147868 },
-      { value: 'floz', label: 'Fluid Ounce (fl oz)', toBaseFactor: 0.0295735 },
-      { value: 'cup', label: 'Cup (US)', toBaseFactor: 0.236588 },
-      { value: 'pint', label: 'Pint (US)', toBaseFactor: 0.473176 },
-      { value: 'quart', label: 'Quart (US)', toBaseFactor: 0.946353 },
-      { value: 'gal', label: 'Gallon (US)', toBaseFactor: 3.78541 },
+      { value: 'tsp', label: 'Teaspoon (tsp)', toBaseFactor: 0.00492892159375 },
+      { value: 'tbsp', label: 'Tablespoon (tbsp)', toBaseFactor: 0.01478676478125 },
+      { value: 'floz', label: 'Fluid Ounce (fl oz)', toBaseFactor: 0.0295735295625 },
+      { value: 'cup', label: 'Cup (US)', short: 'cup', shortPlural: 'cups', toBaseFactor: 0.2365882365 },
+      { value: 'pint', label: 'Pint (US)', short: 'pt', toBaseFactor: 0.473176473 },
+      { value: 'quart', label: 'Quart (US)', short: 'qt', toBaseFactor: 0.946352946 },
+      { value: 'gal', label: 'Gallon (US)', short: 'gal', toBaseFactor: 3.785411784 },
       { value: 'm3', label: 'Cubic Meter (m³)', toBaseFactor: 1000 },
     ],
   },
@@ -120,9 +129,9 @@ export const UNIT_GROUPS: Record<string, UnitGroup> = {
       { value: 'pa', label: 'Pascal (Pa)', toBaseFactor: 1 },
       { value: 'kpa', label: 'Kilopascal (kPa)', toBaseFactor: 1000 },
       { value: 'bar', label: 'Bar', toBaseFactor: 100000 },
-      { value: 'psi', label: 'PSI (lbf/in²)', toBaseFactor: 6894.757 },
+      { value: 'psi', label: 'PSI (lbf/in²)', short: 'psi', toBaseFactor: 6894.757 },
       { value: 'atm', label: 'Atmosphere (atm)', toBaseFactor: 101325 },
-      { value: 'mmhg', label: 'mmHg (Torr)', toBaseFactor: 133.3224 },
+      { value: 'mmhg', label: 'mmHg (Torr)', short: 'mmHg', toBaseFactor: 133.3224 },
     ],
   },
   energy: {
@@ -145,8 +154,8 @@ export const UNIT_GROUPS: Record<string, UnitGroup> = {
     baseUnit: 'l100km',
     units: [
       { value: 'l100km', label: 'Liters/100km (L/100km)', toBaseFactor: 1 },
-      { value: 'mpgus', label: 'MPG (US)', toBaseFactor: 235.215, toBaseOffset: 0 },
-      { value: 'mpguk', label: 'MPG (UK)', toBaseFactor: 282.481, toBaseOffset: 0 },
+      { value: 'mpgus', label: 'MPG (US)', short: 'mpg (US)', toBaseFactor: 235.215, toBaseOffset: 0 },
+      { value: 'mpguk', label: 'MPG (UK)', short: 'mpg (UK)', toBaseFactor: 282.481, toBaseOffset: 0 },
       { value: 'kml', label: 'Kilometers/Liter (km/L)', toBaseFactor: 100, toBaseOffset: 0 },
     ],
   },
@@ -180,10 +189,22 @@ export const UNIT_GROUPS: Record<string, UnitGroup> = {
       { value: 's', label: 'Second (s)', toBaseFactor: 1 },
       { value: 'min', label: 'Minute (min)', toBaseFactor: 60 },
       { value: 'hr', label: 'Hour (hr)', toBaseFactor: 3600 },
-      { value: 'day', label: 'Day', toBaseFactor: 86400 },
-      { value: 'week', label: 'Week', toBaseFactor: 604800 },
-      { value: 'month', label: 'Month (30 days)', toBaseFactor: 2592000 },
-      { value: 'year', label: 'Year (365 days)', toBaseFactor: 31536000 },
+      { value: 'day', label: 'Day', short: 'day', shortPlural: 'days', toBaseFactor: 86400 },
+      { value: 'week', label: 'Week', short: 'week', shortPlural: 'weeks', toBaseFactor: 604800 },
+      {
+        value: 'month',
+        label: 'Month (30 days)',
+        short: 'month',
+        shortPlural: 'months',
+        toBaseFactor: 2592000,
+      },
+      {
+        value: 'year',
+        label: 'Year (365 days)',
+        short: 'year',
+        shortPlural: 'years',
+        toBaseFactor: 31536000,
+      },
     ],
   },
 };

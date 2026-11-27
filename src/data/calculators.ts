@@ -1,4 +1,4 @@
-﻿import {
+import {
   CalculatorMeta,
   CalculatorCategory,
   CategoryMeta,
@@ -15,6 +15,8 @@ import { SCIENCE_CALCULATORS } from './catalog/science';
 import { FOOD_AND_AUTO_CALCULATORS } from './catalog/foodAndAuto';
 import { SPORTS_AND_HOME_CALCULATORS } from './catalog/sportsAndHome';
 import { AI_CALCULATORS } from './catalog/ai';
+import { SOUTH_AFRICA_CALCULATORS } from './catalog/southAfrica';
+import { PERCENT_INTENT_CALCULATORS } from './catalog/percentIntents';
 
 export const CALCULATOR_CATALOG: CalculatorMeta[] = [
   ...MATH_CALCULATORS,
@@ -31,6 +33,8 @@ export const CALCULATOR_CATALOG: CalculatorMeta[] = [
   ...SPORTS_AND_HOME_CALCULATORS,
   ...AI_CALCULATORS,
   ...DAILY_CALCULATORS,
+  ...SOUTH_AFRICA_CALCULATORS,
+  ...PERCENT_INTENT_CALCULATORS,
 ];
 
 

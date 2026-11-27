@@ -250,6 +250,38 @@ function auditContent(item: { name: string; slug: string; content?: any; seo?: a
       }
     }
   }
+  // Tables are the part of a page that cannot be templated, so a malformed one is worse than
+  // no table: it ships as broken markup or as a table of invented rows. Check the shape here.
+  if (c.tables !== undefined) {
+    if (!Array.isArray(c.tables) || c.tables.length === 0) {
+      errors.push('tables must be a non-empty array when present');
+    } else {
+      for (const t of c.tables) {
+        if (!t || typeof t.caption !== 'string' || t.caption.length < 10) {
+          errors.push('a table needs a caption of at least 10 characters');
+          break;
+        }
+        if (!Array.isArray(t.columns) || t.columns.length < 2) {
+          errors.push(`table "${t.caption}" needs at least 2 columns`);
+          break;
+        }
+        if (!Array.isArray(t.rows) || t.rows.length < 2) {
+          errors.push(`table "${t.caption}" needs at least 2 rows`);
+          break;
+        }
+        const badRow = t.rows.find((row: unknown) => !Array.isArray(row) || row.length !== t.columns.length);
+        if (badRow) {
+          errors.push(`table "${t.caption}" has a row that does not match its ${t.columns.length} columns`);
+          break;
+        }
+        const emptyCell = t.rows.some((row: unknown[]) => row.some((cell) => String(cell).trim() === ''));
+        if (emptyCell) {
+          errors.push(`table "${t.caption}" has an empty cell`);
+          break;
+        }
+      }
+    }
+  }
   // Every related / workflowLinks target must exist and must not self-reference
   const slugSet = new Set(CALCULATOR_CATALOG.map((x) => x.slug));
   for (const slug of c.related || []) {

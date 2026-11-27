@@ -475,7 +475,9 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-04',
+      updatedAt: '2026-11-14',
+      title: 'Fuel Cost Calculator - Trip & Cost Per Mile',
+      description: 'Work out what a journey costs in fuel from the distance, the vehicle efficiency and the pump price, and see the cost per mile and per kilometre.',
     },
   },
   {
@@ -553,7 +555,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
         { q: 'Why does the estimate not match my bill?', a: 'Because rated wattage is a maximum, not a constant. Appliances that cycle — fridges, ovens, heaters with thermostats — draw less on average than their label suggests. Devices on standby also use power without appearing to be on at all.' },
         { q: 'What uses the most electricity at home?', a: 'Usually heating and cooling, then water heating, then refrigeration. Electronics are individually small but numerous, and standby draw across a house can add up to a meaningful slice of the bill over a year.' },
       ],
-      related: ['fuel-cost-calculator', 'emergency-fund-calculator', 'hourly-to-annual-salary-calculator'],
+      related: ['fuel-cost-calculator', 'emergency-fund-calculator', 'hourly-to-annual-salary-calculator', 'eskom-tariff-calculator'],
     },
     seo: {
       status: 'index',
@@ -610,7 +612,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['budget-calculator', 'fuel-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-14', title: 'Parking Cost Calculator - Hourly & Daily Rates', description: 'Work out what a car park costs for a stay when it charges an hourly rate and a daily maximum, with the cheapest way to pay worked out.' },
   },
   {
     id: 'pet-food',
@@ -661,11 +663,26 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
         { q: 'How much should I budget for pet food?', a: 'There is no single figure: a small cat and a large dog differ several fold. Use the price of the bag you actually buy and how many weeks it lasts, rather than an average.' },
         { q: 'How do I compare two bag sizes?', a: 'Divide each bag price by the weeks it lasts to get a weekly cost, then compare. The lower weekly cost is the better value, even if the bag itself costs more.' },
         { q: 'Does this include treats?', a: 'No. Treats and supplements are separate purchases, so add their costs separately if you want a broader pet-food budget.' },
-        { q: 'Is expensive food worth it?', a: 'That depends on the food and the pet. If a costly bag lasts proportionally longer, the weekly cost may be similar, so compare on weekly cost before deciding.' }
+        { q: 'Is expensive food worth it?', a: 'That depends on the food and the pet. If a costly bag lasts proportionally longer, the weekly cost may be similar, so compare on weekly cost before deciding.' },
+        { q: 'How many weeks does a bag actually last?', a: 'Count from the day you open it to the day you replace it, not from the label. A bag sold as a "month" of food may last three weeks in a large dog, and a 12 kg bag may run five weeks in a small one. Measure one bag once and the estimate stays useful for as long as the feeding amount is unchanged.' },
+        { q: 'Does bag size change the cost per week?', a: 'Sometimes, but not automatically. A larger bag can be cheaper per kilogram yet cost the same per week if the food is richer and fed in smaller amounts. The only fair comparison is price divided by weeks in use, which is the column this page calculates.' }
       ],
-      related: ['budget-calculator', 'savings-goal-calculator'],
+      tables: [
+        {
+          caption: 'Weekly cost by bag price and how long the bag lasts',
+          columns: ['Bag price', '4 weeks', '6 weeks', '8 weeks', '12 weeks'],
+          rows: [
+            ['$30', '$7.50', '$5.00', '$3.75', '$2.50'],
+            ['$45', '$11.25', '$7.50', '$5.63', '$3.75'],
+            ['$60', '$15.00', '$10.00', '$7.50', '$5.00'],
+            ['$80', '$20.00', '$13.33', '$10.00', '$6.67'],
+          ],
+          note: 'Weekly cost = bag price / weeks per bag. Monthly cost is that figure x 4.33 and annual cost is x 52. The table is the argument for reading the label in weeks rather than kilograms: the $80 bag lasting 12 weeks costs less per week than the $30 bag lasting 4.',
+        },
+      ],
+      related: ['budget-calculator', 'savings-goal-calculator', 'livestock-feed-calculator', 'subscription-total-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-17', title: 'Pet Food Cost Calculator - Weekly, Monthly & Annual Cost', description: 'Estimate weekly, monthly and annual pet food costs from a bag price and how many weeks it lasts. Compare different bag sizes using cost per week.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-27', title: 'Pet Food Cost Calculator - Weekly & Monthly Cost', description: 'Estimate weekly, monthly and annual pet food costs from a bag price and how many weeks it lasts. Compare different bag sizes using cost per week.' },
   },
   {
     id: 'screen-time-cost',
@@ -717,7 +734,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['budget-calculator', 'fuel-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-14', title: 'Screen Time Cost Calculator - Electricity Cost', description: 'Convert a display wattage and your daily viewing hours into the electricity it costs per day, per month and per year, at your own tariff.' },
   },
   {
     id: 'subscription-total',
@@ -774,9 +791,23 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
         { q: 'Can I track more than five subscriptions?', a: 'Not in one pass — the calculator has five slots. For a longer list, split it into two runs and add the monthly totals, or enter the combined monthly cost of each group.' },
         { q: 'Can I include free trials?', a: 'Add them at their post-trial price so the total already reflects what you will pay if the trial converts.' }
       ],
+      tables: [
+        {
+          caption: 'What a monthly total becomes over 5 and 10 years',
+          columns: ['Per month', 'Per year', 'Over 5 years', 'Over 10 years'],
+          rows: [
+            ['$10', '$120', '$600', '$1,200'],
+            ['$25', '$300', '$1,500', '$3,000'],
+            ['$28', '$336', '$1,680', '$3,360'],
+            ['$50', '$600', '$3,000', '$6,000'],
+            ['$100', '$1,200', '$6,000', '$12,000'],
+          ],
+          note: 'Simple multiplication, with no price increases or interest. It is deliberately the plainest possible view: the point is that a charge small enough to ignore monthly is a large enough annual figure to justify a review.',
+        },
+      ],
       related: ['budget-calculator', 'savings-goal-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-17', title: 'Subscription Total Calculator | Monthly & Annual Cost', description: 'Total up to five recurring subscriptions entered as monthly equivalents. Compare the combined monthly bill, average weekly cost and annual spend.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-27', title: 'Subscription Total Calculator - What You Pay', description: 'Add up to five monthly subscriptions and see the yearly total, plus what that monthly figure becomes over 5 and 10 years.' },
   },
   {
     id: 'alcohol-units',
@@ -876,7 +907,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['caffeine-limit-calculator', 'budget-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-14', title: 'Coffee Ratio Calculator - Grams of Coffee', description: 'Turn a brew ratio and a water volume into the weight of coffee to grind, with the dose for common brew ratios and a 1:16 starting point.' },
   },
   {
     id: 'boiling-point',
