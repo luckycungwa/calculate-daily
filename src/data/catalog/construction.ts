@@ -151,13 +151,13 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
         { q: 'How do I handle a sloped or vaulted ceiling?', a: 'Split the room into a rectangular lower section and a prism above it, calculate each separately and add them. For a simple gable, the prism volume is floor area times the height of the ridge above the wall line, halved. Irregular rooms are best broken into boxes.' },
         { q: 'Can I use this for storage capacity?', a: 'Yes, with a caveat: it gives the empty volume, not the usable volume. Shelving, clearance and the fact that you cannot stack to the ceiling all reduce what actually fits, so treat the figure as an upper bound rather than a packing estimate.' },
       ],
-      related: ['concrete-calculator', 'room-area-calculator', 'volume-converter'],
+      related: ['concrete-calculator', 'room-area-calculator', 'volume-converter', 'solid-volume-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-11-28',
     },
   },
   {

@@ -1006,11 +1006,25 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
         { q: 'How accurate is this?', a: 'It estimates fuel cost only. Add parking, tolls, insurance, and maintenance for the full cost of commuting.' },
         { q: 'Does this include wear and tear?', a: 'No. Depreciation, insurance, tyres and servicing all add to the cost of every kilometre, so the real figure is higher than the fuel bill alone.' },
         { q: 'Why is my real cost higher than this?', a: 'Official fuel consumption figures come from test cycles. Cold starts, traffic, air conditioning and roof racks all raise real-world consumption, sometimes well above the sticker number.' },
-        { q: 'Is remote work cheaper?', a: 'Yes. Every day you work from home removes one round trip, which is the daily figure above — $7.20 a day in the example, or about $158 a month at 22 working days.' }
+        { q: 'Is remote work cheaper?', a: 'Yes. Every day you work from home removes one round trip, which is the daily figure above — $7.20 a day in the example, or about $158 a month at 22 working days.' },
+        { q: 'How do I find my real fuel consumption?', a: 'Fill the tank, reset the trip meter, drive normally until the next fill, then divide the litres you put in by the distance covered and multiply by 100. That real figure is usually higher than the manufacturer claim, especially on short commutes where the engine never warms up.' }
       ],
-      related: ['budget-calculator', 'fuel-cost-calculator'],
+      tables: [
+        {
+          caption: 'Monthly fuel cost by one-way distance and consumption',
+          columns: ['One-way distance', '6 L/100km', '8 L/100km', '10 L/100km'],
+          rows: [
+            ['10 km', '$39.60', '$52.80', '$66.00'],
+            ['20 km', '$79.20', '$105.60', '$132.00'],
+            ['30 km', '$118.80', '$158.40', '$198.00'],
+            ['40 km', '$158.40', '$211.20', '$264.00'],
+          ],
+          note: 'Monthly cost at 22 working days and $1.50 a litre: 2 x distance x consumption / 100 x price x 22. Divide a cell by 22 for the daily figure and multiply it by 12 for the year. Thirstier cars and longer commutes multiply rather than add, which is why moving 10 km further out can cost more than the rent it saves.',
+        },
+      ],
+      related: ['budget-calculator', 'fuel-cost-calculator', 'gas-mileage-calculator', 'trip-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-13', title: 'Daily Commute Cost Calculator - Fuel & Parking', description: 'Work out what your daily drive to work costs in fuel, parking, and wear, per day, per month, and per year. Includes a worked example.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-28', title: 'Daily Commute Cost Calculator - Fuel Cost', description: 'Work out what the drive to work costs in fuel per day, month and year from your one-way distance, consumption and pump price, with a monthly cost table.' },
   },
   {
     id: 'sa-fuel',

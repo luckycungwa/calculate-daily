@@ -510,16 +510,30 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'Can I plan for a target grade?', a: 'Yes, in reverse. Decide the percentage you need, multiply by the total questions to get the number you must answer correctly, and round up. For 80% of 45 questions you need 36 correct.' },
         { q: 'Why does the score not match the number correct?', a: 'Because the percentage depends on the total. Fifteen out of twenty is 75%, while fifteen out of thirty is 50%. Comparisons across tests of different lengths only work in percentages, which is the point of the conversion.' },
         { q: 'Does a wrong answer cancel a right one?', a: 'Not on most modern tests, and this calculator does not assume negative marking. Some competitive exams do deduct for errors, in which case the raw score is correct minus a fraction of wrong, and the percentage should be recalculated from that adjusted figure.' },
+        { q: 'How many correct answers do I need for 80%?', a: 'Multiply the total by 0.8 and round up, because a fraction of a question cannot be answered. That is 32 of 40, 20 of 25, 16 of 20, and 40 of 50. Rounding up matters at the margin: 70% of 25 questions is 17.5, so 17 correct gives 68% and 18 is needed to reach the target.' },
       ],
-      related: ['percentage-calculator', 'gpa-calculator', 'fraction-to-percent-calculator'],
+      tables: [
+        {
+          caption: 'Correct answers needed to reach a target percentage',
+          columns: ['Target', 'Out of 20', 'Out of 25', 'Out of 40', 'Out of 50'],
+          rows: [
+            ['60%', '12', '15', '24', '30'],
+            ['70%', '14', '18', '28', '35'],
+            ['80%', '16', '20', '32', '40'],
+            ['90%', '18', '23', '36', '45'],
+          ],
+          note: 'Each figure is the target percentage x the total, rounded up, so the score reaches the target rather than falling just short of it. The rounding is why 70% of 25 needs 18 correct, not 17: 17/25 is 68%, and only 18/25 clears 70%.',
+        },
+      ],
+      related: ['percentage-calculator', 'gpa-calculator', 'fraction-to-percent-calculator', 'final-grade-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-11-28',
       title: 'Test Score Percentage Calculator - Grade It',
-      description: 'Turn a count of correct answers into a test percentage, see the questions you missed, and check the grade bands for common pass marks.',
+      description: 'Turn a count of correct answers into a test percentage, see the questions you missed, and check how many correct answers a target grade needs.',
     },
   },
   {
@@ -1623,11 +1637,25 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is exponential growth?', a: 'Growth where the increase is proportional to the current value, so the curve steepens as the value rises. A constant percentage each period produces it; a constant amount each period does not.' },
         { q: 'How do I use the doubling time?', a: 'Doubling time is ln(2) / r, about 69.3 divided by the percentage rate. At 5% it is 13.9 periods; at 10% it is 6.9. It is the quickest way to see how fast a rate really is.' },
         { q: 'Why is this different from compound interest?', a: 'Compounding applies the rate at intervals, so interest earns interest only after each period closes. This model applies it continuously, which is the limiting case of ever-shorter compounding and always lands slightly higher.' },
-        { q: 'Does exponential growth go on forever?', a: 'The equation does, but real systems do not. Resources, space and saturation eventually bend the curve, which is why logistic growth is used for populations that level off.' }
+        { q: 'Does exponential growth go on forever?', a: 'The equation does, but real systems do not. Resources, space and saturation eventually bend the curve, which is why logistic growth is used for populations that level off.' },
+        { q: 'What is the rule of 72?', a: 'A mental shortcut for doubling time: 72 divided by the percentage rate. At 8% it gives 9 years against the exact 8.66, and at 2% it gives 36 against 34.66. It is close enough for a conversation and drifts further off as the rate rises.' }
       ],
-      related: ['compound-interest-calculator', 'exponent-root-calculator'],
+      tables: [
+        {
+          caption: 'Growth factor e^(rt) by rate and number of periods',
+          columns: ['Rate per period', 'Doubling time', '1 period', '5 periods', '10 periods', '20 periods', '30 periods'],
+          rows: [
+            ['1%', '69.3', '1.010', '1.051', '1.105', '1.221', '1.350'],
+            ['2%', '34.7', '1.020', '1.105', '1.221', '1.492', '1.822'],
+            ['5%', '13.9', '1.051', '1.284', '1.649', '2.718', '4.482'],
+            ['10%', '6.9', '1.105', '1.649', '2.718', '7.389', '20.086'],
+          ],
+          note: 'Each cell is e^(rt), so multiply it by the starting value to get the final value. The difference between 5% and 10% is not double at 30 periods — it is 4.5x versus 20.1x — which is the point of exponential models: small rate changes compound into large differences over long horizons. Doubling time is ln(2) / r.',
+        },
+      ],
+      related: ['compound-interest-calculator', 'exponent-root-calculator', 'percent-change-calculator', 'scientific-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-13', title: 'Exponential Growth Calculator - Compound Rate', description: 'Project a value forward at a constant percentage rate over a number of periods, showing the growth factor and the value reached. Worked examples included.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-28', title: 'Exponential Growth Calculator - Compound Rate', description: 'Enter a starting value, a continuous rate and a number of periods to get the final value, the total percentage change and the doubling time.' },
   },
   {
     id: 'distance-formula',

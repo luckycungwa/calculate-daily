@@ -416,9 +416,9 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
           a: 'No. The water is only part of it. Add the empty tank, stand, substrate, rock, and equipment. A large tank can weigh several hundred kilograms, which is why it should sit across floor joists rather than between them.',
         },
       ],
-      related: ['pond-volume-calculator', 'volume-converter', 'room-volume-calculator'],
+      related: ['pond-volume-calculator', 'volume-converter', 'room-volume-calculator', 'solid-volume-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-28' },
   },
   {
     id: 'fertilizer',
@@ -697,9 +697,9 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
           a: 'Yes, but the design volume is what matters for equipment. Evaporation can lower a pond by several centimetres a week in summer, so top-up water and a stable water level matter more than recalculating the volume.',
         },
       ],
-      related: ['aquarium-volume-calculator', 'volume-converter', 'gravel-calculator'],
+      related: ['aquarium-volume-calculator', 'volume-converter', 'gravel-calculator', 'solid-volume-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-28' },
   },
   {
     id: 'salary-increase',
@@ -815,10 +815,27 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
           q: 'What if my raise is below inflation?',
           a: 'Your nominal pay rises but your purchasing power falls. That is still useful information for a negotiation: the real value of the role, and the market rate for it, are stronger arguments than the inflation figure alone.',
         },
+        {
+          q: 'What raise do I need just to keep up?',
+          a: 'Exactly the inflation rate, no more and no less: a 4% raise against 4% inflation leaves purchasing power unchanged. Anything above it is a real gain, and the gap is what the real increase figure reports.',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Real increase after inflation, by raise and inflation rate',
+          columns: ['Raise', 'Inflation 2%', 'Inflation 3%', 'Inflation 4%', 'Inflation 5%'],
+          rows: [
+            ['2%', '0.0%', '-1.0%', '-1.9%', '-2.9%'],
+            ['3%', '+1.0%', '0.0%', '-1.0%', '-1.9%'],
+            ['5%', '+2.9%', '+1.9%', '+1.0%', '0.0%'],
+            ['8%', '+5.9%', '+4.9%', '+3.8%', '+2.9%'],
+          ],
+          note: 'Real change = ((1 + raise) / (1 + inflation) - 1) x 100, evaluated with the same expression the calculator uses. The diagonal is the break-even line: a raise equal to inflation protects purchasing power but does not increase it, and every cell below the diagonal is a real pay cut.',
+        },
       ],
       related: ['inflation-calculator', 'take-home-pay-calculator', 'salary-to-hourly-calculator', 'south-africa-cost-to-company-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-13', title: 'Salary Increase Calculator - Raise & Inflation', description: 'See what a raise is worth per month and per year, and what it is worth after inflation once you account for the cost of living.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-28', title: 'Salary Increase Calculator - Raise & Inflation', description: 'See what a raise is worth per month and per year, and what it is worth after inflation, with a table of real increases by raise and inflation rate.' },
   },
   {
     id: 'moving-cost',

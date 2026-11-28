@@ -674,11 +674,28 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is a standard work week?', a: 'A standard work week is 40 hours, typically Monday through Friday. Anything above that is usually overtime.' },
         { q: 'Does this include overtime?', a: 'It totals all hours. If your standard is 40 hours, any excess is overtime.' },
         { q: 'Why is the average divided by seven?', a: 'Because the week is seven days long, including days off. A 40-hour Monday-to-Friday schedule averages 5.71 hours per day; divide by the days you actually worked yourself if you want that figure instead.' },
-        { q: 'Can I use this for part-time work?', a: 'Yes. Enter the actual hours for each day, regardless of full-time or part-time status.' }
+        { q: 'Can I use this for part-time work?', a: 'Yes. Enter the actual hours for each day, regardless of full-time or part-time status.' },
+        { q: 'How many hours is a working year?', a: 'A 40-hour week over 52 weeks is 2,080 hours, which is the figure payroll systems often use. Real paid hours are lower once public holidays and paid leave are removed: a 40-hour week with 20 days of leave and 10 public holidays is about 1,840 hours.' }
       ],
-      related: ['work-hours-calculator', 'work-hours-per-year-calculator'],
+      tables: [
+        {
+          caption: 'Weekly hours converted to annual hours, overtime, and a daily average',
+          columns: ['Hours per week', 'Annual hours (x52)', 'Overtime per week (over 40)', 'Overtime per year', 'Average per day (÷7)'],
+          rows: [
+            ['20', '1,040', '0', '0', '2.86'],
+            ['30', '1,560', '0', '0', '4.29'],
+            ['35', '1,820', '0', '0', '5.00'],
+            ['40', '2,080', '0', '0', '5.71'],
+            ['45', '2,340', '5', '260', '6.43'],
+            ['50', '2,600', '10', '520', '7.14'],
+            ['60', '3,120', '20', '1,040', '8.57'],
+          ],
+          note: 'Annual hours are the weekly total x 52 with no allowance for leave or public holidays, so they are an upper bound. The overtime column compares against a 40-hour standard, which is a common full-time benchmark rather than a legal definition; check your own contract for the threshold that applies.',
+        },
+      ],
+      related: ['work-hours-calculator', 'work-hours-per-year-calculator', 'minutes-to-hours-calculator', 'decimal-hours-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-13', title: 'Weekly Hours Calculator - Total Hours Worked', description: 'Add up the hours you worked on each day of the week to get your weekly total, the average per day, and the hours that count as overtime.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-28', title: 'Weekly Hours Calculator - Total Hours Worked', description: 'Add up the hours you worked on each day of the week to get your weekly total, the average per day, and the hours that count as overtime.' },
   },
   {
     id: 'sleep-hours',

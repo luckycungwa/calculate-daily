@@ -96,25 +96,70 @@ against the shipped formula code:
 
 ### 3.3 Content depth
 
-- Pages with a data table: **46 → 65** of 303.
+- Pages with a data table: **46 → 72** of 303.
 - Pages under 400 body words: **14 → 8**.
-- Pages under 500 body words: **78 → 73**.
+- Pages under 500 body words: **78 → 72**.
+- Pages under 600 body words: **115 → 108**.
 
 The remaining eight pages under 400 words are health calculators
 (`blood-pressure`, `metabolic-age`, `waist-to-hip`, and similar). They are
 deliberately not being padded: a table on those pages must rest on a published
 reference range, and inventing one would be worse than the thin page.
 
+### 3.4 Second depth batch (28 November 2026)
+
+Seven more pages were rebuilt from the same export, chosen by impressions ×
+position, each with a table evaluated from its own shipped formula:
+
+| Page | GSC evidence | Change |
+|---|---|---|
+| `weekly-hours-calculator` | 506 imp, pos 14.11 | Weekly → annual hours table with the overtime column and a daily average; FAQ on how many hours a working year really contains |
+| `exponential-growth-calculator` | 404 imp, pos 15.56 | Growth-factor `e^(rt)` matrix for 1/2/5/10% across 1–30 periods, with doubling time; FAQ on the rule of 72 |
+| `trip-cost-calculator` | 417 imp, pos 12.41 | Line-by-line 3-day trip breakdown showing lodging and food at 80% of the bill; description no longer implies a bare fuel estimate |
+| `salary-increase-calculator` | 258 imp, pos 15.28 | Real-increase matrix by raise (2–8%) and inflation (2–5%), break-even diagonal visible; FAQ on the raise needed to keep pace |
+| `daily-commute-cost-calculator` | 250 imp, pos 10.88 | Monthly fuel-cost table by one-way distance and consumption; **description corrected** — it promised parking and wear the tool does not calculate |
+| `test-score-percentage-calculator` | 234 imp, pos 16.49 | Correct-answers-needed table for 60–90% across 20/25/40/50-question papers, with the round-up rule explained |
+| `ingredient-weight-converter` | 220 imp | Grams per cup, tablespoon and teaspoon for all 15 ingredients the tool ships with, taken from its own density list |
+
+Two defects found while writing these tables:
+
+- `daily-commute-cost-calculator`'s description advertised "fuel, parking, and
+  wear"; the calculator prices fuel only. Rewritten to match the tool.
+- The first draft of the exponential-growth description exceeded 160
+  characters and was being clamped mid-phrase ("…total change and doubling").
+  Rewritten so the rendered description is complete.
+
+### 3.5 Volume-cluster intent overlap resolved
+
+`solid-volume`, `room-volume`, `volume-converter`, `aquarium-volume` and
+`pond-volume` all competed around "volume calculator". The titles and H1s were
+already distinct, so the fix was structural rather than textual:
+
+- `solid-volume-calculator` owns the head term: title "Volume Calculator -
+  Cube, Sphere & Cylinder", H1 "Volume Calculator", and a table of all five
+  solids.
+- The four specific pages now each link to it, making it the hub for the
+  cluster. `volume-converter` stays a unit converter ("Litres, Gallons &
+  Cups") and does not compete for the geometric term.
+
 ## 4. Files changed
 
-- `src/data/catalog/math.ts` — ratio and solid-volume content, tables, links.
-- `src/data/catalog/foodAndAuto.ts` — speed-distance-time table and FAQ.
+- `src/data/catalog/math.ts` — ratio and solid-volume content, tables, links;
+  exponential-growth and test-score tables (28 Nov).
+- `src/data/catalog/foodAndAuto.ts` — speed-distance-time table and FAQ;
+  trip-cost breakdown table; ingredient-weight density table (28 Nov).
 - `src/data/catalog/other.ts` — pet-food and subscription-total tables,
-  pet-food description correction.
-- `src/data/catalog/time.ts` — minutes-to-hours table and links.
+  pet-food description correction; commute-cost table and description
+  correction (28 Nov).
+- `src/data/catalog/time.ts` — minutes-to-hours table and links;
+  weekly-hours table (28 Nov).
 - `src/data/catalog/finance.ts` — freelance rate table; net-worth,
   loan-affordability, inflation-adjusted-return, debt-consolidation,
   home-equity, savings-goal tables and example corrections.
+- `src/data/catalog/sportsAndHome.ts` — salary-increase real-increase matrix;
+  aquarium and pond volume hub links (28 Nov).
+- `src/data/catalog/construction.ts`, `src/data/catalog/conversion.ts` —
+  room-volume and volume-converter hub links (28 Nov).
 - `src/data/catalog/other.ts`, `src/data/catalog/sportsAndHome.ts` — inherited
   label and table fixes from the earlier batch.
 - `docs/seo-growth/recovery-report-nov-2026.md` — this report.
@@ -137,6 +182,17 @@ Content or metadata changed (no URL changes):
 /calculators/debt-consolidation-calculator
 /calculators/home-equity-calculator
 /calculators/savings-goal-calculator
+/calculators/weekly-hours-calculator
+/calculators/exponential-growth-calculator
+/calculators/trip-cost-calculator
+/calculators/salary-increase-calculator
+/calculators/daily-commute-cost-calculator
+/calculators/test-score-percentage-calculator
+/calculators/ingredient-weight-converter
+/calculators/room-volume-calculator
+/calculators/volume-converter
+/calculators/aquarium-volume-calculator
+/calculators/pond-volume-calculator
 ```
 
 Newly deployed, never previously crawlable (from the pending build):
@@ -163,12 +219,12 @@ Newly deployed, never previously crawlable (from the pending build):
 | `npm run audit` | 656/656 PASS, 0 FAIL |
 | `npm run build` | 639 pages prerendered |
 | Prerender SEO audit | passed — 640 HTML files, 336 sitemap URLs, canonical and indexation checks |
-| Sitemap | 336 URLs, one `urlset`, 336 `lastmod` values |
+| Sitemap | 336 URLs, one `urlset`, 336 `lastmod` values (15 distinct) |
 | Domain migration audit | passed |
-| Title lengths (changed pages) | 59–69 characters, all ≤70 |
-| Description lengths (changed pages) | 121–160 characters, all within 70–160 |
-| Duplicate descriptions (changed pages) | none |
-| Rendered table present | confirmed on all 7 pages |
+| Title lengths (changed pages) | 59–70 characters, all ≤70 |
+| Description lengths (changed pages) | 136–160 characters, all within 70–160 |
+| Duplicate descriptions (whole site) | none — 639 unique descriptions across 640 HTML files |
+| Rendered table present | confirmed on all 13 rebuilt pages |
 | Live 404 check before deploy | 6 SA calculators confirmed 404 in production |
 
 ## 7. Deployment status
@@ -245,15 +301,17 @@ access:
 
 1. **Watch indexation, not rankings.** The first signal is the SA pages
    appearing in the Pages report at all.
-2. **Finish the depth work on the remaining high-impression pages** —
-   `exponential-growth` (404 imp), `trip-cost` (417), `weekly-hours` (506),
-   `salary-increase` (258), `daily-commute-cost` (250),
-   `test-score-percentage` (234), `data-storage-converter` (227),
-   `volume-converter` (227), `ingredient-weight-converter` (220).
-3. **Resolve the volume cluster's intent overlap.** `solid-volume`,
-   `room-volume`, `volume-converter`, `aquarium-volume`, and `pond-volume` all
-   target variants of "volume calculator". Decide which one owns the head term
-   and point the others at it.
+2. **Finish the depth work on the remaining high-impression pages.**
+   Completed on 28 November: `weekly-hours` (506 imp), `trip-cost` (417),
+   `exponential-growth` (404), `salary-increase` (258),
+   `daily-commute-cost` (250), `test-score-percentage` (234),
+   `ingredient-weight-converter` (220). Still open: `data-storage-converter`
+   (227) and `volume-converter` (227), both of which already render a
+   conversion table — verify the table is the right one before adding more.
+3. **Volume-cluster intent overlap — resolved 28 November.** `solid-volume`
+   owns "volume calculator"; `room-volume`, `volume-converter`,
+   `aquarium-volume` and `pond-volume` now link to it as the hub. Re-check
+   after the next export that the head term has not migrated to another URL.
 4. **Do not add pages.** The site needs depth on existing URLs, not more URLs.
 5. **Re-run the audit and build before every deploy**, and bump `seo.updatedAt`
    on anything meaningfully changed so the sitemap's `lastmod` stays truthful.
