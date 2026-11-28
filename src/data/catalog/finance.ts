@@ -1187,9 +1187,22 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
         { q: 'What discount rate should I use?', a: 'Common choices are your expected investment return (8-10%) or inflation rate (3-4%) depending on the context.' },
         { q: 'Is present value the same as net present value?', a: 'No. Net present value (NPV) subtracts the initial investment cost from the present value of future cash flows.' }
       ],
+      tables: [
+        {
+          caption: 'Present value of $10,000 received in the future',
+          columns: ['Discount rate', '5 years', '10 years', '20 years', '30 years'],
+          rows: [
+            ['3%', '$8,626.09', '$7,440.94', '$5,536.76', '$4,119.87'],
+            ['5%', '$7,835.26', '$6,139.13', '$3,768.89', '$2,313.77'],
+            ['7%', '$7,129.86', '$5,083.49', '$2,584.19', '$1,313.67'],
+            ['10%', '$6,209.21', '$3,855.43', '$1,486.44', '$573.09'],
+          ],
+          note: 'Each cell is 10,000 / (1 + r)^n. Reading across a row shows how time erodes a fixed future amount; reading down a column shows the same for the discount rate. At 10% over 30 years, $10,000 of future money is worth $573 today, which is why distant promises are discounted so heavily.',
+        },
+      ],
       related: ['compound-interest-calculator', 'inflation-adjusted-return', 'retirement-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-14', title: 'Present Value Calculator - Discount Rate Formula', description: 'Discount a future amount back to today with the discounting formula, the discount rate and the number of periods, and a worked example.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-28', title: 'Present Value Calculator - Discount Rate Formula', description: 'Discount a future amount back to today with PV = FV / (1 + r)^n, plus a table of what $10,000 in the future is worth at four discount rates.' },
   },
   {
     id: 'cagr',
@@ -1829,11 +1842,27 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'Why 2,080 hours?', a: '40 hours per week x 52 weeks = 2,080. This is the standard full-time work year used for salary conversions.' },
         { q: 'Does this include overtime?', a: 'No. This calculates based on standard hours. If you work overtime, your effective hourly rate is higher.' },
-        { q: 'How do I compare salary vs hourly jobs?', a: 'Convert the salary to hourly using this calculator, then compare. Also consider benefits, stability, and flexibility differences.' }
+        { q: 'How do I compare salary vs hourly jobs?', a: 'Convert the salary to hourly using this calculator, then compare. Also consider benefits, stability, and flexibility differences.' },
+        { q: 'What if I work 37.5 hours a week?', a: 'The standard conversion assumes 2,080 hours (40 x 52). A 37.5-hour week is 1,950 hours a year, so the same salary is worth about 6.7% more per hour: $75,000 becomes $38.46 an hour instead of $36.06. Part-year work changes the divisor the same way.' }
       ],
-      related: ['budget-calculator', 'net-worth-calculator', 'south-africa-cost-to-company-calculator'],
+      tables: [
+        {
+          caption: 'Annual salary converted at the standard 2,080-hour year',
+          columns: ['Annual salary', 'Hourly (÷2,080)', 'Daily (÷260)', 'Weekly (÷52)', 'Monthly (÷12)'],
+          rows: [
+            ['$30,000', '$14.42', '$115.38', '$576.92', '$2,500.00'],
+            ['$45,000', '$21.63', '$173.08', '$865.38', '$3,750.00'],
+            ['$60,000', '$28.85', '$230.77', '$1,153.85', '$5,000.00'],
+            ['$75,000', '$36.06', '$288.46', '$1,442.31', '$6,250.00'],
+            ['$100,000', '$48.08', '$384.62', '$1,923.08', '$8,333.33'],
+            ['$150,000', '$72.12', '$576.92', '$2,884.62', '$12,500.00'],
+          ],
+          note: 'The hourly and daily columns divide by 2,080 and 260 hours, the weekly column by 52 weeks, and the monthly column by 12 — which is why the monthly figure is not exactly the weekly figure x 4.33. All figures are gross, before tax and deductions.',
+        },
+      ],
+      related: ['budget-calculator', 'net-worth-calculator', 'south-africa-cost-to-company-calculator', 'hourly-to-annual-salary-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-14', title: 'Salary to Hourly Calculator - Real Hourly Rate', description: 'Convert an annual salary into an hourly, daily, weekly and monthly rate, and see the real hourly figure once unpaid time is taken out.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-28', title: 'Salary to Hourly Calculator - Real Hourly Rate', description: 'Convert an annual salary into an hourly, daily, weekly and monthly rate at the standard 2,080-hour year, with a table from $30,000 to $150,000.' },
   },
   {
     id: 'debt-payoff',

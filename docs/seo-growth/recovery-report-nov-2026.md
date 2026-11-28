@@ -96,15 +96,18 @@ against the shipped formula code:
 
 ### 3.3 Content depth
 
-- Pages with a data table: **46 → 72** of 303.
-- Pages under 400 body words: **14 → 8**.
-- Pages under 500 body words: **78 → 72**.
+- Pages with a data table: **46 → 74** of 303.
+- Pages under 400 body words: **14 → 6**.
+- Pages under 500 body words: **78 → 71**.
 - Pages under 600 body words: **115 → 108**.
 
-The remaining eight pages under 400 words are health calculators
-(`blood-pressure`, `metabolic-age`, `waist-to-hip`, and similar). They are
-deliberately not being padded: a table on those pages must rest on a published
-reference range, and inventing one would be worse than the thin page.
+The remaining six pages under 400 words are health and household calculators
+(`blood-pressure`, `metabolic-age`, `maintain-weight`, `budget`, `retirement`,
+`cups-to-grams`). The health ones are deliberately not being padded: a table
+there must rest on a published reference range, and inventing one would be
+worse than the thin page. `cups-to-grams` is left thin on purpose too — the
+density table now lives on `ingredient-weight-converter`, and duplicating it
+would create the near-duplicate content that caused the AdSense rejection.
 
 ### 3.4 Second depth batch (28 November 2026)
 
@@ -120,6 +123,8 @@ position, each with a table evaluated from its own shipped formula:
 | `daily-commute-cost-calculator` | 250 imp, pos 10.88 | Monthly fuel-cost table by one-way distance and consumption; **description corrected** — it promised parking and wear the tool does not calculate |
 | `test-score-percentage-calculator` | 234 imp, pos 16.49 | Correct-answers-needed table for 60–90% across 20/25/40/50-question papers, with the round-up rule explained |
 | `ingredient-weight-converter` | 220 imp | Grams per cup, tablespoon and teaspoon for all 15 ingredients the tool ships with, taken from its own density list |
+| `present-value-calculator` | thinnest page at 360 words | Discount-factor table for $10,000 across four rates and four horizons |
+| `salary-to-hourly-calculator` | 387 words | Salary → hourly/daily/weekly/monthly table from $30,000 to $150,000; **description corrected** — it promised an unpaid-time adjustment the tool does not make |
 
 Two defects found while writing these tables:
 
@@ -155,7 +160,8 @@ already distinct, so the fix was structural rather than textual:
   weekly-hours table (28 Nov).
 - `src/data/catalog/finance.ts` — freelance rate table; net-worth,
   loan-affordability, inflation-adjusted-return, debt-consolidation,
-  home-equity, savings-goal tables and example corrections.
+  home-equity, savings-goal tables and example corrections; present-value and
+  salary-to-hourly tables (28 Nov).
 - `src/data/catalog/sportsAndHome.ts` — salary-increase real-increase matrix;
   aquarium and pond volume hub links (28 Nov).
 - `src/data/catalog/construction.ts`, `src/data/catalog/conversion.ts` —
@@ -189,6 +195,8 @@ Content or metadata changed (no URL changes):
 /calculators/daily-commute-cost-calculator
 /calculators/test-score-percentage-calculator
 /calculators/ingredient-weight-converter
+/calculators/present-value-calculator
+/calculators/salary-to-hourly-calculator
 /calculators/room-volume-calculator
 /calculators/volume-converter
 /calculators/aquarium-volume-calculator
