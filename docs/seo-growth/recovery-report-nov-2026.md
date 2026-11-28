@@ -266,6 +266,19 @@ conflicting FAQ and metadata resolved in favour of the newer tool.
 The IndexNow workflow (`indexnow.yml`) runs after production deploys and
 submits the live sitemap. It could not be confirmed from this environment.
 
+### Second deploy — 28 November 2026
+
+Commit `9600780` (seven pages plus the volume-cluster links) and `8f729b0`
+(present-value and salary-to-hourly) pushed to `main`. Verified in production
+after the build:
+
+| Check | Result |
+|---|---|
+| `weekly-hours`, `exponential-growth`, `trip-cost`, `salary-increase` | 200, table rendered |
+| `daily-commute-cost`, `test-score-percentage`, `ingredient-weight` | 200, table rendered |
+| `present-value`, `salary-to-hourly` | 200, table rendered |
+| `room-volume`, `aquarium-volume`, `pond-volume`, `volume-converter` | 200, link to `solid-volume-calculator` present |
+
 ## 8. Remaining risks
 
 1. **The suppression is algorithmic, not technical.** Publishing better pages
