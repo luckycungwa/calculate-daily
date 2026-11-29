@@ -223,9 +223,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-27',
+      updatedAt: '2026-11-29',
       title: 'Ratio Calculator | Simplify & Solve Proportions',
-      description: 'Simplify ratios, solve missing proportion terms, scale values, compare two ratios and divide totals proportionally, with formulas, worked examples and a ratio table.',
+      description: 'Simplify ratios, solve missing proportion terms, scale values, compare two ratios and divide totals proportionally, with worked examples.',
     },
   },
   {
@@ -413,6 +413,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
           note: 'Each course contributes grade value × credit hours.',
         },
       ],
+      tables: [
+        {
+          caption: 'Common 4.0 grade point scale',
+          columns: ['Letter grade', 'Grade points', 'Usual percentage band'],
+          rows: [
+            ['A', '4.0', '90–100%'],
+            ['B', '3.0', '80–89%'],
+            ['C', '2.0', '70–79%'],
+            ['D', '1.0', '60–69%'],
+            ['F', '0.0', 'below 60%'],
+          ],
+          note: 'This is the most common United States mapping. Institutions differ on the percentage cut-offs, on whether an A+ carries extra points, and on how pass/fail courses count — check your own transcript key before converting.',
+        },
+      ],
       resultExplanations: [
         {
           resultLabel: 'Grade Point Average',
@@ -435,7 +449,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-28',
     },
   },
   {
@@ -626,10 +640,10 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-11-29',
       title: 'Scientific Calculator Online - Trig & Logs',
       description:
-        'Free online scientific calculator with sin, cos, tan, logs, powers, roots, factorials, DEG/RAD modes and scientific-notation input like 2.5e-3. Works on mobile with keyboard support.',
+        'Free online scientific calculator with sin, cos, tan, logs, powers, roots, factorials, DEG/RAD modes and notation like 2.5e-3. Works on mobile.',
     },
   },
   {
@@ -743,10 +757,10 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.82,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-11-29',
       title: 'Scientific Notation Calculator & Converter',
       description:
-        'Convert any number to scientific notation, engineering notation or E-notation, and multiply, divide, add or subtract numbers written as a × 10ⁿ. Includes worked exponent rules.',
+        'Convert any number to scientific notation, engineering notation or E-notation, and multiply, divide, add or subtract numbers written as a × 10ⁿ.',
     },
   },
   {
@@ -844,10 +858,10 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.78,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-11-29',
       title: 'Sig Fig Calculator - Count & Round Figures',
       description:
-        'Count significant figures in any measurement and round it to the sig figs you need. Handles leading and trailing zeros, exponent notation, and flags ambiguous values like 1200.',
+        'Count significant figures in any measurement and round it to the sig figs you need, including leading and trailing zeros and ambiguous values like 1200.',
     },
   },
   {
@@ -1055,6 +1069,26 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       howItWorks: 'The calculator multiplies 1 x 2 x 3 and so on up to n. For 0 and 1 there is nothing to multiply, so the loop never runs and the answer is 1, which is why 0! = 1 by definition. The input is rounded to a whole number first, and the field stops at 170 because 171! is larger than the biggest number JavaScript can hold.',
       example: '7! = 7 x 6 x 5 x 4 x 3 x 2 x 1 = 5,040, the number of ways to line up seven books. 5! = 120, 3! = 6, and 0! = 1. 20! = 2,432,902,008,176,640,000 — which is why factorial answers get large quickly.',
       formulas: [{ label: 'Factorial', expression: 'n! = n x (n-1) x ... x 1' }],
+      tables: [
+        {
+          caption: 'Factorials from 0! to 10!',
+          columns: ['n', 'n!'],
+          rows: [
+            ['0', '1'],
+            ['1', '1'],
+            ['2', '2'],
+            ['3', '6'],
+            ['4', '24'],
+            ['5', '120'],
+            ['6', '720'],
+            ['7', '5,040'],
+            ['8', '40,320'],
+            ['9', '362,880'],
+            ['10', '3,628,800'],
+          ],
+          note: 'Every digit is exact up to 18!. From 19! the result passes 2^53 and is stored as a double-precision approximation, and 170! is the largest value the calculator accepts before the number overflows.',
+        },
+      ],
       resultExplanations: [
         { resultLabel: 'n!', explanation: 'The factorial of n, the product of all integers from 1 to n.' }
       ],
@@ -1070,7 +1104,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['combinations-permutations-calculator', 'quadratic-formula-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'comb-perm',
@@ -1480,6 +1514,29 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       howItWorks: 'The calculator rounds the entry to a whole number, rejects anything below 2, then tries each odd divisor up to the square root of the number. One exact division proves the number is composite; if nothing divides it, the number is prime. The factor count walks the same range and adds two factors for every divisor pair, plus one when the number is a perfect square.',
       example: '97 is prime: no number from 3 to 9 divides it exactly, so its only factors are 1 and 97 and it has exactly two. 91 is not prime because 7 x 13 = 91, which gives four factors: 1, 7, 13 and 91.',
       formulas: [{ label: 'Test', expression: 'Check divisibility up to sqrt(n)' }],
+      tables: [
+        {
+          caption: 'How many primes are in each range',
+          columns: ['Range', 'Primes', 'Share of numbers'],
+          rows: [
+            ['1–100', '25', '25.0%'],
+            ['101–1,000', '143', '15.9%'],
+            ['1,001–10,000', '1,061', '11.8%'],
+            ['10,001–100,000', '8,363', '9.3%'],
+            ['100,001–1,000,000', '68,906', '7.7%'],
+          ],
+          note: 'Counts are exact for each band, not estimates. Primes thin out as numbers grow: the share of primes up to n falls roughly as 1 / ln(n), which is the prime number theorem.',
+        },
+        {
+          caption: 'Every prime below 100',
+          columns: ['Below 50', '50 to 99'],
+          rows: [
+            ['2, 3, 5, 7, 11, 13, 17, 19, 23', '53, 59, 61, 67, 71'],
+            ['29, 31, 37, 41, 43, 47', '73, 79, 83, 89, 97'],
+          ],
+          note: 'There are 25 primes below 100, 168 below 1,000, and 78,498 below one million. 2 is the only even prime; every other prime is odd.',
+        },
+      ],
       resultExplanations: [
         { resultLabel: 'Is Prime?', explanation: 'Yes when the number has no divisor other than 1 and itself.' },
         { resultLabel: 'Number of Factors', explanation: 'The total count of positive divisors. Primes have exactly 2 factors.' }
@@ -1496,7 +1553,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['gcd-lcm-calculator', 'factorial-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-13', title: 'Prime Number Checker - Test Any Whole Number', description: 'Test whether a whole number is prime and count its divisors, with the trial division method explained and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-28', title: 'Prime Number Checker - Test Any Whole Number', description: 'Test whether a whole number is prime and count its divisors, with the trial division method explained and worked examples.' },
   },
   {
     id: 'abs-value',
@@ -1574,6 +1631,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       howItWorks: 'The calculator divides the dividend by the divisor, discards the whole-number quotient, and keeps what remains. It uses the remainder operator in JavaScript, which truncates the quotient toward zero: a positive dividend gives a remainder between 0 and one less than the divisor, while a negative dividend keeps a negative remainder.',
       example: '17 mod 5 = 2, since 17 = 3 x 5 + 2. 20 mod 5 = 0 because 5 divides 20 exactly. With a negative dividend, -17 mod 5 = -2 here, whereas a floored modulo would return 3 instead.',
       formulas: [{ label: 'Modulo', expression: 'a mod n = a - n x trunc(a/n)' }],
+      tables: [
+        {
+          caption: 'Worked remainders',
+          columns: ['Expression', 'Remainder'],
+          rows: [
+            ['17 mod 5', '2'],
+            ['20 mod 5', '0'],
+            ['100 mod 7', '2'],
+            ['10 mod 3', '1'],
+            ['365 mod 7', '1'],
+            ['1000 mod 60', '40'],
+          ],
+          note: 'Each remainder is what is left after the whole-number quotient is removed: 17 = 3 × 5 + 2, and 365 = 52 × 7 + 1. The operator takes the sign of the dividend, so −17 mod 5 returns −2 here rather than 3.',
+        },
+      ],
       resultExplanations: [
         { resultLabel: 'Remainder', explanation: 'The remainder when the dividend is divided by the divisor.' }
       ],
@@ -1589,7 +1661,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['gcd-lcm-calculator', 'prime-number-checker'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'exponential-growth',
@@ -1916,6 +1988,25 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { label: 'Density Formula', expression: 'ρ = Mass / Volume' },
         { label: 'SI Units Conversion', expression: '1 kg/L = 1,000 kg/m³ = 1 g/cm³' },
       ],
+      tables: [
+        {
+          caption: 'Density of common materials',
+          columns: ['Material', 'kg/m³', 'g/cm³'],
+          rows: [
+            ['Air (sea level)', '1.2', '0.001'],
+            ['Ice', '917', '0.917'],
+            ['Water (4°C)', '1,000', '1'],
+            ['Oak (dry)', '700', '0.7'],
+            ['Concrete', '2,400', '2.4'],
+            ['Glass', '2,500', '2.5'],
+            ['Aluminium', '2,700', '2.7'],
+            ['Steel', '7,850', '7.85'],
+            ['Lead', '11,340', '11.34'],
+            ['Gold', '19,300', '19.3'],
+          ],
+          note: 'Approximate values at room temperature. Natural materials vary: dry oak runs roughly 600–900 kg/m³ and concrete 2,200–2,600 kg/m³ depending on mix, aggregate and moisture. Anything below 1 g/cm³ floats in water.',
+        },
+      ],
       resultExplanations: [
         { resultLabel: 'Kilograms per cubic meter', explanation: 'The standard International System of Units (SI) measure for volumetric mass density.' },
         { resultLabel: 'Grams per cubic centimeter', explanation: 'Commonly used in chemistry and materials science; water at 4°C has a density of 1.0 g/cm³.' },
@@ -1931,7 +2022,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['solid-volume-calculator', 'scientific-calculator', 'weight-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'aps-score',

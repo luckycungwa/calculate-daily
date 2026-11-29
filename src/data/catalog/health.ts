@@ -844,7 +844,13 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
         { id: 'diastolic', label: 'Diastolic (mmHg)', type: 'number', defaultValue: 80, suffix: 'mmHg', min: 30, max: 150 }
       ],
       results: [
-        { label: 'Pulse Pressure', formulaCode: 'systolic - diastolic', suffix: 'mmHg', accent: true }
+        {
+          label: 'Category',
+          formulaCode: '(function(){ var s = systolic, d = diastolic; if (s > 180 || d > 120) return 4; if (s >= 140 || d >= 90) return 3; if (s >= 130 || d >= 80) return 2; if (s >= 120 && d < 80) return 1; return 0; })()',
+          valueLabels: ['Normal', 'Elevated', 'Stage 1 hypertension', 'Stage 2 hypertension', 'Hypertensive crisis'],
+          accent: true
+        },
+        { label: 'Pulse Pressure', formulaCode: 'systolic - diastolic', suffix: 'mmHg' }
       ],
       formulaDescription: 'undefined',
       tips: [
@@ -854,11 +860,29 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
     },
     content: {
       intro: 'The Blood Pressure Category Calculator classifies your systolic and diastolic readings according to the American College of Cardiology and American Heart Association 2017 guidelines. It shows your combined reading and pulse pressure.',
-      howItWorks: 'Enter your systolic (top number) and diastolic (bottom number) in mmHg. The calculator shows your combined reading and pulse pressure. Normal is below 120/80, Elevated is 120-129 below 80, Stage 1 is 130-139 or 80-89, Stage 2 is 140+ or 90+, Crisis is 180+ or 120+.',
-      example: 'A reading of 138/88 mmHg: pulse pressure is 50 mmHg and falls into Stage 1 Hypertension.',
-      formulas: [{ label: 'Pulse Pressure', expression: 'Pulse Pressure = Systolic - Diastolic' }],
+      howItWorks: 'Enter your systolic (top number) and diastolic (bottom number) in mmHg. The reading is classified using the ACC/AHA 2017 rule, which takes whichever number falls in the higher category: normal is below 120 and below 80, elevated is 120-129 with diastolic below 80, stage 1 is 130-139 or 80-89, stage 2 is 140 or higher or 90 or higher, and a hypertensive crisis is above 180 or above 120. The tool also reports pulse pressure, the gap between the two numbers.',
+      example: 'A reading of 138/88 mmHg: the systolic number is in the 130-139 band and the diastolic is in the 80-89 band, so both point to Stage 1 hypertension, and the pulse pressure is 50 mmHg. A reading of 118/76 is normal because both numbers sit below their thresholds; 128/74 is elevated, since only the systolic number has crossed 120.',
+      formulas: [
+        { label: 'Pulse Pressure', expression: 'Pulse Pressure = Systolic - Diastolic' },
+        { label: 'Category', expression: 'Highest category reached by systolic or diastolic' },
+      ],
+      tables: [
+        {
+          caption: 'ACC/AHA 2017 blood pressure categories',
+          columns: ['Category', 'Systolic (mmHg)', 'Diastolic (mmHg)'],
+          rows: [
+            ['Normal', 'below 120', 'and below 80'],
+            ['Elevated', '120–129', 'and below 80'],
+            ['Stage 1 hypertension', '130–139', 'or 80–89'],
+            ['Stage 2 hypertension', '140 or higher', 'or 90 or higher'],
+            ['Hypertensive crisis', 'above 180', 'and/or above 120'],
+          ],
+          note: 'When the two numbers fall in different categories, the higher one decides. These are the 2017 American College of Cardiology and American Heart Association thresholds; some other bodies still use a 140/90 cut-off for hypertension.',
+        },
+      ],
       resultExplanations: [
-        { resultLabel: 'Pulse Pressure', explanation: 'The gap between systolic and diastolic. Normal is 30-40 mmHg. Higher values may indicate arterial stiffness.' }
+        { resultLabel: 'Category', explanation: 'The ACC/AHA 2017 band the reading falls into, decided by whichever of the two numbers is in the higher category. A single high reading is not a diagnosis; it is a reason to measure again and talk to a clinician.' },
+        { resultLabel: 'Pulse Pressure', explanation: 'The gap between systolic and diastolic. Around 30-40 mmHg is typical at rest. A persistently wider gap can reflect stiffer arteries, which is why it is reported alongside the category rather than on its own.' }
       ],
       workflowLinks: [
         { slug: 'waist-to-height-ratio-calculator', step: 'Assess central obesity alongside blood pressure.' },
@@ -866,12 +890,13 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       faqs: [
         { q: 'What is considered normal blood pressure?', a: 'Normal blood pressure is below 120/80 mmHg. Elevated blood pressure is 120-129 systolic with diastolic below 80.' },
-        { q: 'When should I see a doctor?', a: 'If your reading consistently falls in Stage 1 or higher, consult a healthcare professional. Hypertensive Crisis (180+/120+) requires immediate medical attention.' },
+        { q: 'Which number decides the category if they disagree?', a: 'The higher one. A reading of 118/86 is stage 1 hypertension because the diastolic number sits in the 80-89 band, even though the systolic number is normal. The calculator applies that rule rather than averaging the two.' },
+        { q: 'When should I see a doctor?', a: 'If your reading consistently falls in Stage 1 or higher, consult a healthcare professional. A reading above 180/120 is a hypertensive crisis and needs immediate medical attention, especially with chest pain, breathlessness, weakness, or changes in vision.' },
         { q: 'How often should I check?', a: 'If you have elevated or high readings, check daily at the same time. For normal readings, periodic checks every few months are sufficient.' }
       ],
       related: ['target-heart-rate-calculator', 'waist-to-hip-ratio-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-28' },
   },
   {
     id: 'a1c-glucose',
@@ -1396,12 +1421,12 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
   {
     id: 'metabolic-age',
     slug: 'metabolic-age-calculator',
-    name: 'Metabolic Age Calculator',
-    shortDesc: 'Compare your BMR to population averages for your age group.',
-    tagline: 'How old is your metabolism?',
+    name: 'BMR by Age Calculator',
+    shortDesc: 'See your BMR and how the same body\'s predicted BMR falls with age.',
+    tagline: 'Metabolism slows with age — here is by how much.',
     category: 'health',
     iconName: 'Activity',
-    keywords: ['metabolic age', 'metabolic age calculator', 'metabolism age', 'BMR age'],
+    keywords: ['metabolic age', 'metabolic age calculator', 'metabolism age', 'BMR age', 'bmr by age', 'resting metabolism by age'],
     kind: 'config',
     config: {
       fields: [
@@ -1415,30 +1440,57 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       formulaDescription: 'undefined',
       tips: [
-      'Muscle tissue burns more calories than fat. Building muscle can lower your metabolic age.',
-      'Metabolic age is an estimate. Individual variation is significant.'
+      'BMR is the energy used at complete rest; daily movement sits on top of it.',
+      'The age term subtracts 5 kcal per year, so the predicted fall is about 50 kcal per decade at constant weight and height.'
       ],
     },
     content: {
-      intro: 'The Metabolic Age Calculator compares your Basal Metabolic Rate to average BMR values for your age group. If your metabolic age is higher than your actual age, your metabolism is slower than average.',
-      howItWorks: 'Your BMR is calculated using the Mifflin-St Jeor equation. It is then compared to average BMR values for your age group. A lower metabolic age than chronological age indicates a faster metabolism.',
-      example: 'A 35-year-old with a BMR of 1,650 kcal might have a metabolic age of 30, indicating a faster-than-average metabolism for their age group.',
-      formulas: [{ label: 'BMR', expression: 'BMR = 10W + 6.25H - 5A + 5 (male)' }],
+      intro: 'This calculator reports your basal metabolic rate with the Mifflin-St Jeor equation and shows how the same body\'s predicted BMR falls with age. It deliberately does not print a single "metabolic age" figure: that number needs a reference population measured the same way, and running one prediction equation against itself always returns your real age.',
+      howItWorks: 'BMR is the energy your body spends at complete rest — breathing, circulation, cell repair — before any walking, working, or training is added. Mifflin-St Jeor is the equation most dietitians use: 10 × weight in kg, plus 6.25 × height in cm, minus 5 × age, plus 5 for men and minus 161 for women. Because the age term is subtracted once per year, the prediction falls by about 50 kcal per decade at a fixed weight and height. Real decline is usually steeper, because muscle mass tends to fall with age and muscle burns more energy at rest than fat does.',
+      example: 'A 35-year-old man at 70 kg and 175 cm: 700 + 1,093.75 − 175 + 5 = 1,623.75, or about 1,624 kcal a day at rest. The same body at 45 predicts 1,574 kcal and at 65 predicts 1,474 kcal, so the age term alone removes 50 kcal per decade. Eating below that resting figure for long is not a shortcut, because daily movement sits on top of it.',
+      formulas: [
+        { label: 'BMR, men', expression: 'BMR = 10W + 6.25H − 5A + 5' },
+        { label: 'BMR, women', expression: 'BMR = 10W + 6.25H − 5A − 161' },
+      ],
+      tables: [
+        {
+          caption: 'Predicted BMR by age at 70 kg and 175 cm',
+          columns: ['Age', 'Men (kcal/day)', 'Women (kcal/day)'],
+          rows: [
+            ['20', '1,699', '1,533'],
+            ['30', '1,649', '1,483'],
+            ['40', '1,599', '1,433'],
+            ['50', '1,549', '1,383'],
+            ['60', '1,499', '1,333'],
+            ['70', '1,449', '1,283'],
+            ['80', '1,399', '1,233'],
+          ],
+          note: 'Both columns hold weight and height fixed so only age changes, and every row is the Mifflin-St Jeor equation at those values. It is a population average: two people of the same age, weight, and height can differ by a few hundred calories depending on muscle mass.',
+        },
+      ],
       resultExplanations: [
-        { resultLabel: 'Your BMR', explanation: 'Your Basal Metabolic Rate. Compare to age-group averages: a lower BMR than average means higher metabolic age.' }
+        { resultLabel: 'Your BMR', explanation: 'The calories your body would use in a day at complete rest, from the Mifflin-St Jeor equation. Multiply it by an activity factor to get maintenance calories.' }
       ],
       workflowLinks: [
         { slug: 'bmr-calculator', step: 'Get your detailed BMR breakdown.' },
         { slug: 'tdee-calculator', step: 'Calculate your total daily energy expenditure.' }
       ],
       faqs: [
-        { q: 'What is metabolic age?', a: 'It compares your BMR to average BMR values for your age group. A lower number than your real age means a faster metabolism.' },
-        { q: 'How can I lower my metabolic age?', a: 'Build muscle through resistance training, eat adequate protein, and stay active throughout the day.' },
-        { q: 'Is metabolic age accurate?', a: 'It is a useful estimate but not a precise measurement. Individual metabolism varies based on genetics, muscle mass, and other factors.' }
+        { q: 'What is metabolic age?', a: 'It is a comparison, not a measurement: your BMR is matched against the average for a younger or older group. Producing one needs a reference population measured with the same method, so a calculator that applies a single formula twice will always return your actual age. This page shows the BMR itself and the age trend, which is the part that can be stated honestly.' },
+        { q: 'Why does BMR fall with age?', a: 'Two reasons. The equation subtracts 5 kcal per year directly, and body composition usually shifts after about 30 as muscle mass falls and fat mass rises. Muscle is metabolically active at rest, so losing it lowers the total. Resistance training and adequate protein slow that change, which is why two 60-year-olds of the same weight can differ by a few hundred calories a day.' },
+        { q: 'How accurate is Mifflin-St Jeor?', a: 'It is the equation most clinicians and dietitians use and generally lands within about 10% for adults. It tends to overestimate in very muscular people and in obesity, and it says nothing about how much you move — that is what an activity multiplier or a TDEE calculator adds.' },
+        { q: 'Should I eat exactly my BMR?', a: 'No. BMR is the resting floor, not a target. Anyone who walks, works, or trains burns more than this, so eating at BMR creates a deficit. Use it as the base and multiply by an activity factor before setting an intake.' }
       ],
       related: ['bmr-calculator', 'tdee-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-08-22' },
+    seo: {
+      status: 'index',
+      reviewStatus: 'reviewed',
+      priority: 0.7,
+      updatedAt: '2026-11-28',
+      title: 'BMR by Age - How Metabolism Changes With Age',
+      description: 'See your BMR from the Mifflin-St Jeor equation and how the same body\'s predicted resting metabolism falls with age, with a decade-by-decade table.',
+    },
   },
   {
     id: 'caffeine-limit',
@@ -1623,8 +1675,22 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
     content: {
       intro: 'The Weight Maintenance Calories Calculator determines the precise number of calories needed to maintain your current weight. It combines your BMR with an activity multiplier to give you your Total Daily Energy Expenditure.',
       howItWorks: 'Calculate your BMR using Mifflin-St Jeor, then multiply by an activity factor. Sedentary: 1.2, Light activity: 1.375, Moderate: 1.55, Very active: 1.725, Extra active: 1.9.',
-      example: 'A 70 kg, 175 cm, 35-year-old male who exercises moderately: BMR = 1,658, TDEE = 1,658 x 1.55 = 2,570 kcal/day.',
+      example: 'A 70 kg, 175 cm, 35-year-old man: BMR = 700 + 1,093.75 − 175 + 5 = 1,623.75, or about 1,624 kcal a day. At the moderate multiplier that is 1,624 × 1.55 = 2,517 kcal a day to hold his weight. The same man at a desk job with no exercise needs about 1,949 kcal, and at the top activity level about 3,085 kcal — a spread of more than 1,100 kcal from activity alone.',
       formulas: [{ label: 'TDEE', expression: 'TDEE = BMR x Activity Factor' }],
+      tables: [
+        {
+          caption: 'Maintenance calories by activity level',
+          columns: ['Activity level', 'Multiplier', 'Calories per day'],
+          rows: [
+            ['Sedentary', '1.2', '1,949'],
+            ['Lightly active', '1.375', '2,233'],
+            ['Moderately active', '1.55', '2,517'],
+            ['Very active', '1.725', '2,801'],
+            ['Extra active', '1.9', '3,085'],
+          ],
+          note: 'Every row uses the same 70 kg, 175 cm, 35-year-old man with a BMR of 1,623.75 kcal, so the multiplier is the only thing that changes. Choose the row that matches your normal week rather than your best one.',
+        },
+      ],
       resultExplanations: [
         { resultLabel: 'Maintenance Calories', explanation: 'Your estimated total daily energy expenditure (TDEE). Eating this amount maintains your current weight.' }
       ],
@@ -1635,11 +1701,11 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       faqs: [
         { q: 'How do I find my maintenance calories?', a: 'Calculate your BMR, multiply by your activity factor. Adjust over 2-3 weeks based on weight changes.' },
         { q: 'Does exercise increase maintenance?', a: 'Yes. A very active person burns significantly more than a sedentary person at the same weight.' },
-        { q: 'Do maintenance calories change with age?', a: 'Yes. BMR drops about 1-2% per decade after age 25, reducing maintenance calories.' }
+        { q: 'Do maintenance calories change with age?', a: 'Yes. The age term in Mifflin-St Jeor removes 5 kcal per year, which is about 50 kcal — roughly 3% — per decade at these values, before any change in muscle mass is counted. Real decline is often steeper, because muscle mass tends to fall after about 30.' }
       ],
       related: ['bmr-calculator', 'tdee-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-28' },
   },
   {
     id: 'running-calories',

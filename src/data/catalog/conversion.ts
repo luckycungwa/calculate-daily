@@ -90,6 +90,30 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
           note: 'Weight equals volume times ingredient density.',
         },
       ],
+      tables: [
+        {
+          caption: 'Reference weights by ingredient',
+          columns: ['Ingredient', '½ cup', '1 cup', '2 cups'],
+          rows: [
+            ['All-purpose flour', '60 g', '120 g', '240 g'],
+            ['Bread flour', '63.5 g', '127 g', '254 g'],
+            ['Cake flour', '57 g', '114 g', '228 g'],
+            ['Whole-wheat flour', '60 g', '120 g', '240 g'],
+            ['Granulated sugar', '100 g', '200 g', '400 g'],
+            ['Brown sugar (packed)', '106.5 g', '213 g', '426 g'],
+            ['Powdered sugar', '60 g', '120 g', '240 g'],
+            ['Butter', '113.4 g', '226.8 g', '453.6 g'],
+            ['Water', '118.3 g', '236.6 g', '473.2 g'],
+            ['Milk', '122 g', '244 g', '488 g'],
+            ['Honey', '170 g', '340 g', '680 g'],
+            ['Rolled oats', '45 g', '90 g', '180 g'],
+            ['Cocoa powder', '42.5 g', '85 g', '170 g'],
+            ['Table salt', '136.5 g', '273 g', '546 g'],
+            ['Uncooked white rice', '92.5 g', '185 g', '370 g'],
+          ],
+          note: 'A US cup is 236.6 mL. Figures are the density value multiplied by the cup count, so a heavier scoop of flour will land above 120 g per cup and a sifted one below it.',
+        },
+      ],
       resultExplanations: [
         {
           resultLabel: 'Grams',
@@ -103,7 +127,7 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
       ],
       faqs: [
         { q: 'Why do recipes differ on cups to grams?', a: 'Because how flour is scooped changes its density. Standard reference values assume lightly spooned flour, around 120 g per cup.' },
-        { q: 'How many grams is one cup of flour?', a: 'All-purpose flour is approximately 120 grams per US cup. Whole-wheat flour runs a bit heavier at about 130 grams.' },
+        { q: 'How many grams is one cup of flour?', a: 'All-purpose flour is approximately 120 grams per US cup, which is the reference value this converter uses. Some charts list whole-wheat flour at 130 grams because a coarser mill packs more into the cup, so check the value against the flour you are actually using.' },
         { q: 'Is it better to bake by weight?', a: 'Yes. Weighing ingredients is far more consistent and reproducible than volume measures, which is why professional recipes use grams.' },
       ],
       related: ['oz-to-cups-calculator', 'volume-converter', 'recipe-scaling-calculator'],
@@ -112,7 +136,7 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.75,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-28',
     },
   },
   {

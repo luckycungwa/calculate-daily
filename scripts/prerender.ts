@@ -702,7 +702,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
     '/about': '2026-11-13',
     '/contact': '2026-11-13',
     '/widgets': '2026-11-14',
-    '/privacy': '2026-11-13',
+    '/privacy': '2026-11-28',
     '/terms': '2026-11-13',
     '/disclaimer': '2026-11-13',
     '/savings-goal': '2026-11-06',

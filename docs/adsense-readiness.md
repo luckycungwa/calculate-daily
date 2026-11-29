@@ -222,3 +222,56 @@ of the site.
 | `src/lib/router.tsx`, `src/App.tsx`, `src/lib/pageRegistry.ts`, `scripts/prerender.ts` | `/disclaimer` route, static page, sitemap, `lastmod`, priority |
 | `src/components/Footer.tsx` | Disclaimer link on every page |
 | `docs/launch-checklist.md` | AdSense gate added |
+
+## Risk sweep, 2026-11-29
+
+A second pass looked specifically for claims that were false, tools that did not do what
+their page promised, and metadata that was being truncated. Nothing here changes the
+publisher-side blockers above.
+
+### Corrected inaccuracies
+
+| Page | Was | Now |
+| --- | --- | --- |
+| `/privacy` | Said the site loads fonts from Google Fonts. It self-hosts them from `/fonts`, so no Google Fonts request is made. | States that fonts are served from this domain. |
+| `/privacy` | Said "This site is supported by advertising" and described a CMP in the present tense, while no ad code or CMP ships. | Both statements are conditional on advertising being enabled, and say no advertising cookie is set while it is off. |
+| `/privacy` | No retention, rights, children, or change sections. | Added Data Retention, Your Rights (POPIA and, where applicable, EEA/UK law), Children, and Changes to This Policy. "Last updated" moved to 2026-11-28. |
+| `blood-pressure-calculator` | Named a category calculator, but the tool only returned pulse pressure; the categories existed only in prose. | The tool now returns the ACC/AHA 2017 category from the reading, plus a sourced category table. |
+| `metabolic-age-calculator` | Promised a metabolic age but returned BMR. A metabolic age needs a reference population; applying one equation twice always returns the real age. | Renamed to "BMR by Age", keeps the slug and the "metabolic age" keywords, shows BMR plus a decade-by-decade table, and explains in an FAQ why a single metabolic-age number is not produced. |
+| `maintain-weight-calculator` | Example said BMR 1,658 and TDEE 2,570, which the page's own Mifflin-St Jeor formula does not produce (1,623.75 × 1.55 = 2,517). | Example recomputed from the shipped formula, plus an activity-multiplier table. The age FAQ now matches the equation (−50 kcal/decade, not 1–2%). |
+| `cups-to-grams-calculator` | FAQ said whole-wheat flour is about 130 g/cup while the converter uses 120. | FAQ matches the shipped density and explains why other charts differ. |
+
+### Depth added
+
+Formula-derived tables, computed from each page's own constants rather than typed from
+memory: `cups-to-grams-calculator`, `prime-number-checker` (exact prime counts per band and
+the primes below 100, from a sieve), `simple-interest-calculator`, `budget-calculator`,
+`gpa-calculator`, `blood-pressure-calculator`, `metabolic-age-calculator`,
+`maintain-weight-calculator`.
+
+### Metadata
+
+Five indexable descriptions exceeded the 160-character limit and were being clamped
+mid-phrase: `ratio-proportion-calculator`, `scientific-calculator`,
+`scientific-notation-calculator`, `significant-figures-calculator`,
+`south-africa-retirement-lump-sum-tax-calculator`. All five rewritten to finish inside the
+limit.
+
+### Verified, not assumed
+
+- `/about` was reported as containing mojibake. The live HTML contains zero U+FFFD
+  replacement characters; the artefact was the local console encoding. No change made.
+- No internal link points at any of the eight redirect sources in `vercel.json`.
+- A missing calculator URL returns HTTP 404 with the site shell, not a soft 200.
+- Every calculator page already carries a visible "Published and checked by … · Last
+  reviewed: …" byline and links to the methodology page. No date is invented: it comes from
+  `seo.updatedAt`.
+- The live build loads no analytics and no ad script, and sets no cookie of its own. GA4 is
+  compiled out unless `VITE_GA4_ID` is set at build time.
+
+### Still publisher-side
+
+Unchanged: the CMP, the ad code, AdSense ownership verification, and the Search Console
+manual checks (Manual Actions, Security Issues, URL Inspection). Approval is not guaranteed
+by any amount of on-page work; these remove the defects a reviewer can actually see.
+

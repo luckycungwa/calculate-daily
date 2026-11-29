@@ -486,6 +486,23 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       howItWorks: 'Whole hours are the seconds divided by 3,600, rounded down. The remainder is then divided by 60 for whole minutes, and whatever is left is the seconds component. Each output is the remainder after the larger unit is taken out, so the three values always rebuild the original input.',
       example: '3,661 seconds: 3,661 / 3,600 = 1 hour, leaving 61 seconds; 61 / 60 = 1 minute, leaving 1 second. The result is 1 hour, 1 minute, 1 second. A 90-second clip is 0 hours, 1 minute, 30 seconds, and 7,200 seconds is exactly 2 hours.',
       formulas: [{ label: 'Convert', expression: 'h = floor(s/3600), m = floor(s%3600/60), sec = s%60' }],
+      tables: [
+        {
+          caption: 'Common second counts as hours, minutes and seconds',
+          columns: ['Seconds', 'Hours, minutes, seconds'],
+          rows: [
+            ['60', '0 h 1 min 0 s'],
+            ['300', '0 h 5 min 0 s'],
+            ['900', '0 h 15 min 0 s'],
+            ['3,600', '1 h 0 min 0 s'],
+            ['5,400', '1 h 30 min 0 s'],
+            ['7,200', '2 h 0 min 0 s'],
+            ['86,400', '24 h 0 min 0 s'],
+            ['90,061', '25 h 1 min 1 s'],
+          ],
+          note: 'Each row is the input run through the same three remainders the calculator uses, so the components always add back to the original count. 86,400 seconds is exactly one 24-hour day.',
+        },
+      ],
       resultExplanations: [
         { resultLabel: 'Hours', explanation: 'The whole hours component.' },
         { resultLabel: 'Minutes', explanation: 'The remaining minutes after extracting hours.' },
@@ -503,7 +520,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['minutes-to-hours-calculator', 'time-zone-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'minutes-to-hours',

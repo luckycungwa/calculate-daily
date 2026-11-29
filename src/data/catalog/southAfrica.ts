@@ -1360,10 +1360,10 @@ export const SOUTH_AFRICA_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-21',
+      updatedAt: '2026-11-29',
       title: 'Retirement Lump Sum Tax Calculator - SARS',
       description:
-        'Work out the tax on a South African retirement fund lump sum with the SARS withdrawal and retirement tables for the 2026/27 tax year, including earlier lump sums.',
+        'Work out the tax on a South African retirement fund lump sum with the SARS withdrawal and retirement tables for 2026/27, including earlier lump sums.',
     },
   },
 ];
