@@ -168,14 +168,14 @@ The footer carries the estimates disclaimer on every page and links to `/disclai
 
 None of these are content defects; they are launch steps.
 
-0. **The canonical host does not resolve.** On 2026-12-03 `www.totalcalculation.com`
-   returns NXDOMAIN from both Cloudflare nameservers (`devin.ns.cloudflare.com`,
-   `leah.ns.cloudflare.com`) and from public resolvers, while the apex
-   `totalcalculation.com` resolves to Vercel and 308-redirects to the `www` host that does
-   not exist. Every request from a crawler or a reviewer therefore fails at DNS. The fix is
-   in Cloudflare/Vercel, not in this repository: add a `www` CNAME (or add `www` as a Vercel
-   domain), or point the apex at the build and drop the apex-to-`www` redirect. Until then
-   nothing on this page can be crawled, ranked, or reviewed.
+0. **RESOLVED 2026-12-03.** The canonical host did not resolve earlier the same day:
+   `www.totalcalculation.com` returned NXDOMAIN from both Cloudflare nameservers while the
+   apex 308-redirected to it, so every crawler request failed at DNS. A `www` CNAME to
+   `fe774c158ce937d4.vercel-dns-017.com` now exists and the host serves the build. See
+   "Deploy verification, 2026-12-03" below. One follow-up remains: the apex now answers 200
+   with the same content instead of 301-redirecting to `www`. Canonicals point at `www`, so
+   Google will consolidate the two hosts, but an apex-to-`www` redirect in Vercel would remove
+   the duplicate-host ambiguity entirely.
 
 1. **Consent management platform.** A Google-certified CMP must be configured in AdSense
    (Privacy & messaging) before ads serve in the EEA, the UK, or Switzerland. It is a
@@ -254,6 +254,24 @@ first and the table built from the corrected formula.
 The site now has no page that is both table-free and under 800 words. That is a content
 floor, not a ranking guarantee: it removes the thin-page defect a reviewer can see, and it
 does not make up for the DNS outage above.
+
+## Deploy verification, 2026-12-03
+
+Checked against the live host, not the local build:
+
+- `www.totalcalculation.com` resolves via a Vercel CNAME and returns 200.
+- All 336 sitemap URLs crawled: **336/336 return 200, carry a self-referencing canonical,
+  have exactly one `<h1>`, and none is `noindex`.** Zero problems.
+- The serving build includes the newest content: the scientific-calculator expression table,
+  both golf tables, and the password-entropy table are all present in the live HTML, and
+  every page touched today renders "Last reviewed: 3 December 2026".
+- `dist/sitemap.xml` matches the live sitemap: 336 URLs, 52 of them at `2026-12-03`.
+- `robots.txt` allows crawling and declares the `www` sitemap. A missing calculator returns a
+  real 404. `/embed/:slug` is frameable and `noindex`.
+- `ads.txt` is live and names `pub-8180440849942257`.
+- No ad script, no GA4, no CMP in the page source, which is the expected pre-approval state.
+- IndexNow re-submitted the deployed sitemap after the DNS fix: 336 URLs accepted (HTTP 200).
+  The post-deploy workflow had run while the host was unreachable.
 
 ## Risk sweep, 2026-11-29
 
