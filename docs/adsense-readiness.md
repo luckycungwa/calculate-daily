@@ -255,6 +255,35 @@ The site now has no page that is both table-free and under 800 words. That is a 
 floor, not a ranking guarantee: it removes the thin-page defect a reviewer can see, and it
 does not make up for the DNS outage above.
 
+## Internal link pass, 2026-12-03
+
+The US-filtered Search Console export showed the site's weakest internal-link coverage on
+exactly the pages with the most commercial intent. Inbound internal links before this pass,
+counted from `dist/calculators/*.html` as distinct pages linking to each slug:
+
+| Page | Inbound before | Inbound now |
+| --- | --- | --- |
+| `meters-to-feet-calculator` | 1 | 5 |
+| `mph-to-kph-calculator` | 1 | 4 |
+| `prime-number-checker` | 2 | 5 |
+| `car-loan-calculator` | 2 | 7 |
+| `minutes-to-hours-calculator` | 2 | 7 |
+| `test-score-percentage-calculator` | 4 | 6 |
+| `solid-volume-calculator` | 6 | 10 |
+| `slope-calculator` | 7 | 7 |
+| `data-storage-converter` | 6 | 6 |
+
+Twenty-eight links were added by prepending the target slug to the `related` array of a
+topically adjacent page (for example `loan-payment-calculator`, `amortization-schedule-calculator`
+and `debt-consolidation-calculator` now point at `car-loan-calculator`). No URL changed, no
+link was removed, and the audit confirms every target exists and no entry self-references.
+`seo.updatedAt` was bumped to `2026-12-03` on all 28 changed entries, so the sitemap now
+carries 80 pages dated today instead of 52.
+
+This is a crawl-and-discovery change, not a ranking claim. It gives Google a second and third
+path to pages that previously had one, which matters most for the pages sitting at position
+41-100 with real impressions.
+
 ## Deploy verification, 2026-12-03
 
 Checked against the live host, not the local build:

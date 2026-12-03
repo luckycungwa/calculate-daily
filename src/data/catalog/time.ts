@@ -75,13 +75,13 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { q: 'Why do payroll systems want decimal hours?', a: 'Because they multiply hours by a rate. 8 hours 30 minutes cannot be multiplied directly, but 8.5 can. Converting 30 minutes to 0.5 hours is the step, and treating it as 0.30 overpays or underpays depending on direction — always check which the timesheet expects.' },
         { q: 'How is overtime counted?', a: 'This tool reports anything over 8 hours in the shift, which is a common daily threshold. Many jurisdictions use a weekly threshold of 40 hours instead, or a mix, so use the figure as a reference and apply your own rules.' },
       ],
-      related: ['decimal-hours-calculator', 'days-to-weeks-calculator', 'hourly-to-annual-salary-calculator'],
+      related: ['minutes-to-hours-calculator', 'decimal-hours-calculator', 'days-to-weeks-calculator', 'hourly-to-annual-salary-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-12-03',
       title: 'Work Hours Calculator - Shift Hours & Breaks',
       description: 'Turn a start time, an end time and an unpaid break into the hours you actually worked, in decimal hours and in minutes, overnight shifts included.',
     },
@@ -162,13 +162,13 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { q: 'Should I round the decimal hours?', a: 'Follow whatever your employer or client specifies. Many payroll systems round to the nearest quarter hour, some to a tenth. Round the final figure, not the minutes, and state the rule on the invoice so the total is reproducible.' },
         { q: 'Does this handle time over 24 hours?', a: 'Yes, the hours field has no upper limit, so a 30-hour week entered as 30 hours 0 minutes converts normally. For a full week of shifts, add the daily decimal hours together first, then bill the total.' },
       ],
-      related: ['work-hours-calculator', 'days-to-weeks-calculator', 'hourly-to-annual-salary-calculator'],
+      related: ['minutes-to-hours-calculator', 'work-hours-calculator', 'days-to-weeks-calculator', 'hourly-to-annual-salary-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-29',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -483,9 +483,9 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { q: 'Does it handle seconds?', a: 'This calculator works with hours and minutes. For seconds precision, use the seconds to time converter.' },
         { q: 'Can I subtract time?', a: 'No. The fields only accept zero or positive values. To find the gap between two clock times, use the work hours calculator with a start and end time.' }
       ],
-      related: ['time-zone-converter', 'weekly-hours-calculator'],
+      related: ['minutes-to-hours-calculator', 'time-zone-converter', 'weekly-hours-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'Time Adder - Add Hours and Minutes', description: 'Add two or three blocks of hours and minutes and get the total in hours and minutes, with the carry from minutes to hours shown.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03', title: 'Time Adder - Add Hours and Minutes', description: 'Add two or three blocks of hours and minutes and get the total in hours and minutes, with the carry from minutes to hours shown.' },
   },
   {
     id: 'timezone-converter',
@@ -751,9 +751,9 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { q: 'Can I use this for deadlines?', a: 'Yes. Enter the deadline hour and minute as the target, and add a day ahead for each midnight between now and then.' },
         { q: 'Does it handle multi-day differences?', a: 'Yes, up to 30 days ahead. 06:00 two days from now is 40 hours after 14:00 today, because two 24-hour days are added before the subtraction.' }
       ],
-      related: ['sleep-cycle-calculator', 'add-days-to-date'],
+      related: ['minutes-to-hours-calculator', 'sleep-cycle-calculator', 'add-days-to-date'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-12-03' },
   },
   {
     id: 'weekly-hours',
@@ -1067,9 +1067,9 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
         { q: 'Should I subtract paid breaks?', a: 'No. Enter only unpaid break minutes; paid breaks remain part of the hours worked.' },
         { q: 'What if the break is longer than the shift?', a: 'The calculator shows a validation message rather than producing a negative shift duration.' },
       ],
-      related: ['work-hours-calculator', 'weekly-hours-calculator', 'salary-to-hourly-calculator'],
+      related: ['minutes-to-hours-calculator', 'work-hours-calculator', 'weekly-hours-calculator', 'salary-to-hourly-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'unix-timestamp',

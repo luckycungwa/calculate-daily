@@ -334,13 +334,13 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'What if the fraction is improper?', a: 'Improper fractions where the numerator exceeds the denominator produce percentages above 100%, which the calculator handles correctly.' },
         { q: 'What is 1/3 as a percentage?', a: '1/3 is 33.33% when rounded to two decimals. The tool displays repeating fractions with two-decimal precision.' },
       ],
-      related: ['percentage-calculator', 'ratio-proportion-calculator', 'gpa-calculator'],
+      related: ['test-score-percentage-calculator', 'percentage-calculator', 'ratio-proportion-calculator', 'gpa-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-29',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -923,6 +923,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         },
       ],
       related: [
+        'solid-volume-calculator',
         'scientific-notation-calculator',
         'scientific-calculator',
         'rounding-calculator',
@@ -933,7 +934,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.78,
-      updatedAt: '2026-11-29',
+      updatedAt: '2026-12-03',
       title: 'Sig Fig Calculator - Count & Round Figures',
       description:
         'Count significant figures in any measurement and round it to the sig figs you need, including leading and trailing zeros and ambiguous values like 1200.',
@@ -1219,9 +1220,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'Are the digits exact?', a: 'Up to 18! every digit is exact. From 19! onward the value exceeds 2^53, so it is stored as a double-precision approximation and the trailing digits are not guaranteed.' },
         { q: 'Where are factorials used?', a: 'Probability, combinations, permutations, Taylor series expansions, and many areas of pure mathematics.' }
       ],
-      related: ['combinations-permutations-calculator', 'quadratic-formula-calculator'],
+      related: ['prime-number-checker', 'combinations-permutations-calculator', 'quadratic-formula-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'comb-perm',
@@ -1434,9 +1435,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'Can I use it to check if a triangle is right?', a: 'Yes. Measure all three sides and test whether the two shorter ones squared add up to the longest squared. Builders use the 3-4-5 version to square a corner on site, because a tape measure gives the check without a protractor.' },
         { q: 'How do I find a leg instead of the hypotenuse?', a: 'Rearrange the formula: b = √(c² − a²). With a hypotenuse of 13 and one leg of 5, the other leg is √(169 − 25) = 12. This calculator takes the two legs, so enter them here and use the hypotenuse it returns.' },
       ],
-      related: ['distance-formula-calculator', 'slope-calculator', 'circle-area-calculator'],
+      related: ['solid-volume-calculator', 'distance-formula-calculator', 'slope-calculator', 'circle-area-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'circle',
@@ -1498,9 +1499,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'Why does doubling the radius quadruple the area?', a: 'Area depends on the radius squared. Doubling r multiplies r^2 by 4, so the area grows four times while the circumference only doubles.' },
         { q: 'Is pi infinite?', a: 'Pi is an irrational number with an infinite non-repeating decimal expansion. It cannot be expressed as a fraction.' }
       ],
-      related: ['pythagorean-theorem-calculator', 'distance-formula-calculator'],
+      related: ['solid-volume-calculator', 'pythagorean-theorem-calculator', 'distance-formula-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'slope',
@@ -1690,9 +1691,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is rounding to significant figures?', a: 'Significant figures count meaningful digits rather than decimal places. For example, 3.14159 to 4 significant figures is 3.142.' },
         { q: 'Why does rounding matter?', a: 'Rounding errors accumulate in calculations. Choosing the right precision prevents misleading results without pretending to a precision the input never had.' }
       ],
-      related: ['percentage-calculator', 'exponent-root-calculator', 'significant-figures-calculator'],
+      related: ['prime-number-checker', 'percentage-calculator', 'exponent-root-calculator', 'significant-figures-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-12-03' },
   },
   {
     id: 'prime-check',
@@ -1835,9 +1836,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { q: 'How is it different from subtraction?', a: 'Subtraction keeps direction: 3 - 8 = -5. Absolute value removes it, so |3 - 8| = 5, which is the distance between the two numbers.' },
         { q: 'What is absolute value used for?', a: 'Measuring distance, error margins, signal strength, and any context where direction does not matter.' }
       ],
-      related: ['distance-formula-calculator', 'modulo-calculator'],
+      related: ['prime-number-checker', 'distance-formula-calculator', 'modulo-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-12-03' },
   },
   {
     id: 'modulo',
@@ -2814,9 +2815,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
           a: 'Yes. P50 is the median under this interpolation method. The 25th and 75th percentiles are the first and third quartiles, and their difference is the interquartile range.',
         },
       ],
-      related: ['mean-median-mode-calculator', 'standard-deviation-calculator', 'z-score-calculator'],
+      related: ['test-score-percentage-calculator', 'mean-median-mode-calculator', 'standard-deviation-calculator', 'z-score-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'margin-of-error',
@@ -3267,9 +3268,9 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
           a: 'Yes. Heron\u2019s formula depends only on side lengths, so it works for acute, right, and obtuse triangles alike. That is why it is used here instead of the half-base-times-height form.',
         },
       ],
-      related: ['pythagorean-theorem-calculator', 'circle-area-calculator', 'slope-calculator'],
+      related: ['solid-volume-calculator', 'pythagorean-theorem-calculator', 'circle-area-calculator', 'slope-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'fraction-to-decimal',

@@ -419,13 +419,13 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
           a: 'Whatever is left. Take 15% out of 240 and 204 remains - which is the other 85%. That is how you work out a "pay 20% now, the rest later" split.',
         },
       ],
-      related: ['percentage-calculator', 'percent-change-calculator', 'percent-difference-calculator', 'discount-sales-tax-calculator'],
+      related: ['test-score-percentage-calculator', 'percentage-calculator', 'percent-change-calculator', 'percent-difference-calculator', 'discount-sales-tax-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-29',
+      updatedAt: '2026-12-03',
       title: 'What Is X% of Y? - Percent of a Number Calculator',
       description:
         'Find what percentage of a number is: 15% of 240 is 36. Includes the remainder, the fraction form, and how to work out an unknown percentage.',

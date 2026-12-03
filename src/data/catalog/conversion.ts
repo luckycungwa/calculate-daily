@@ -310,13 +310,13 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
         { q: 'Does it include nautical miles?', a: 'No. This converter stops at the statute mile; a nautical mile is 1,852 m and belongs to navigation rather than everyday length. The speed converter handles knots, which are nautical miles per hour.' },
         { q: 'Why is a mile 1,609.344 m?', a: 'The mile is defined as exactly 5,280 feet, and the foot as 0.3048 m, so the mile follows from those two definitions. Nothing in the chain is rounded, which is why a conversion can be reversed without drift.' },
       ],
-      related: ['temperature-converter', 'weight-converter', 'room-area-calculator'],
+      related: ['meters-to-feet-calculator', 'temperature-converter', 'weight-converter', 'room-area-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.8,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-12-03',
       title: 'Length Converter - Metres, Feet & Miles',
       description: 'Convert length between millimetres, metres, centimetres, inches, feet, yards and miles, with the exact factors and a conversion table.',
     },
@@ -418,13 +418,13 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
         { q: 'How do I convert m/s to km/h?', a: 'Multiply by 3.6. A 10 m/s run is 36 km/h; Usain Bolt\'s 100 m record averaged about 10.44 m/s, which is 37.6 km/h over the whole race.' },
         { q: 'Why are wind speeds sometimes in knots and sometimes in mph?', a: 'Tradition rather than physics. Marine and aviation forecasts use knots, land forecasts in the US use mph, and most of the rest of the world uses km/h or m/s. Converting lets you compare a hurricane advisory with a local weather app.' },
       ],
-      related: ['length-converter', 'running-pace-calculator', 'fuel-cost-calculator'],
+      related: ['mph-to-kph-calculator', 'length-converter', 'running-pace-calculator', 'fuel-cost-calculator'],
     },
     seo: {
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -739,9 +739,9 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
         { q: 'How do I convert cm to inches?', a: 'Divide centimeters by 2.54. A 30 cm ruler is about 11.8 inches.' },
         { q: 'Is a 55-inch TV really 55 inches?', a: 'The diagonal screen area is 55 inches. The width and height in cm depend on the aspect ratio.' }
       ],
-      related: ['cm-to-inches-calculator', 'feet-to-meters-calculator', 'length-converter'],
+      related: ['meters-to-feet-calculator', 'cm-to-inches-calculator', 'feet-to-meters-calculator', 'length-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-11-13', title: 'Inches to Cm - 1 in = 2.54 cm', description: 'Convert inches to centimeters with the exact factor: 1 in = 2.54 cm. Includes a conversion table and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-12-03', title: 'Inches to Cm - 1 in = 2.54 cm', description: 'Convert inches to centimeters with the exact factor: 1 in = 2.54 cm. Includes a conversion table and worked examples.' },
   },
   {
     id: 'cm-inches',
@@ -769,9 +769,9 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is 180 cm in feet and inches?', a: '180 cm is about 5 feet 11 inches.' },
         { q: 'How accurate is this conversion?', a: 'It is exact. 1 inch = 2.54 cm is defined by international agreement.' }
       ],
-      related: ['inches-to-cm-calculator', 'length-converter', 'feet-to-meters-calculator'],
+      related: ['meters-to-feet-calculator', 'inches-to-cm-calculator', 'length-converter', 'feet-to-meters-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-13', title: 'Cm to Inches - 1 cm = 0.393701 in', description: 'Convert centimeters to inches with the exact factor: 1 cm = 0.393701 in. Includes a conversion table and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03', title: 'Cm to Inches - 1 cm = 0.393701 in', description: 'Convert centimeters to inches with the exact factor: 1 cm = 0.393701 in. Includes a conversion table and worked examples.' },
   },
   {
     id: 'feet-meters',
@@ -829,9 +829,9 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
         { q: 'How do I convert feet to meters?', a: 'Divide feet by 3.28084. A 6-foot person is about 1.83 meters.' },
         { q: 'What is a meter in everyday terms?', a: 'A meter is roughly the distance from your nose to your fingertips when your arm is extended.' }
       ],
-      related: ['feet-to-meters-calculator', 'length-converter'],
+      related: ['mph-to-kph-calculator', 'feet-to-meters-calculator', 'length-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-13', title: 'Meters to Feet - 1 m = 3.28084 ft', description: 'Convert meters to feet with the exact factor: 1 m = 3.28084 ft. Includes a conversion table, the formula, and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03', title: 'Meters to Feet - 1 m = 3.28084 ft', description: 'Convert meters to feet with the exact factor: 1 m = 3.28084 ft. Includes a conversion table, the formula, and worked examples.' },
   },
   {
     id: 'miles-km',
@@ -859,9 +859,9 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
         { q: 'What is a 10K in miles?', a: 'A 10K race is 6.21 miles, roughly the distance from downtown to the suburbs.' },
         { q: 'How do I convert km to miles?', a: 'Divide kilometers by 1.60934. A 42.2 km marathon is 26.2 miles.' }
       ],
-      related: ['km-to-miles-calculator', 'length-converter'],
+      related: ['meters-to-feet-calculator', 'mph-to-kph-calculator', 'km-to-miles-calculator', 'length-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-11-13', title: 'Miles to Km - 1 mile = 1.60934 km', description: 'Convert miles to kilometers with the exact factor: 1 mile = 1.60934 km. Includes a conversion table and worked examples.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-12-03', title: 'Miles to Km - 1 mile = 1.60934 km', description: 'Convert miles to kilometers with the exact factor: 1 mile = 1.60934 km. Includes a conversion table and worked examples.' },
   },
   {
     id: 'km-miles',
