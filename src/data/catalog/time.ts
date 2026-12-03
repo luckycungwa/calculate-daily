@@ -113,6 +113,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Clock time as decimal hours',
+          columns: ['Time', 'Decimal hours', 'Total minutes'],
+          rows: [
+            ['7:00', '7.00', '420'],
+            ['7:15', '7.25', '435'],
+            ['7:30', '7.50', '450'],
+            ['7:45', '7.75', '465'],
+            ['8:00', '8.00', '480'],
+          ],
+          note: 'Decimal hours are the hours plus minutes ÷ 60, so each 15 minutes adds 0.25. Payroll systems that bill in quarter hours accept 7.75 directly; multiplying by an hourly rate gives gross pay for the shift.',
+        },
+      ],
       intro:
         'The Decimal Hours Converter turns a duration written as hours and minutes into the decimal form used on timesheets, invoices and payroll systems. Seven hours and 45 minutes becomes 7.75, which is the number a rate can actually be multiplied by.',
       howItWorks:
@@ -154,7 +168,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-04',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -183,6 +197,21 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Days converted to weeks, average months and years',
+          columns: ['Days', 'Weeks', 'Months (avg)', 'Years'],
+          rows: [
+            ['7', '1.00', '0.23', '0.019'],
+            ['14', '2.00', '0.46', '0.038'],
+            ['30', '4.29', '0.99', '0.082'],
+            ['90', '12.86', '2.96', '0.247'],
+            ['180', '25.71', '5.91', '0.493'],
+            ['365', '52.14', '11.99', '1.000'],
+          ],
+          note: 'Weeks divide by 7 and years by 365, both exact. Months divide by 30.44, the average length of a calendar month over the 400-year Gregorian cycle, which is why 365 days comes out just under 12 months rather than exactly 12.',
+        },
+      ],
       intro:
         'The Days to Weeks & Months converter restates a day count in weeks, average months and years. A number of days is precise but hard to picture; the same span in weeks or months is what makes a deadline, a savings challenge or a training block feel like a real length of time.',
       howItWorks:
@@ -235,7 +264,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -251,6 +280,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'AgeCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Age on 29 November 2026',
+          columns: ['Date of birth', 'Age', 'Total days', 'Years'],
+          rows: [
+            ['1990-06-15', '36 y 5 m 14 d', '13,316', '36'],
+            ['2000-06-15', '26 y 5 m 14 d', '9,663', '26'],
+            ['2010-06-15', '16 y 5 m 14 d', '6,011', '16'],
+            ['1985-12-01', '40 y 11 m 28 d', '14,973', '40'],
+            ['2026-01-15', '0 y 10 m 14 d', '318', '0'],
+          ],
+          note: 'The calculator subtracts the birth date from today field by field, borrowing a month when the day is negative and a year when the month is, so the result matches the calendar rather than an average month length. Total days counts actual calendar days, which is why leap years make it diverge from years × 365.',
+        },
+      ],
       intro: 'The Age Calculator turns a date of birth into an exact age in years, months and days, alongside total days lived, the zodiac sign and a countdown to the next birthday. Calendar age and elapsed days are different numbers, and both are reported here so you can use whichever the question needs.',
       howItWorks: 'The calculator subtracts the birth date from today in calendar units rather than dividing elapsed seconds. Years are counted first, then months, then days; when the day of the month has not yet been reached this month, it borrows the length of the previous month and steps the month count back. That borrowing is why the day figure can look larger than the day of the month you are in. Total days lived is a separate straight count of elapsed days, and the next birthday is projected forward to the coming year, with the weekday it falls on.',
       example: 'Born 15 June 2000, and viewed on 20 September 2026, the age is 26 years, 3 months and 5 days — the birthday has passed, so three full months have elapsed since it, plus five days. Total days lived across that span is 9,593. The zodiac sign is Gemini, because the birth date falls before the 21 June cutoff, and the next birthday is reported with the weekday it lands on.',
@@ -272,7 +315,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['date-difference-calculator', 'days-until-calculator', 'days-to-weeks-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'date-difference',
@@ -287,6 +330,19 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'DateDifferenceCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Calendar days and business days between dates',
+          columns: ['Range', 'Days', 'Weeks and days', 'Business days'],
+          rows: [
+            ['2026-01-01 → 2026-01-31', '30', '4 w 2 d', '22'],
+            ['2026-01-01 → 2026-04-01', '90', '12 w 6 d', '65'],
+            ['2026-01-01 → 2026-12-31', '364', '52 w 0 d', '261'],
+            ['2026-11-29 → 2026-12-25', '26', '3 w 5 d', '20'],
+          ],
+          note: 'Days are whole calendar days between the two dates, and business days count Monday to Friday inclusive of both endpoints. Public holidays are not excluded, so a range spanning Christmas still counts the weekdays inside it.',
+        },
+      ],
       intro: 'The Date Difference Calculator counts the gap between two dates four different ways: total calendar days, weeks and days, years months and days, and business days. The same span produces four different-looking numbers, and which one is correct depends entirely on what you are counting — elapsed time, working capacity, or a contractual period.',
       howItWorks: 'Both dates are read at midnight UTC and subtracted, giving whole elapsed days between them. Weeks are that total divided by seven with the remainder kept as days. The years-months-days figure is counted in calendar units the way a person would: full years first, then months, then leftover days, borrowing from the previous month where needed. Business days iterate every date from the earlier to the later endpoint and count Monday to Friday, including both endpoints — so a Monday-to-Friday week counts five, not four. Public holidays are not excluded anywhere in the calculation.',
       example: 'From 1 January 2026 to 15 March 2026 there are 73 elapsed calendar days, which is 10 weeks and 3 days, or 2 months and 14 days in calendar units. Because both endpoints are counted, the business-day figure is 52 — the span touches 11 working weeks, but the partial weeks at each end add up to fewer than five each. If the end date is moved earlier than the start, the difference is reported in reverse.',
@@ -309,7 +365,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['age-calculator', 'days-until-calculator', 'days-to-weeks-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Date Difference Calculator - Days Between Dates', description: 'Count the days between two dates four ways: total days, weeks and days, years months and days, and the working days between them.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'Date Difference Calculator - Days Between Dates', description: 'Count the days between two dates four ways: total days, weeks and days, years months and days, and the working days between them.' },
   },
   {
     id: 'days-until',
@@ -324,6 +380,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'DaysUntilCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Days from 1 January 2026 to common dates',
+          columns: ['Target date', 'Days', 'Weeks and days', 'Day of week'],
+          rows: [
+            ['2026-02-01', '31', '4 w 3 d', 'Sunday'],
+            ['2026-03-01', '59', '8 w 3 d', 'Sunday'],
+            ['2026-06-01', '151', '21 w 4 d', 'Monday'],
+            ['2026-12-25', '358', '51 w 1 d', 'Friday'],
+            ['2027-01-01', '365', '52 w 1 d', 'Friday'],
+          ],
+          note: 'The tool counts whole calendar days in UTC between today and the target, then splits the total into weeks and a remainder. Because it compares dates rather than times of day, the result does not change with the hour you open the page.',
+        },
+      ],
       intro: 'The Days Until Calculator counts the calendar days from today to any target date, then restates the same span in whole weeks and leftover days and names the weekday the target falls on. It works in both directions: a future date gives a countdown, a past date gives how long ago it was, and today itself is recognised separately.',
       howItWorks: 'Both dates are reduced to midnight UTC and subtracted, so the answer is a count of calendar dates rather than a duration in hours. The absolute difference is taken, which is what allows past dates to report a clean number of days ago, and the sign decides whether the result is presented as remaining or elapsed. Weeks are the day count divided by seven, floored, with the remainder shown as days — so 18 weeks and 0 days is a span of exactly 126 days, not one that ends mid-week.',
       example: 'From 21 August 2026 to 25 December 2026 there are 126 days, which is exactly 18 weeks and 0 days. The target falls on a Friday. Going the other way, a target of 21 August 2026 viewed on 25 December 2026 reports 126 days ago rather than a negative countdown. A date of today returns the celebration case with zero days rather than a direction.',
@@ -347,7 +417,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['age-calculator', 'date-difference-calculator', 'days-to-weeks-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'time-adder',
@@ -381,6 +451,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Adding two time blocks',
+          columns: ['First block', 'Second block', 'Total', 'Total minutes'],
+          rows: [
+            ['2:45', '1:30', '4 h 15 min', '255'],
+            ['1:20', '2:50', '4 h 10 min', '250'],
+            ['0:45', '0:30', '1 h 15 min', '75'],
+            ['5:15', '3:55', '9 h 10 min', '550'],
+            ['8:00', '0:45', '8 h 45 min', '525'],
+          ],
+          note: 'Both blocks are converted to minutes, summed, then split back into hours and a remainder, which is why 2:45 plus 1:30 becomes 4 h 15 min rather than 3 h 75 min. The third block stays at zero in each of these examples.',
+        },
+      ],
       intro: 'The Time Adder sums up to three blocks of hours and minutes and reports the total in hours and minutes. It is the quick way to add call lengths, shift blocks or travel legs without converting everything to minutes by hand.',
       howItWorks: 'Each block is converted to minutes — hours multiplied by 60 plus its own minutes — and the three totals are added together. The sum is then split back into whole hours and leftover minutes, so every 60 minutes becomes one hour. The raw minute total is also reported for payroll and billing systems that want a single figure.',
       example: '2 h 45 min + 1 h 30 min + 45 min = 165 + 90 + 45 = 300 minutes, which is 5 hours 0 minutes. Leave the third block at zero to add just two: 2 h 45 min + 1 h 30 min = 255 minutes, or 4 hours 15 minutes.',
@@ -401,7 +485,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['time-zone-converter', 'weekly-hours-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Time Adder - Add Hours and Minutes', description: 'Add two or three blocks of hours and minutes and get the total in hours and minutes, with the carry from minutes to hours shown.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'Time Adder - Add Hours and Minutes', description: 'Add two or three blocks of hours and minutes and get the total in hours and minutes, with the carry from minutes to hours shown.' },
   },
   {
     id: 'timezone-converter',
@@ -432,6 +516,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Converting between fixed UTC offsets',
+          columns: ['Time', 'From', 'To', 'Converted'],
+          rows: [
+            ['10:00', 'UTC−5', 'UTC+0', '15:00'],
+            ['10:00', 'UTC−5', 'UTC+2', '17:00'],
+            ['10:00', 'UTC−5', 'UTC+9', '00:00'],
+            ['18:00', 'UTC+2', 'UTC−5', '11:00'],
+            ['23:00', 'UTC+0', 'UTC+9', '08:00'],
+          ],
+          note: 'The tool adds the difference between the two offsets and wraps the result into a 24-hour day, so 10:00 in New York is 00:00 the next day in Tokyo. Daylight saving is not detected — enter the offset each zone is actually using on that date.',
+        },
+      ],
       intro: 'The Time Zone Converter shifts a clock time from one UTC offset to another and reports how many hours apart the two zones are. Enter the local time and both offsets to see what the clock reads on the other side, including the cases where the answer rolls into the next day.',
       howItWorks: 'Each offset is measured in hours from UTC, and half-hour zones such as +5.5 are accepted. The calculator adds the target offset, subtracts the source offset, and wraps the answer into a 24-hour day, so a result past midnight comes back as an early-morning hour. Daylight saving is not looked up: offset fields take the value each zone is actually using on that date.',
       example: '10:00 in New York (UTC-5) converted to London (UTC+0) gives 10:00 - (-5) + 0 = 15:00, with a five-hour difference. The same 10:00 in New York sent to Tokyo (UTC+9) adds 14 hours and lands at 00:00 the next day.',
@@ -453,7 +551,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['weekly-hours-calculator', 'sleep-cycle-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'seconds-to-time',
@@ -621,6 +719,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Time until 06:00 tomorrow',
+          columns: ['Current time', 'Hours until'],
+          rows: [
+            ['09:00', '21 h 0 min'],
+            ['12:00', '18 h 0 min'],
+            ['14:00', '16 h 0 min'],
+            ['18:00', '12 h 0 min'],
+            ['22:00', '8 h 0 min'],
+          ],
+          note: 'The target is shifted forward by one day (1,440 minutes) and the current time is subtracted, then the result is split into hours and a remainder. Set days ahead to 0 for a target later today; if the target has already passed, the countdown stops at zero rather than going negative.',
+        },
+      ],
       intro: 'The Hours Until Calculator counts the time between now and a target clock time, adding a number of whole days ahead so it can reach beyond midnight. It answers questions such as how long until a flight, a meeting, a deadline or tomorrow morning.',
       howItWorks: 'Both times are converted to minutes after midnight. The target is pushed forward by 24 hours for each day ahead, then the current time is subtracted. The total is split into whole hours and remaining minutes and never goes below zero: once a countdown has finished it reports 0 hours 0 minutes instead of a negative time.',
       example: 'At 14:00 with a target of 06:00 tomorrow: (360 + 1,440) - 840 = 960 minutes, which is 16 hours 0 minutes. Setting the same 06:00 target with 0 days ahead gives 0 hours 0 minutes, because 06:00 today has already passed.',
@@ -641,7 +753,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['sleep-cycle-calculator', 'add-days-to-date'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'weekly-hours',
@@ -743,6 +855,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Hours in bed for a 07:00 wake-up',
+          columns: ['Bedtime', 'Wake time', 'Time in bed'],
+          rows: [
+            ['22:00', '07:00', '9 h 0 min'],
+            ['23:00', '07:00', '8 h 0 min'],
+            ['23:30', '07:00', '7 h 30 min'],
+            ['00:00', '07:00', '7 h 0 min'],
+            ['01:00', '07:00', '6 h 0 min'],
+          ],
+          note: 'The calculator adds 1,440 minutes whenever the wake time is earlier in the day than the bedtime, which is how a single clock face spans midnight. The figure is time in bed; most people fall asleep 10–20 minutes after lying down.',
+        },
+      ],
       intro: 'The Sleep Hours Calculator measures the time between when you went to bed and when you got up, expressed in hours and minutes. It is useful for checking whether a night met your target and for spotting patterns across a week of late finishes.',
       howItWorks: 'Both clock times are converted to minutes after midnight and the bedtime is subtracted from the wake time. If the wake time is earlier than or equal to bedtime, the calculator adds 24 hours so the result crosses midnight correctly. The total is then split into whole hours and leftover minutes.',
       example: 'Bedtime 23:30 and wake time 07:00: 420 - 1,410 = -990, so 1,440 minutes are added for 450 minutes, which is 7 hours 30 minutes. A 01:15 bedtime with a 09:00 wake-up is 465 minutes, or 7 hours 45 minutes.',
@@ -763,7 +889,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['sleep-cycle-calculator', 'sleep-debt-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'add-days-to-date',
@@ -795,6 +921,21 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Adding days to 15 January 2026',
+          columns: ['Days added', 'Resulting date'],
+          rows: [
+            ['0', '2026-01-15'],
+            ['1', '2026-01-16'],
+            ['30', '2026-02-14'],
+            ['45', '2026-03-01'],
+            ['180', '2026-07-14'],
+            ['365', '2027-01-15'],
+          ],
+          note: 'The calculator hands the start date plus the day count to the browser date object, which rolls months and years forward correctly, including 29 February in leap years. A negative count moves backwards by the same rule.',
+        },
+      ],
       intro: 'The Add Days to Date Calculator finds the calendar date a set number of days before or after a starting date. It rolls across month and year boundaries for you, including the shorter February of a non-leap year.',
       howItWorks: 'The starting date and the day offset are handed to the browser calendar handling, which counts real days rather than assuming 30-day months. Month, day and year are entered as plain numbers, and the year can be anything from 1900 to 2100. A negative offset counts backwards, and the starting day itself counts as day zero.',
       example: 'Starting 15 January 2026 and adding 45 days lands on 1 March 2026: January takes 16 of those days, February contributes 28, and 1 day falls into March. Subtracting 45 days from the same start gives 1 December 2025.',
@@ -816,7 +957,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['hours-until-calculator', 'weekly-hours-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'work-hours-per-year',
@@ -846,6 +987,18 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Paid hours a year with 2 weeks of leave and 10 holidays',
+          columns: ['Weekly hours', 'Hours per year', 'Days per year'],
+          rows: [
+            ['35', '1,670', '208.75'],
+            ['40', '1,920', '240'],
+            ['45', '2,170', '271.25'],
+          ],
+          note: 'The calculator subtracts vacation weeks × weekly hours and holidays × 8 hours from 52 full weeks. A 40-hour week with no leave is 2,080 hours; the deductions here bring it to 1,920, which is the figure to quote when comparing salaried offers.',
+        },
+      ],
       intro: 'The Work Hours Per Year Calculator estimates how many hours you really work in a year once vacation weeks and public holidays are removed. It turns a weekly schedule into an annual figure you can compare across job offers, contracts or freelance rates.',
       howItWorks: 'The starting point is 52 weeks at your weekly hours. Each vacation week removes one week of hours, and each holiday removes 8 hours, the length of a standard working day. The remainder is divided by 8 to express the same total as eight-hour days, so the two results always agree.',
       example: '40 hours a week with 2 vacation weeks and 10 holidays: 40 x 52 = 2,080 hours, minus 80 vacation hours and 80 holiday hours, leaves 1,920 hours. That is 240 eight-hour days of work.',
@@ -866,7 +1019,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['weekly-hours-calculator', 'hourly-to-annual-salary-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'timesheet',
@@ -880,6 +1033,19 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'TimesheetCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Weekly pay at $20 an hour with overtime after 40 hours',
+          columns: ['Total hours', 'Regular', 'Overtime', 'Gross pay'],
+          rows: [
+            ['35', '35', '0', '$700'],
+            ['40', '40', '0', '$800'],
+            ['45', '40', '5', '$950'],
+            ['50', '40', '10', '$1,100'],
+          ],
+          note: 'Hours up to the threshold are paid at the base rate and anything above it at 1.5×, which is the calculation the tool performs on the summed shift hours. Breaks are deducted from each shift before the weekly total is taken.',
+        },
+      ],
       intro: 'The Weekly Timesheet Calculator totals up to seven daily shifts, subtracts unpaid breaks, and estimates regular hours, overtime, and gross pay. Overnight shifts are supported by treating an end time earlier than the start as the following day.',
       howItWorks: 'Each shift duration is calculated in minutes, adjusted for a midnight crossing, and reduced by the unpaid break. Weekly hours up to the entered threshold are paid at the base rate; additional hours use the overtime multiplier.',
       example: 'Five 09:00-17:00 shifts with 30-minute unpaid breaks total 37.5 hours; at 20 per hour, estimated gross pay is 750. A 45-hour week with a 40-hour threshold and 1.5 overtime multiplier estimates 950.',
@@ -903,7 +1069,7 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['work-hours-calculator', 'weekly-hours-calculator', 'salary-to-hourly-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'unix-timestamp',
@@ -917,6 +1083,20 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'UnixTimestampCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Well-known Unix timestamps in UTC',
+          columns: ['Unix seconds', 'UTC date and time'],
+          rows: [
+            ['0', '1970-01-01T00:00:00Z'],
+            ['1000000000', '2001-09-09T01:46:40Z'],
+            ['1234567890', '2009-02-13T23:31:30Z'],
+            ['1700000000', '2023-11-14T22:13:20Z'],
+            ['2000000000', '2033-05-18T03:33:20Z'],
+          ],
+          note: 'Unix time counts seconds since 00:00:00 UTC on 1 January 1970, ignoring leap seconds. Multiply by 1,000 for milliseconds. These values are exact; the local-time display in the tool depends on your browser time zone.',
+        },
+      ],
       intro: 'The Unix Timestamp Converter translates Unix epoch time (the number of seconds or milliseconds elapsed since January 1, 1970 UTC) into standard ISO 8601 UTC date-time representations and localized browser time.',
       howItWorks: 'The numeric epoch input is validated against valid JavaScript date ranges (-100,000,000 to +100,000,000 days). Seconds are scaled by 1,000 into milliseconds. A UTC ISO string is generated alongside local time adjusted for your browser time zone and daylight-saving offset.',
       example: 'A timestamp of 1700000000 seconds converts to 2023-11-14T22:13:20.000Z in UTC and provides the corresponding local time for your region.',
@@ -939,6 +1119,6 @@ export const TIME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['date-difference-calculator', 'time-card-calculator', 'days-until-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   }
 ];

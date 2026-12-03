@@ -23,6 +23,28 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'IpSubnetCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Subnets of 192.168.1.10 at different prefix lengths',
+          columns: ['Prefix', 'Mask', 'Network', 'Broadcast', 'First host', 'Last host', 'Usable'],
+          rows: [
+            ['24', '255.255.255.0', '192.168.1.0', '192.168.1.255', '192.168.1.1', '192.168.1.254', '254'],
+            [
+              '25',
+              '255.255.255.128',
+              '192.168.1.0',
+              '192.168.1.127',
+              '192.168.1.1',
+              '192.168.1.126',
+              '126',
+            ],
+            ['26', '255.255.255.192', '192.168.1.0', '192.168.1.63', '192.168.1.1', '192.168.1.62', '62'],
+            ['28', '255.255.255.240', '192.168.1.0', '192.168.1.15', '192.168.1.1', '192.168.1.14', '14'],
+            ['30', '255.255.255.252', '192.168.1.8', '192.168.1.11', '192.168.1.9', '192.168.1.10', '2'],
+          ],
+          note: 'Each prefix length fixes that many leading bits as the network, and the remaining bits become host addresses. Two addresses are normally lost to the network and broadcast, which is why a /24 yields 254 usable hosts; /31 and /32 are special-cased because point-to-point links and single hosts do not need them.',
+        },
+      ],
       intro:
         'The IP Subnet Calculator takes an IPv4 address and prefix length and returns the network address, subnet mask, wildcard mask, broadcast address, first and last usable host, and how many hosts fit. It is the arithmetic behind every subnetting question, done without a lookup table.',
       howItWorks:
@@ -98,7 +120,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['binary-to-decimal-calculator', 'download-time-calculator', 'data-storage-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'aspect-ratio',
@@ -271,6 +293,20 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'PPI and dot pitch for common displays',
+          columns: ['Resolution', 'Diagonal (in)', 'PPI', 'Dot pitch (mm)', 'Megapixels'],
+          rows: [
+            ['1920×1080', '24.0', '91.8', '0.277', '2.1'],
+            ['2560×1440', '27.0', '108.8', '0.233', '3.7'],
+            ['3840×2160', '27.0', '163.2', '0.156', '8.3'],
+            ['3840×2160', '32.0', '137.7', '0.184', '8.3'],
+            ['1170×2532', '6.1', '457.3', '0.056', '3.0'],
+          ],
+          note: 'PPI is the diagonal in pixels divided by the diagonal in inches, where the pixel diagonal is √(width² + height²). The same 4K panel drops from 163 to 138 PPI when it grows from 27 to 32 inches, because the pixels are spread over more physical space.',
+        },
+      ],
       intro:
         'The Pixels Per Inch Calculator converts a resolution and a diagonal measurement into pixel density, dot pitch, total megapixels, and the aspect ratio. It answers the question a specification sheet hides: how close together are the pixels on this screen?',
       howItWorks:
@@ -340,7 +376,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['aspect-ratio-calculator', 'download-time-calculator', 'data-storage-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'download-time',
@@ -397,6 +433,20 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Download time at 90% of the quoted connection speed',
+          columns: ['File size (MB)', 'Speed (Mbps)', 'Time', 'Effective MB/s'],
+          rows: [
+            ['500', '50', '1.5 min', '5.63'],
+            ['1,500', '100', '2.2 min', '11.25'],
+            ['5,000', '100', '7.4 min', '11.25'],
+            ['5,000', '500', '1.5 min', '56.25'],
+            ['50,000', '1,000', '7.4 min', '112.50'],
+          ],
+          note: 'Seconds are megabytes × 8 ÷ (Mbps × efficiency), because a byte is eight bits. The 90% efficiency is the tool default and reflects protocol overhead and Wi-Fi contention; real transfers also stall on the server, which no formula can predict.',
+        },
+      ],
       intro:
         'The Download Time Calculator converts a file size and a connection speed into seconds, minutes, and hours, with an efficiency allowance for the gap between a headline speed and real throughput.',
       howItWorks:
@@ -462,7 +512,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['data-storage-converter', 'pixels-per-inch-calculator', 'aspect-ratio-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'binary-to-decimal',
@@ -486,6 +536,20 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'NumberBaseConverter',
     content: {
+      tables: [
+        {
+          caption: 'Binary, decimal and hex for the same values',
+          columns: ['Binary', 'Decimal', 'Hex'],
+          rows: [
+            ['1', '1', '1'],
+            ['101', '5', '5'],
+            ['1010', '10', 'A'],
+            ['101010', '42', '2A'],
+            ['11111111', '255', 'FF'],
+          ],
+          note: 'Each binary digit is a power of two, so 1010 is 8 + 0 + 2 + 0 = 10. Hex groups four binary digits into one symbol, which is why a byte is always exactly two hex characters.',
+        },
+      ],
       intro:
         'The Binary to Decimal Calculator converts a number between base 2, 8, 10, and 16 at once. Choose the base you are typing in and it returns the same value in the other three, which is exactly what you need when reading a bitmask, a file header, or a memory address.',
       howItWorks:
@@ -552,7 +616,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['ip-subnet-calculator', 'password-entropy-calculator', 'hex-to-rgb-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'password-entropy',
@@ -574,6 +638,21 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PasswordEntropyCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Entropy and offline crack time at 1 trillion guesses a second',
+          columns: ['Length', 'Character pool', 'Entropy (bits)', 'Time to exhaust half the keyspace'],
+          rows: [
+            ['8', '62', '47.6', '109 seconds'],
+            ['10', '62', '59.5', '4.9 days'],
+            ['12', '62', '71.5', '51 years'],
+            ['12', '94', '78.7', '7,500 years'],
+            ['16', '94', '104.9', '5.9 × 10¹¹ years'],
+            ['20', '94', '131.1', '4.6 × 10¹⁹ years'],
+          ],
+          note: 'Entropy is length × log₂(pool), where the pool is 26 lowercase, 52 mixed case, 62 with digits and 94 with symbols — the sets the tool counts. The crack time assumes an offline attacker at 10¹² guesses a second and that on average half the keyspace must be searched, so it says nothing about a service that rate-limits or locks accounts.',
+        },
+      ],
       intro:
         'The Password Entropy Calculator estimates the size of a password\u2019s search space in bits and converts it into an offline cracking time. It is a planning tool for password policy, not a check on a specific secret — nothing you type is stored or sent anywhere.',
       howItWorks:
@@ -639,7 +718,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['url-encoder-decoder', 'binary-to-decimal-calculator', 'contrast-ratio-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'url-encoder',
@@ -662,6 +741,19 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'UrlEncoderDecoder',
     content: {
+      tables: [
+        {
+          caption: 'Percent-encoding of common characters',
+          columns: ['Input', 'Encoded'],
+          rows: [
+            ['hello world', 'hello%20world'],
+            ['a&b=c', 'a%26b%3Dc'],
+            ['café', 'caf%C3%A9'],
+            ['50% off', '50%25%20off'],
+          ],
+          note: 'The tool applies encodeURIComponent and decodeURIComponent, which escape everything except the unreserved characters and convert each UTF-8 byte to %XX. That is why an accented letter becomes two escapes and a space becomes %20.',
+        },
+      ],
       intro:
         'The URL Encoder and Decoder converts text to percent-encoded form and back. It uses encodeURIComponent, the correct choice for a query parameter value or path segment, and decodes + as a space the way form submissions do.',
       howItWorks:
@@ -722,7 +814,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['binary-to-decimal-calculator', 'password-entropy-calculator', 'download-time-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'hex-to-rgb',
@@ -745,6 +837,20 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ColorConverter',
     content: {
+      tables: [
+        {
+          caption: 'Hex codes and their RGB values',
+          columns: ['Hex', 'RGB'],
+          rows: [
+            ['#FF0000', '255, 0, 0'],
+            ['#1A2B3C', '26, 43, 60'],
+            ['#00FF00', '0, 255, 0'],
+            ['#FFFFFF', '255, 255, 255'],
+            ['#000000', '0, 0, 0'],
+          ],
+          note: 'Each pair of hex digits is a byte from 00 to FF, converted to 0–255, so #1A2B3C becomes 26, 43, 60. The tool also returns HSL and the relative luminance used for WCAG contrast checks.',
+        },
+      ],
       intro:
         'The Hex to RGB Converter translates a colour between hex, RGB, and HSL, with a live swatch so you can confirm the value looks right. It accepts three- and six-digit hex, with or without the leading hash, and rgb() notation.',
       howItWorks:
@@ -814,7 +920,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['contrast-ratio-calculator', 'aspect-ratio-calculator', 'pixels-per-inch-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'contrast-ratio',
@@ -837,6 +943,21 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ContrastRatioCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Common text and background pairs against WCAG thresholds',
+          columns: ['Text', 'Background', 'Ratio', 'WCAG result'],
+          rows: [
+            ['#111827', '#ffffff', '17.74:1', 'AAA'],
+            ['#6b7280', '#ffffff', '4.83:1', 'AA'],
+            ['#ffffff', '#2563eb', '5.17:1', 'AA'],
+            ['#ffffff', '#059669', '3.77:1', 'AA large only'],
+            ['#000000', '#ffff00', '19.56:1', 'AAA'],
+            ['#767676', '#ffffff', '4.54:1', 'AA'],
+          ],
+          note: 'The ratio is (lighter luminance + 0.05) ÷ (darker luminance + 0.05), where luminance linearises each sRGB channel before weighting it. AA needs 4.5:1 for normal text and 3:1 for text at 18.66 px bold or 24 px regular; AAA needs 7:1 and 4.5:1.',
+        },
+      ],
       intro:
         'The Contrast Ratio Calculator measures the luminance difference between text and background colours and checks the result against WCAG 2.1 thresholds for AA and AAA, at normal and large text sizes. The preview renders your actual colours so the number and the look agree.',
       howItWorks:
@@ -904,7 +1025,7 @@ export const TECH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['hex-to-rgb-converter', 'aspect-ratio-calculator', 'pixels-per-inch-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'css-clamp',

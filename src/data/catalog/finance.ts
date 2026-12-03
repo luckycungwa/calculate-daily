@@ -15,6 +15,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'CompoundInterestCalculator',
     content: {
+      tables: [
+        {
+          caption: '$5,000 plus $250 a month at 8% a year',
+          columns: ['Years', 'Projected balance', 'Total deposited', 'Growth'],
+          rows: [
+            ['5', '$25,818', '$20,000', '$5,818'],
+            ['10', '$56,835', '$35,000', '$21,835'],
+            ['15', '$103,044', '$50,000', '$53,044'],
+            ['20', '$171,889', '$65,000', '$106,889'],
+            ['30', '$427,269', '$95,000', '$332,269'],
+          ],
+          note: 'Deposits are assumed at the end of each month and the 8% is a nominal annual rate divided into monthly periods, exactly as the calculator models it. Growth overtakes deposits somewhere in the second decade, and the 30-year figure is nominal — it ignores inflation, tax and fees.',
+        },
+      ],
       intro:
         'The Compound Interest & SIP Calculator projects a fixed-rate scenario with an initial deposit and regular month-end contributions. Use it to explore contribution schedules; it does not predict mutual-fund performance or guarantee a return.',
       howItWorks:
@@ -60,7 +74,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.85,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -139,6 +153,26 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'RefinanceCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Refinancing $300,000 with 25 years left and $4,000 of costs',
+          columns: [
+            'Current rate',
+            'New rate',
+            'Current payment',
+            'New payment',
+            'Monthly saving',
+            'Break-even (months)',
+          ],
+          rows: [
+            ['7%', '6%', '$2,120', '$1,933', '$187', '22'],
+            ['7%', '6.5%', '$2,120', '$2,026', '$95', '43'],
+            ['7%', '5.5%', '$2,120', '$1,842', '$278', '15'],
+            ['6.5%', '5.5%', '$2,026', '$1,842', '$183', '22'],
+          ],
+          note: 'Both payments use the standard amortising formula on the same balance and remaining term. Break-even is closing costs divided by the monthly saving, rounded up; a smaller rate cut takes longer to repay the fees, and a refinance that also resets the term can lower the payment while raising lifetime interest.',
+        },
+      ],
       intro:
         'The Refinance Calculator compares your current mortgage payment against a new rate and shows the break-even point, the number of months it takes for monthly savings to cover the closing costs. It also totals the interest saved over the rest of the loan.',
       howItWorks:
@@ -172,7 +206,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.85,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -239,6 +273,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'AffordabilityCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Maximum home price at a 36% debt-to-income limit',
+          columns: ['Annual income', 'Max home price'],
+          rows: [
+            ['$60,000', '$217,638'],
+            ['$85,000', '$343,199'],
+            ['$110,000', '$468,760'],
+            ['$140,000', '$619,432'],
+          ],
+          note: 'Each row comes from the calculator’s search for the highest price whose principal, interest, property tax and insurance still fit inside 36% of gross monthly income, after $400 of other debts, with 20% down at 6.5% over 30 years. Lenders also cap total debt at 43–50% and may set a lower limit for a particular loan programme.',
+        },
+      ],
       intro:
         'The Mortgage Affordability Calculator answers the single most common home-buying question: how much house can I afford? It uses your gross income, monthly debts, down payment, and typical housing costs to solve for a maximum home price within a healthy debt-to-income ratio.',
       howItWorks:
@@ -272,7 +319,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.95,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -289,6 +336,21 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'RentVsBuyCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Cash out over time: $400,000 home against $2,200 rent',
+          columns: ['Year', 'Buying (cumulative)', 'Renting (cumulative)'],
+          rows: [
+            ['1', '$109,871', '$26,400'],
+            ['5', '$229,357', '$140,161'],
+            ['10', '$378,714', '$302,646'],
+            ['15', '$528,071', '$491,011'],
+            ['20', '$677,428', '$709,378'],
+            ['30', '$976,142', '$1,255,991'],
+          ],
+          note: 'Buying includes the 20% deposit plus principal, interest, tax and insurance; renting compounds the rent by 3% a year. These are cash outflows only — the buyer is also accumulating equity, which the tool reports separately, and the comparison ignores maintenance and any return earned on money not spent on a deposit.',
+        },
+      ],
       intro:
         'The Rent vs Buy Calculator puts real numbers behind one of the biggest financial decisions you will make. It compares total cash spent renting against the total cost of owning over your chosen horizon, subtracting the equity you build so the comparison is fair.',
       howItWorks:
@@ -322,7 +384,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -339,6 +401,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'DownPaymentSavingsCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Building an $80,000 deposit from $20,000 at $1,000 a month',
+          columns: ['Years', 'Projected savings', 'Still short'],
+          rows: [
+            ['1', '$33,037', '$46,963'],
+            ['2', '$46,606', '$33,394'],
+            ['3', '$60,727', '$19,273'],
+            ['4', '$75,424', '$4,576'],
+            ['5', '$90,719', '$0'],
+          ],
+          note: 'Each year compounds the balance monthly at 4% and adds the $1,000 deposit at the end of every month, which is the loop the calculator runs. The target is reached partway through the fifth year; the table shows the balance at each year end.',
+        },
+      ],
       intro:
         'The Down Payment Savings Calculator turns a daunting savings target into a concrete daily, weekly, and monthly deposit pace. It accounts for what you have saved and the interest your savings earn, then projects when you will reach your goal.',
       howItWorks:
@@ -372,7 +448,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.8,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-11-29',
       title: 'Down Payment Savings Calculator - Daily Pace',
       description: 'Turn a down payment target into the daily, weekly and monthly deposit that reaches it on time, with the target date and the amount saved so far.',
     },
@@ -405,6 +481,18 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '$20,000 over 5 years at three rates',
+          columns: ['Annual rate', 'Monthly payment', 'Total paid', 'Total interest'],
+          rows: [
+            ['5%', '$377', '$22,645', '$2,645'],
+            ['7%', '$396', '$23,761', '$3,761'],
+            ['9%', '$415', '$24,910', '$4,910'],
+          ],
+          note: 'Each payment comes from the amortising loan formula M = P × r × (1+r)^n ÷ ((1+r)^n − 1) with n = 60 months. Two points of rate add only about $19 a month here but $1,100 of interest, which is why the total column matters more than the payment.',
+        },
+      ],
       intro:
         'The Loan EMI and Monthly Payment Calculator estimates a fixed-rate installment and total interest from the amount borrowed, annual percentage rate, and term. Compare scenarios; lender-specific fees and repayment rules are not included unless entered in the principal.',
       howItWorks:
@@ -449,7 +537,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.75,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -465,6 +553,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'CarLoanCalculator',
     content: {
+      tables: [
+        {
+          caption: '$30,000 car, $2,000 fees, $5,000 down — $27,000 financed',
+          columns: ['Term', 'APR', 'Monthly payment', 'Total interest'],
+          rows: [
+            ['36 mo', '9%', '$858.59', '$3,909.34'],
+            ['48 mo', '9%', '$671.90', '$5,251.01'],
+            ['60 mo', '9%', '$560.48', '$6,628.54'],
+            ['60 mo', '6%', '$521.99', '$4,319.14'],
+            ['60 mo', '12%', '$600.60', '$9,036.01'],
+          ],
+          note: 'Every row amortises the same $27,000 with the standard payment formula. Stretching from 36 to 60 months cuts the payment by $298 but adds $2,719 of interest, and moving from 6% to 12% costs $4,717 over five years.',
+        },
+      ],
       intro: 'Estimate a fixed-rate vehicle-loan payment using the purchase price, taxes and fees, down payment, trade-in equity, APR, and term. This is a comparison estimate, not a lender quote or approval.',
       howItWorks: 'The amount financed is vehicle price plus entered taxes and fees, minus the down payment and net trade-in equity. A negative trade-in equity value increases the amount financed. The monthly payment uses the standard fixed-payment amortization formula; a 0% rate divides the amount financed evenly across the selected months.',
       example: 'A $30,000 vehicle with $1,800 in taxes and fees and a $3,000 down payment leaves $28,800 to finance before trade-in equity. At 6.5% APR for 60 months, the estimated payment is about $563 per month.',
@@ -494,7 +596,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.75,
-      updatedAt: '2026-10-30',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -510,6 +612,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PersonalLoanCalculator',
     content: {
+      tables: [
+        {
+          caption: '$20,000 over 36 months with a 2% origination fee',
+          columns: ['Annual rate', 'Monthly payment', 'Fee', 'Cash received', 'Total cost'],
+          rows: [
+            ['10%', '$645.34', '$400', '$19,600', '$3,632.37'],
+            ['12%', '$664.29', '$400', '$19,600', '$4,314.30'],
+            ['15%', '$693.31', '$400', '$19,600', '$5,359.04'],
+            ['18%', '$723.05', '$400', '$19,600', '$6,429.72'],
+          ],
+          note: 'The payment amortises the full $20,000, but the fee is deducted up front, so the borrower receives $19,600. Total cost is every payment minus the cash actually received, which is why it is larger than the interest alone.',
+        },
+      ],
       intro: 'Estimate a fixed-rate personal-loan installment and compare the amount borrowed with cash received after the entered origination fee. This is a mathematical comparison, not an offer, approval, or recommendation to borrow.',
       howItWorks: 'The estimate subtracts the percentage origination fee from the amount borrowed to show net proceeds. Monthly installments use a standard fixed-payment amortization formula. Total cost is all scheduled payments minus net cash received, so it includes both estimated interest and the entered origination fee.',
       example: 'For a $10,000 loan with a 5% origination fee at 0% APR over 20 months, the fee is $500, net proceeds are $9,500, and the monthly installment is $500. The example excludes any other lender charges.',
@@ -538,7 +653,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-10-30',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -554,6 +669,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'GoldLoanCalculator',
     content: {
+      tables: [
+        {
+          caption: '22-carat gold at $1,200 a gram, 75% loan-to-value, 12% over 12 months',
+          columns: ['Gold (g)', 'Fine gold (g)', 'Gold value', 'Max loan', 'Monthly payment', 'Interest'],
+          rows: [
+            ['5', '4.58', '$5,500', '$4,125', '$367', '$273'],
+            ['10', '9.17', '$11,000', '$8,250', '$733', '$546'],
+            ['20', '18.33', '$22,000', '$16,500', '$1,466', '$1,092'],
+            ['50', '45.83', '$55,000', '$41,250', '$3,665', '$2,730'],
+          ],
+          note: 'Fine-gold weight is grams × carats ÷ 24, value is that weight times the price per gram, and the loan is capped at the chosen share of value. Lenders also apply their own valuation, purity test and margin, so the eligible amount is often lower than this estimate.',
+        },
+      ],
       intro: 'Estimate a gold-backed loan scenario from the net gold weight, purity, a price per gram you supply, a loan-to-value percentage, APR, and term. The estimate is not an appraisal, lender eligibility decision, or market quote.',
       howItWorks: 'Fine-gold equivalent is net gold weight multiplied by carat purity divided by 24. The entered price per gram estimates collateral value; the selected loan-to-value percentage applies a hypothetical cap. A fixed-rate monthly payment estimate is then calculated from the hypothetical loan amount.',
       example: 'If 20 grams of net gold is entered at 22 carat, the fine-gold equivalent is about 18.33 grams. At an entered price of $80 per gram, the estimated value is about $1,466.67; a user-entered 75% LTV gives a scenario loan amount of about $1,100.',
@@ -583,7 +711,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-10-30',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -702,6 +830,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Annual pay at 40 hours a week for 52 weeks',
+          columns: ['Hourly rate', 'Weekly', 'Annual', 'Monthly'],
+          rows: [
+            ['$15', '$600', '$31,200', '$2,600'],
+            ['$20', '$800', '$41,600', '$3,467'],
+            ['$25', '$1,000', '$52,000', '$4,333'],
+            ['$30', '$1,200', '$62,400', '$5,200'],
+            ['$40', '$1,600', '$83,200', '$6,933'],
+          ],
+          note: 'Annual is rate × 40 × 52 and monthly is annual ÷ 12, the same two steps the calculator takes. Working 50 weeks instead of 52 removes two weeks of pay, so $25 an hour becomes $50,000 rather than $52,000.',
+        },
+      ],
       intro:
         'The Hourly to Annual Salary calculator converts an hourly rate into weekly, monthly, and annual income. Freelancers comparing jobs and employees negotiating rates use it to translate time into take-home math.',
       howItWorks:
@@ -746,7 +888,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -775,6 +917,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Return on a $5,000 investment',
+          columns: ['Final value', 'Net profit', 'ROI'],
+          rows: [
+            ['$5,500', '$500', '10.0%'],
+            ['$6,500', '$1,500', '30.0%'],
+            ['$7,500', '$2,500', '50.0%'],
+            ['$10,000', '$5,000', '100.0%'],
+          ],
+          note: 'Net profit is final value minus the amount invested, and ROI expresses that profit as a share of the amount invested. A 100% ROI doubles the money but says nothing about how long it took, so compare ROI only between investments held for a similar period.',
+        },
+      ],
       intro:
         'The ROI Calculator measures how efficiently a single investment performed by comparing the final value with the amount put in, reporting both the net profit in money and the return as a percentage. It is the plainest way to judge whether a decision paid off, and also the one most often quoted without the holding period that would make it comparable.',
       howItWorks:
@@ -821,7 +976,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -850,6 +1005,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Monthly and annual interest on a carried balance',
+          columns: ['Balance', 'APR', 'Monthly interest', 'Annual interest'],
+          rows: [
+            ['3,000', '24%', '60.00', '720.00'],
+            ['5,000', '18%', '75.00', '900.00'],
+            ['1,200', '22%', '22.00', '264.00'],
+            ['10,000', '29%', '241.67', '2,900.00'],
+          ],
+          note: 'The tool divides the APR by 12 for a monthly charge and multiplies the balance by the APR for the annual figure. These are the interest on an unchanged balance: pay anything towards the principal and both numbers fall, and because most cards compound daily, paying earlier in the cycle saves more than the monthly figure suggests.',
+        },
+      ],
       intro:
         'The Credit Card Interest Calculator reveals the monthly interest charge on an unpaid balance, making the cost of revolving debt impossible to ignore. Use it before deciding how aggressively to pay down a card. The formula follows the way card issuers describe interest in their own disclosures, and the sources below explain the rules behind it. The result is an estimate of one statement cycle, not a statement: issuers charge interest on the average daily balance, so paying part-way through the cycle lowers the amount.',
       howItWorks:
@@ -909,7 +1077,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-12-03',
       title: 'Credit Card Interest Calculator - Monthly Cost',
       description: 'See the monthly interest on an unpaid balance, what a full statement cycle costs, and how paying it down changes the total. Worked example included.',
     },
@@ -940,6 +1108,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Six months of cover, and what it takes to build it in a year',
+          columns: ['Monthly expenses', 'Target fund', 'Weekly saving'],
+          rows: [
+            ['$2,000', '$12,000', '$231'],
+            ['$3,000', '$18,000', '$346'],
+            ['$4,000', '$24,000', '$462'],
+            ['$5,000', '$30,000', '$577'],
+          ],
+          note: 'Target is monthly expenses × 6, and the weekly figure divides that by 52 — the calculator’s two formulas. Three months is the usual minimum and six is the common target; households with variable income or a single earner often aim higher.',
+        },
+      ],
       intro:
         'The Emergency Fund Calculator sizes the cash cushion you need to survive a job loss, medical bill, or major repair. It multiplies your essential monthly expenses by a chosen coverage window and translates the target into a weekly savings pace.',
       howItWorks:
@@ -984,7 +1165,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-11-29',
       title: 'Emergency Fund Calculator - Months of Expenses',
       description: 'Size the cash cushion for a job loss or a surprise bill from your monthly expenses and the months you want covered, with a weekly savings pace.',
     },
@@ -1091,6 +1272,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Closing costs with 20% down, 1% origination and 0.5% title',
+          columns: ['Home price', 'Loan amount', 'Total closing costs', 'As % of price'],
+          rows: [
+            ['$300,000', '$240,000', '$8,000', '2.67%'],
+            ['$400,000', '$320,000', '$9,200', '2.30%'],
+            ['$500,000', '$400,000', '$10,400', '2.08%'],
+            ['$600,000', '$480,000', '$11,600', '1.93%'],
+          ],
+          note: 'Computed from the calculator formula with a $900 appraisal and $3,500 of prepaids held constant. Percentage-based fees scale with the loan, while fixed fees do not, so the total falls as a share of the price as the home gets more expensive.',
+        },
+      ],
       intro:
         'The Closing Cost Calculator budgets every major fee you pay at the closing table, from loan origination and title insurance to appraisal, inspections, and prepaid taxes. Seeing the real cash needed avoids sticker shock on top of the down payment.',
       howItWorks:
@@ -1112,7 +1306,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -1138,6 +1332,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       formulaDescription: 'ROI = (gain - cost) / cost x 100',
     },
     content: {
+      tables: [
+        {
+          caption: 'ROI on a $10,000 investment',
+          columns: ['Final value', 'ROI', 'Net profit', 'Growth multiple'],
+          rows: [
+            ['$11,000', '10.0%', '$1,000', '1.10x'],
+            ['$12,000', '20.0%', '$2,000', '1.20x'],
+            ['$13,500', '35.0%', '$3,500', '1.35x'],
+            ['$15,000', '50.0%', '$5,000', '1.50x'],
+            ['$20,000', '100.0%', '$10,000', '2.00x'],
+          ],
+          note: 'ROI is (final value − cost) ÷ cost × 100, and the growth multiple is simply final ÷ cost, so 1.35x and 35% describe the same outcome. ROI has no time dimension: a 35% return over one year and over ten years show identically here, which is why CAGR exists.',
+        },
+      ],
       intro: 'The Investment ROI Calculator measures the profit on an investment as a percentage of what was put in, plus the net profit in money and the multiple the capital became. It is the simplest common yardstick for comparing deals, and also the one most often quoted in a way that hides a short holding period or ignores the costs of getting in and out.',
       howItWorks: 'Net profit is the final value minus the investment cost. Dividing that by the cost and multiplying by 100 turns it into a percentage, so a $3,500 gain on $10,000 is 35%. The growth multiple is the final value divided by the cost, which expresses the same thing as a factor: 1.35x. ROI is a pure ratio, so a 35% return on $10,000 and on $1,000 are treated as equal — the calculator says nothing about how long the money was tied up, which is why annualising with CAGR is the fairer comparison between deals of different lengths.',
       example: 'Invest $10,000 and sell for $13,500: net profit is $3,500, ROI is 35% and the growth multiple is 1.35x. Sell instead for $7,000 and the net profit is −$3,000 with ROI at −30%. Note that recovering from −30% needs a 43% gain, not 30%, because the loss is measured against the original capital while the recovery is measured against the reduced one.',
@@ -1161,7 +1369,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['cagr-calculator', 'compound-interest-calculator', 'inflation-adjusted-return'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'present-value',
@@ -1242,6 +1450,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       formulaDescription: 'CAGR = (EV/BV)^(1/n) - 1',
     },
     content: {
+      tables: [
+        {
+          caption: '$10,000 growing to $18,000 over different periods',
+          columns: ['Years', 'CAGR', 'Total return', 'Growth multiple'],
+          rows: [
+            ['1', '80.00%', '80.0%', '1.80x'],
+            ['3', '21.64%', '80.0%', '1.80x'],
+            ['5', '12.47%', '80.0%', '1.80x'],
+            ['10', '6.05%', '80.0%', '1.80x'],
+            ['20', '2.98%', '80.0%', '1.80x'],
+          ],
+          note: 'Total return is the same 80% in every row; only the time taken changes. CAGR is (ending ÷ beginning)^(1 ÷ years) − 1, so it converts any holding period into a comparable annual rate, and it assumes the growth was smooth even when it was not.',
+        },
+      ],
       intro: 'The CAGR Calculator reduces a start value, an end value and a number of years to one compound annual growth rate — the steady yearly percentage that would take the first figure to the second. It is the only fair way to compare investments held for different lengths of time, because it removes the effect of the period and of any volatility along the way.',
       howItWorks: 'The ending value is divided by the beginning value to get the total multiple, that multiple is raised to the power of one over the number of years, and one is subtracted to leave a rate. Taking a root is what reverses compounding: if a value grew 12.47% a year for five years, multiplying by 1.1247 five times gets you back to 1.8 times the start. The calculator also shows total return, which is the simple percentage change with no time component, and the growth multiple itself. Years are whole numbers here, so a two-and-a-half-year holding should be entered as 2.5 only if the field allows it — otherwise use 3 for an approximation.',
       example: '$10,000 growing to $18,000 over 5 years: the multiple is 1.8, 1.8 raised to the power 0.2 is 1.1247, so CAGR is 12.47%. Total return is 80% and the growth multiple is 1.8x. The same 80% over 10 years is only 6.05% a year, which is why a headline total return tells you nothing until you know the period.',
@@ -1265,7 +1487,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['investment-roi-calculator', 'inflation-adjusted-return', 'compound-interest-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'debt-to-income',
@@ -1290,6 +1512,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       formulaDescription: 'DTI = (monthly debts / gross income) x 100',
     },
     content: {
+      tables: [
+        {
+          caption: 'Debt-to-income at a 43% ceiling',
+          columns: ['Gross monthly income', 'Monthly debts', 'DTI', 'Max debt at 43%', 'Room left'],
+          rows: [
+            ['$4,000', '$1,200', '30.0%', '$1,720', '$520'],
+            ['$6,000', '$1,800', '30.0%', '$2,580', '$780'],
+            ['$8,000', '$2,000', '25.0%', '$3,440', '$1,440'],
+            ['$10,000', '$4,500', '45.0%', '$4,300', '−$200'],
+          ],
+          note: 'DTI is monthly debt payments divided by gross monthly income, and the 43% column shows the ceiling that figure implies. A negative "room left" means the debts already exceed the ceiling — many lenders treat 43% as a hard limit for a qualified mortgage and prefer 36% or lower.',
+        },
+      ],
       intro: 'The Debt-to-Income Ratio Calculator divides your total monthly debt payments by your gross monthly income to produce the percentage lenders use to judge affordability. It also shows the debt level that would sit exactly at the 43% mark and how much room is left before you reach it, which is what turns the ratio from a verdict into a plan.',
       howItWorks: 'Only debt payments count in the numerator: rent or the proposed mortgage payment, car loans, student loans, personal loans, child support and minimum credit card payments. Gross income is used rather than take-home pay, because lenders assess the ratio before tax. The 43% ceiling is the long-standing qualified mortgage benchmark in the United States, though many lenders prefer 36% and some government-backed loans allow more. Note that for a mortgage application the lender substitutes the proposed housing payment for your current rent, so the ratio should be calculated with the payment you would actually face.',
       example: 'Gross monthly income of $6,000 and total monthly debts of $1,800 gives a DTI of 30%, comfortably below 43%. At 43% this income supports $2,580 of debt, so there is $780 of headroom. Add a $450 car payment and the ratio rises to 37.5%; take on a further $400 and it reaches 44.2%, which pushes it over the benchmark.',
@@ -1313,7 +1548,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['mortgage-calculator', 'loan-affordability-calculator', 'net-worth-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'net-worth',
@@ -1396,6 +1631,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '$5,000 balance at 19% APR by monthly payment',
+          columns: ['Monthly payment', 'Months to clear', 'Total interest'],
+          rows: [
+            ['$100', '100', '$5,000'],
+            ['$150', '48', '$2,200'],
+            ['$200', '33', '$1,600'],
+            ['$300', '20', '$1,000'],
+            ['$500', '11', '$500'],
+          ],
+          note: 'Each row comes from the logarithmic payoff formula the calculator uses, with interest charged monthly on the remaining balance. At 19% APR the monthly interest on $5,000 is about $79, so a $100 payment clears only about $21 of principal and the debt takes over eight years.',
+        },
+      ],
       intro: 'The Credit Card Payoff Calculator shows how long it takes to eliminate credit card debt and the total interest paid based on your balance, interest rate, and monthly payment amount. It reveals the true cost of carrying a balance.',
       howItWorks: 'Each month, your payment covers interest first, then reduces the principal. Higher payments dramatically reduce both the time and total interest. The calculator uses an amortization formula to model each payment.',
       example: 'A $5,000 balance at 19% APR with $200 monthly payments takes 33 months to pay off and costs $1,600 in interest. Paying $300/month reduces it to 20 months and $1,000 in interest.',
@@ -1415,7 +1664,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['debt-consolidation-calculator', 'budget-calculator', 'loan-payment-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-10-24' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-11-29' },
   },
   {
     id: 'loan-affordability',
@@ -1617,6 +1866,21 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       formulaDescription: 'FV = PV(1+r)^n + PMT x [(1+r)^n - 1] / r',
     },
     content: {
+      tables: [
+        {
+          caption: 'Projected nest egg at 7% with $50,000 saved and $500 a month',
+          columns: ['Years until retirement', 'Projected nest egg', '4% annual income'],
+          rows: [
+            ['10', '$187,025', '$7,481'],
+            ['15', '$300,928', '$12,037'],
+            ['20', '$462,400', '$18,496'],
+            ['25', '$691,307', '$27,652'],
+            ['30', '$1,015,810', '$40,632'],
+            ['35', '$1,475,835', '$59,033'],
+          ],
+          note: 'Each row uses the same monthly formula the calculator runs: the starting balance compounds for every month, and each $500 contribution compounds from the month it is made. The income column is simply 4% of the balance, a common starting withdrawal rate, not a guarantee.',
+        },
+      ],
       intro: 'The Retirement Savings Calculator projects whether your current savings and contributions will fund your desired retirement lifestyle. It accounts for inflation, investment returns, and Social Security to give a realistic picture.',
       howItWorks: 'The calculator projects your savings growth based on current balance, monthly contributions, expected return, and years until retirement. It compares the projected nest egg against your retirement income needs.',
       example: 'You have $50,000 saved, contribute $500/month, expect 7% returns, and plan to retire in 25 years. You will have about $536,000. With 4% withdrawal rate, that provides $21,440/year from savings plus Social Security.',
@@ -1636,7 +1900,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['compound-interest-calculator', 'inflation-adjusted-return', 'net-worth-calculator', 'south-africa-retirement-lump-sum-tax-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-11-29' },
   },
   {
     id: 'budget-50-30-20',
@@ -1766,6 +2030,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'BreakEvenCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Break-even units at a $25 price and $15 variable cost',
+          columns: ['Fixed costs', 'Break-even units', 'Break-even revenue'],
+          rows: [
+            ['$5,000', '500', '$12,500'],
+            ['$10,000', '1,000', '$25,000'],
+            ['$20,000', '2,000', '$50,000'],
+            ['$50,000', '5,000', '$125,000'],
+          ],
+          note: 'The contribution per unit is $25 − $15 = $10, so break-even is fixed costs divided by $10, rounded up to a whole unit. A price at or below the variable cost has no break-even point at all, and the tool reports that rather than printing a number.',
+        },
+      ],
       intro: 'The Break-Even Calculator estimates how many units you need to sell before revenue covers fixed and variable costs. It also shows the contribution margin and how far current unit sales are above or below the target.',
       howItWorks: 'Contribution per unit is selling price minus variable cost per unit. Divide fixed costs by that contribution, then round up to a whole unit. Break-even revenue uses the rounded whole-unit target.',
       example: 'With 10,000 in fixed costs, a 25 selling price, and 15 variable cost per unit, each sale contributes 10. You need 1,000 units and 25,000 in revenue to break even.',
@@ -1790,7 +2067,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['markup-margin-calculator', 'investment-roi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'price-per-unit',
@@ -1804,6 +2081,18 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PricePerUnitCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Comparing three packs by price per 100 g',
+          columns: ['Pack', 'Price', 'Size', 'Per 100 g'],
+          rows: [
+            ['500 g pack', '$4.50', '500 g', '$0.90'],
+            ['1 kg pack', '$7.00', '1,000 g', '$0.70'],
+            ['400 g pack', '$3.20', '400 g', '$0.80'],
+          ],
+          note: 'Each price is divided by the quantity in a common base unit, then scaled to 100 g, so packs of different sizes can be ranked directly. The largest pack is not automatically the best value: here the 1 kg pack wins at $0.70 per 100 g.',
+        },
+      ],
       intro: 'The Price per Unit Calculator compares up to three product packages using the same normalized unit price. Enter package prices, quantities, and compatible units to see which option costs less for the same amount.',
       howItWorks: 'Each quantity is converted to a common base unit within its unit family, then the package price is divided by that base quantity. Weight is displayed per 100 grams, volume per 100 millilitres, and counts per item.',
       example: 'A 500 g package priced at 4.00 costs 0.80 per 100 g. A 750 g package at 5.25 costs 0.70 per 100 g, so the larger package is cheaper per 100 g.',
@@ -1827,7 +2116,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['discount-sales-tax-calculator', 'meal-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'salary-hourly',
@@ -1905,6 +2194,17 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'DebtPayoffCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Three debts with $200 extra a month',
+          columns: ['Strategy', 'Months to clear', 'Total interest', 'Payoff order'],
+          rows: [
+            ['Snowball', '32', '$2,784', 'Card A, Loan C, Card B'],
+            ['Avalanche', '32', '$2,597', 'Card A, Card B, Loan C'],
+          ],
+          note: 'Debts: Card A $3,000 at 22%, Card B $6,000 at 16%, Loan C $4,000 at 9%, with $200 extra each month. Snowball clears the smallest balance first; avalanche targets the highest rate first, which saves $187 here even though both finish in the same month.',
+        },
+      ],
       intro: 'The Debt Payoff Strategy Calculator simulates monthly repayments across up to eight debts using the debt avalanche (highest APR first) or debt snowball (lowest balance first) method. Add an extra monthly payment to see how much faster you become debt-free and how much interest you save.',
       howItWorks: 'Each month, interest accrues based on annual percentage rate divided by twelve. Minimum payments are applied across every debt first. Any remaining monthly budget is concentrated entirely on the primary target debt until it reaches a zero balance, after which that freed payment rolls into the next target debt.',
       example: 'With three debts totaling $25,000 and an extra $100 monthly budget, the avalanche strategy prioritizes the 24% APR card, clearing all debt faster and saving hundreds in interest compared to paying minimums alone.',
@@ -1930,7 +2230,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['credit-card-payoff-calculator', 'loan-payment-calculator', 'emergency-fund-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'rental-yield',
@@ -1944,6 +2244,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'RentalYieldCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Yield on a $200,000 property with $5,000 costs and $6,000 expenses',
+          columns: ['Monthly rent', 'Gross yield', 'Net yield', 'Monthly cash flow'],
+          rows: [
+            ['$1,500', '9.00%', '5.41%', '$925'],
+            ['$2,000', '12.00%', '8.20%', '$1,400'],
+            ['$2,500', '15.00%', '10.98%', '$1,875'],
+            ['$3,000', '18.00%', '13.76%', '$2,350'],
+          ],
+          note: 'Gross yield divides annual rent by the purchase price; net yield allows 5% vacancy, subtracts annual expenses and divides by price plus closing costs. The gap between the two columns is the cost of voids and running the property, before any mortgage.',
+        },
+      ],
       intro: 'The Rental Yield Calculator measures property investment performance by comparing annual rental income against purchase price and operating costs. It computes gross rental yield, vacancy-adjusted net rental yield, annual net operating income (NOI), and pre-financing cash flow.',
       howItWorks: 'Gross yield divides scheduled annual rent by purchase price. Net operating income subtracts vacancy allowance and annual operating expenses (taxes, insurance, maintenance, management). Net yield then divides net operating income by total capital invested (purchase price plus closing costs).',
       example: 'A $300,000 property with $10,000 closing costs renting for $2,500/month with $6,000 in annual expenses and 5% vacancy generates a 10.00% gross yield and a 7.26% net yield.',
@@ -1968,7 +2281,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['mortgage-calculator', 'rent-vs-buy-calculator', 'investment-roi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'commission',
@@ -2079,6 +2392,27 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Take-home pay after retirement and an effective tax rate',
+          columns: [
+            'Gross salary',
+            'Tax rate',
+            'Retirement',
+            'Monthly net',
+            'Annual net',
+            'Income tax',
+            'Total deductions',
+          ],
+          rows: [
+            ['600,000', '25%', '8%', '34,500', '414,000', '138,000', '186,000'],
+            ['350,000', '18%', '5%', '22,721', '272,650', '59,850', '77,350'],
+            ['900,000', '31%', '10%', '45,075', '540,900', '251,100', '359,100'],
+            ['480,000', '22%', '7.5%', '28,060', '336,720', '97,680', '143,280'],
+          ],
+          note: 'Net pay is gross × (1 − retirement %) × (1 − effective tax %) minus other deductions, which is the order the tool applies: retirement comes off first, then tax on the reduced amount. The tax rate must be the effective average rate, not the marginal bracket, or the estimate will be far too low.',
+        },
+      ],
       intro:
         'The Take-Home Pay Calculator converts a gross annual salary into the monthly and annual amount you actually keep, after income tax, retirement contributions, and recurring deductions. It is deliberately rate-agnostic: you supply the effective tax rate that applies to you, so the answer stays correct wherever you live and whenever tax bands change.',
       howItWorks:
@@ -2149,7 +2483,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['income-tax-calculator', 'budget-calculator', 'salary-to-hourly-calculator', 'south-africa-paye-calculator', 'south-africa-cost-to-company-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'vat',
@@ -2172,6 +2506,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'VatCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Adding 15% VAT to a net price',
+          columns: ['Net price', 'Net', 'VAT', 'Gross', 'VAT share of gross'],
+          rows: [
+            ['$100', '$100.00', '$15.00', '$115.00', '13.04%'],
+            ['$250', '$250.00', '$37.50', '$287.50', '13.04%'],
+            ['$1,000', '$1,000.00', '$150.00', '$1,150.00', '13.04%'],
+            ['$5,000', '$5,000.00', '$750.00', '$5,750.00', '13.04%'],
+          ],
+          note: 'In add mode the entered amount is the net price, so gross is net × 1.15 and VAT is the difference. VAT is 13.04% of the gross rather than 15%, because the tax is levied on the net figure — the same reason removing VAT means dividing by 1.15, not subtracting 15%.',
+        },
+      ],
       intro:
         'The VAT Calculator moves a price between net and gross at any value-added tax rate. Choose whether you are adding VAT to a net figure or extracting it from a gross one, and it returns the net amount, the tax itself, and the gross total.',
       howItWorks:
@@ -2242,7 +2589,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['discount-sales-tax-calculator', 'markup-margin-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'income-tax',
@@ -2296,6 +2643,20 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Tax and take-home at a 22% effective rate',
+          columns: ['Taxable income', 'Tax owed', 'After-tax income', 'Monthly after tax'],
+          rows: [
+            ['$30,000', '$6,600', '$23,400', '$1,950'],
+            ['$50,000', '$11,000', '$39,000', '$3,250'],
+            ['$75,000', '$16,500', '$58,500', '$4,875'],
+            ['$100,000', '$22,000', '$78,000', '$6,500'],
+            ['$150,000', '$33,000', '$117,000', '$9,750'],
+          ],
+          note: 'The calculator applies one effective rate to the whole taxable figure, so tax is simply income × 22% and take-home is the rest. Real systems are progressive: each bracket has its own rate, and the effective rate is the blended result rather than a rate you can look up.',
+        },
+      ],
       intro:
         'The Income Tax Calculator estimates the tax due on a taxable income at any effective rate, then shows after-tax income and whether withholding leaves a balance due or a refund. Because you enter the rate, the tool does not depend on a jurisdiction-specific bracket table that can fall out of date.',
       howItWorks:
@@ -2366,7 +2727,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['take-home-pay-calculator', 'capital-gains-tax-calculator', 'budget-calculator', 'south-africa-paye-calculator', 'south-africa-cost-to-company-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'inflation',
@@ -2389,6 +2750,21 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'InflationCalculator',
     content: {
+      tables: [
+        {
+          caption: '$1,000 at 3% annual inflation',
+          columns: ['Years', 'Future cost', 'Purchasing power', 'Cumulative inflation'],
+          rows: [
+            ['1', '$1,030', '$970.87', '3.0%'],
+            ['3', '$1,092.73', '$915.14', '9.3%'],
+            ['5', '$1,159.27', '$862.61', '15.9%'],
+            ['10', '$1,343.92', '$744.09', '34.4%'],
+            ['20', '$1,806.11', '$553.68', '80.6%'],
+            ['30', '$2,427.26', '$411.99', '142.7%'],
+          ],
+          note: 'Future cost multiplies by (1 + rate)^years and purchasing power divides by the same factor, so the two columns are reciprocals. At 3% a year, prices rise about 34% over a decade while the buying power of an unchanged amount falls by roughly a quarter.',
+        },
+      ],
       intro:
         'The Inflation Calculator projects a price forward and pulls purchasing power backward at a constant annual rate. It answers two different questions with the same arithmetic: what something will cost later, and what a future sum is really worth today.',
       howItWorks:
@@ -2458,7 +2834,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['inflation-adjusted-return', 'savings-goal-calculator', 'compound-interest-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'capital-gains-tax',
@@ -2647,6 +3023,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Annual property tax from market value, assessment ratio and mill rate',
+          columns: ['Market value', 'Assessment ratio', 'Mill rate', 'Assessed value', 'Annual tax', 'Monthly'],
+          rows: [
+            ['$300,000', '100%', '10', '$300,000', '$3,000', '$250'],
+            ['$450,000', '100%', '10', '$450,000', '$4,500', '$375'],
+            ['$450,000', '80%', '10', '$360,000', '$3,600', '$300'],
+            ['$600,000', '100%', '12', '$600,000', '$7,200', '$600'],
+          ],
+          note: 'Assessed value is market value × the assessment ratio, and tax is assessed value × mill rate ÷ 1,000, so 10 mills is exactly 1% of the assessed figure. Where a jurisdiction assesses at 80%, the effective rate on market value is a fifth lower than the headline mill rate suggests.',
+        },
+      ],
       intro:
         'The Property Tax Calculator converts a market value, a local assessment ratio, and a mill rate into an annual and monthly property tax bill. It also shows the effective rate on market value, which is the number to compare between jurisdictions.',
       howItWorks:
@@ -2716,7 +3105,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['mortgage-calculator', 'rental-yield-calculator', 'closing-cost-calculator', 'south-africa-transfer-duty-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'roas',
@@ -2760,6 +3149,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'ROAS and profit at different margins',
+          columns: ['Revenue', 'Ad spend', 'Gross margin', 'ROAS', 'Profit after ads', 'Break-even ROAS'],
+          rows: [
+            ['$12,000', '$3,000', '40%', '4.00×', '$1,800', '2.50×'],
+            ['$12,000', '$3,000', '20%', '4.00×', '−$600', '5.00×'],
+            ['$30,000', '$5,000', '50%', '6.00×', '$10,000', '2.00×'],
+            ['$8,000', '$2,000', '60%', '4.00×', '$2,800', '1.67×'],
+          ],
+          note: 'ROAS is revenue ÷ spend, and break-even ROAS is 100 ÷ gross margin, so the same 4× is profitable at a 40% margin and loss-making at 20%. That is the whole reason ROAS alone cannot tell you whether a campaign is working.',
+        },
+      ],
       intro:
         'The ROAS Calculator measures revenue returned per unit of advertising spend, then goes one step further and shows whether that revenue actually covers the cost of the goods sold. It also reports the break-even ROAS implied by your gross margin, which is the number a campaign must beat to be profitable.',
       howItWorks:
@@ -2835,7 +3237,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['roi-calculator', 'break-even-calculator', 'markup-margin-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'npv',
@@ -2948,6 +3350,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'IrrCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Internal rate of return for four cash-flow series',
+          columns: ['Cash flows', 'IRR', 'NPV at IRR', 'Cash multiple'],
+          rows: [
+            ['-1000, 300, 400, 500', '8.90%', '0.00', '1.20×'],
+            ['-5000, 1500, 1500, 1500, 1500', '7.71%', '0.00', '1.20×'],
+            ['-10000, 0, 0, 0, 15000', '10.67%', '0.00', '1.50×'],
+            ['-2000, 800, 800, 800', '9.70%', '0.00', '1.20×'],
+          ],
+          note: 'The IRR is the rate that makes net present value zero, found by bisection between -99.99% and 1,000%, and the NPV column confirms it lands on zero. The first and last series return the same 1.20× multiple but different IRRs, because the timing of the cash flows differs — which is exactly what IRR measures and a multiple does not.',
+        },
+      ],
       intro:
         'The IRR Calculator finds the annual rate at which a series of cash flows has a net present value of zero — the rate the investment actually earns. It reports the IRR, the NPV check at that rate, the money multiple, and whether the result clears a hurdle rate you set.',
       howItWorks:
@@ -3019,7 +3434,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['npv-calculator', 'cagr-calculator', 'roi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'conversion-rate',
@@ -4578,6 +4993,19 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '$20,000 of acquisition spend at $1,200 annual revenue per customer',
+          columns: ['New customers', 'Total spend', 'CAC', 'Payback (months)'],
+          rows: [
+            ['50', '$20,000', '$400', '4.0'],
+            ['100', '$20,000', '$200', '2.0'],
+            ['200', '$20,000', '$100', '1.0'],
+            ['400', '$20,000', '$50', '0.5'],
+          ],
+          note: 'CAC is total spend divided by new customers, and payback divides that by monthly revenue per customer. Payback is not profit — it compares cost with revenue before gross margin, so a two-month payback on a 20% margin product still takes ten months to repay in gross profit.',
+        },
+      ],
       intro:
         'The Customer Acquisition Cost Calculator divides combined marketing and sales spend by the number of new customers won in the same period. It then estimates CAC payback, the months of revenue needed to recover the cost of acquiring one customer. Use it to compare channels, cohorts, and time periods on the same basis.',
       howItWorks:
@@ -4606,7 +5034,7 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['customer-lifetime-value-calculator', 'roas-calculator', 'break-even-calculator', 'markup-margin-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.78, updatedAt: '2026-10-30' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.78, updatedAt: '2026-11-29' },
   },
   {
     id: 'customer-lifetime-value',
@@ -4650,6 +5078,29 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Lifetime value against a $200 acquisition cost',
+          columns: [
+            'Order value',
+            'Margin',
+            'Purchases/yr',
+            'Lifespan',
+            'Annual revenue',
+            'Annual gross profit',
+            'LTV',
+            'LTV:CAC',
+            'Payback',
+          ],
+          rows: [
+            ['$100', '60%', '4', '3', '$400', '$240', '$720', '3.60:1', '10.0'],
+            ['$120', '60%', '4', '3', '$480', '$288', '$864', '4.32:1', '8.3'],
+            ['$120', '40%', '4', '3', '$480', '$192', '$576', '2.88:1', '12.5'],
+            ['$200', '50%', '6', '5', '$1,200', '$600', '$3,000', '15.00:1', '4.0'],
+          ],
+          note: 'LTV here is annual revenue × gross margin × lifespan, so it counts gross profit rather than revenue, and the ratio divides that by CAC. Dropping the margin from 60% to 40% cuts LTV by a third and pushes payback past a year, even though revenue is identical.',
+        },
+      ],
       intro:
         'The Customer Lifetime Value Calculator estimates the gross profit a customer generates over their relationship with your business, then compares it with acquisition cost. It reports LTV, the LTV:CAC ratio, and CAC payback so you can judge whether growth is creating value or just buying revenue.',
       howItWorks:
@@ -4680,6 +5131,6 @@ export const FINANCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['customer-acquisition-cost-calculator', 'roas-calculator', 'break-even-calculator', 'markup-margin-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-30' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   }
 ];

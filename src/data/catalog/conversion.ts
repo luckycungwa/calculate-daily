@@ -152,6 +152,19 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'CurrencyConverter',
     content: {
+      tables: [
+        {
+          caption: 'Worked example at an assumed rate of 1 USD = 0.92 EUR',
+          columns: ['US dollars', 'Euros at 0.92', 'Pounds at 0.79'],
+          rows: [
+            ['$100', '€92', '£79'],
+            ['$500', '€460', '£395'],
+            ['$1,000', '€920', '£790'],
+            ['$5,000', '€4,600', '£3,950'],
+          ],
+          note: 'These are not live rates — they show how the conversion works with a made-up rate so you can check the arithmetic. The tool fetches current rates on load and falls back to a stored set when that request fails, so the figure you see depends on the day you open it.',
+        },
+      ],
       intro:
         'Convert money between 40+ world currencies using live daily exchange rates. Pick any currency pair, such as US dollar to euro or pound to yen, and get an instant result as you type.',
       howItWorks:
@@ -188,7 +201,7 @@ export const CONVERSION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-11-29',
       title: 'Currency Converter - Live Exchange Rates',
       description: 'Convert money between 40+ world currencies using live reference exchange rates, with the rate and the date it was retrieved shown.',
     },

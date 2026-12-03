@@ -15,6 +15,19 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PercentageCalculator',
     content: {
+      tables: [
+        {
+          caption: 'The three percentage questions',
+          columns: ['Question', 'Answer'],
+          rows: [
+            ['15% of 200', '30'],
+            ['25 is what % of 200', '12.5%'],
+            ['80 → 100', '25% increase'],
+            ['100 → 80', '20% decrease'],
+          ],
+          note: 'A part is base × rate, a rate is part ÷ base, and a change is the difference divided by the starting value. The increase and decrease are not symmetric: going from 80 to 100 is a 25% rise, but coming back down is only a 20% fall.',
+        },
+      ],
       intro:
         'The Percentage Calculator solves the three most common percentage problems in one tool: finding a percentage of a number, determining what percentage one number is of another, and computing the percentage increase or decrease between two values. It is built for shoppers checking discounts, students grading work, and analysts comparing figures.',
       howItWorks:
@@ -67,7 +80,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-11-29',
       title: 'Percentage Calculator - All Percentage Problems',
       description:
         'The all-in-one percentage calculator: percent of a number, percent change, and what percent one value is of another, with the formula for each.',
@@ -86,6 +99,19 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'DiscountCalculator',
     content: {
+      tables: [
+        {
+          caption: '25% off with 8% sales tax added',
+          columns: ['Original price', 'After discount', 'Tax', 'Final price'],
+          rows: [
+            ['$100', '$75', '$6', '$81'],
+            ['$120', '$90', '$7', '$97'],
+            ['$250', '$188', '$15', '$203'],
+            ['$500', '$375', '$30', '$405'],
+          ],
+          note: 'The discount is taken first and tax is charged on the reduced price, which is how most registers work. A second coupon, if entered, applies to the already-discounted amount rather than the original price.',
+        },
+      ],
       intro:
         'The Discount & Sales Tax Calculator works out your exact final price after a primary discount, a stacked promo code, and sales tax. It shows precisely how much money you keep in your pocket at the register.',
       howItWorks:
@@ -130,7 +156,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.75,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -254,6 +280,23 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Common fractions as percentages',
+          columns: ['Fraction', 'Percentage', 'Decimal'],
+          rows: [
+            ['1/2', '50%', '0.5'],
+            ['1/3', '33.333%', '0.333'],
+            ['1/4', '25%', '0.25'],
+            ['2/3', '66.667%', '0.667'],
+            ['3/4', '75%', '0.75'],
+            ['1/5', '20%', '0.2'],
+            ['2/5', '40%', '0.4'],
+            ['7/8', '87.5%', '0.875'],
+          ],
+          note: 'Each percentage is the numerator divided by the denominator, then multiplied by 100 — exactly what the calculator does. Thirds and sixths repeat forever, so 1/3 is shown rounded to three decimal places.',
+        },
+      ],
       intro:
         'The Fraction to Percent Converter transforms a fraction into its percentage and decimal equivalents instantly. Students checking homework, cooks scaling recipes, and analysts reading ratios all benefit from this one-step conversion.',
       howItWorks:
@@ -297,7 +340,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -328,6 +371,19 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'A $40 cost at four markups',
+          columns: ['Markup', 'Selling price', 'Gross profit', 'Profit margin'],
+          rows: [
+            ['25%', '$50.00', '$10.00', '20.00%'],
+            ['50%', '$60.00', '$20.00', '33.33%'],
+            ['75%', '$70.00', '$30.00', '42.86%'],
+            ['100%', '$80.00', '$40.00', '50.00%'],
+          ],
+          note: 'Markup is measured against cost and margin against the selling price, which is why a 50% markup is only a 33.3% margin. The calculator applies both formulas to the same numbers, so the two columns can never agree at the same percentage.',
+        },
+      ],
       intro:
         'The Markup & Margin Calculator converts your cost into a selling price using markup percentage, then reveals the true profit margin. Retailers and freelancers use it to avoid the classic trap of confusing markup with margin.',
       howItWorks:
@@ -372,7 +428,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.75,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -573,6 +629,25 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ScientificCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Expressions evaluated with the calculator’s own precedence rules',
+          columns: ['Expression', 'Result', 'Rule it demonstrates'],
+          rows: [
+            ['2 + 3 * 4', '14', 'Multiplication before addition'],
+            ['(2 + 3) * 4', '20', 'Brackets override precedence'],
+            ['2^3^2', '512', 'Powers group right to left'],
+            ['-2^2', '-4', 'The power binds before the minus sign'],
+            ['5!', '120', 'Postfix factorial'],
+            ['200 * 15%', '30', 'Percent means divide by 100'],
+            ['log(100)', '2', 'Base-10 logarithm'],
+            ['sqrt(144)', '12', 'Square root'],
+            ['sin(30)', '0.5', 'Trigonometry in DEG mode'],
+            ['2(3 + 1)', '8', 'Implicit multiplication'],
+          ],
+          note: 'These are the results the parser returns, not rounded illustrations. The two easy traps are 2^3^2, which is 512 rather than 64 because powers are right-associative, and -2^2, which is -4 because the power applies before the unary minus unless brackets are used.',
+        },
+      ],
       intro:
         'This is a full scientific calculator that runs in the browser: arithmetic, trigonometry in degrees or radians, logarithms, powers and roots, factorials, percentages, and constants such as pi and e. You type a whole expression the way it is written on paper — sin(30)^2 + 4! — and it evaluates with normal operator precedence instead of requiring one button press per operation. It also accepts scientific-notation input such as 2.5e-3, which most on-screen calculators get wrong.',
       howItWorks:
@@ -640,7 +715,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-29',
+      updatedAt: '2026-12-03',
       title: 'Scientific Calculator Online - Trig & Logs',
       description:
         'Free online scientific calculator with sin, cos, tan, logs, powers, roots, factorials, DEG/RAD modes and notation like 2.5e-3. Works on mobile.',
@@ -917,6 +992,19 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'MeanMedianModeCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Mean, median and mode for four data sets',
+          columns: ['Data set', 'Mean', 'Median', 'Mode', 'Range'],
+          rows: [
+            ['4, 7, 9, 10, 15, 15, 15, 20, 22', '13.00', '15.00', '15', '18.00'],
+            ['2, 4, 4, 6, 8', '4.80', '4.00', '4', '6.00'],
+            ['1, 2, 3, 4, 5, 6', '3.50', '3.50', 'none', '5.00'],
+            ['10, 12, 12, 12, 15, 18', '13.17', '12.00', '12', '8.00'],
+          ],
+          note: 'The median is the middle value, or the average of the two middle values when the count is even, which is why it equals the mean exactly in a symmetric set. The mode is reported only when a value appears more than once, so an evenly spread set has no mode rather than six.',
+        },
+      ],
       intro: 'The Mean, Median & Mode Calculator reports all three measures of central tendency from one list of numbers, along with the count, sum and range. The three often disagree, and seeing them side by side is the quickest way to tell whether an average is describing the data or hiding something in it.',
       howItWorks: 'The mean is the sum divided by the count. The median is the middle value once the list is sorted, or the average of the two middle values when the count is even. The mode is whichever value appears most often, and the calculator reports all of them when several tie — it shows no mode at all when every value appears exactly once. Range is the largest value minus the smallest, and sum and count are shown so you can check the arithmetic by hand.',
       example: 'For the default list 4, 7, 9, 10, 15, 15, 15, 20, 22: the sum is 117 across 9 values, so the mean is 13. Sorted, the middle value is 15, which is also the mode because it appears three times, and the range is 22 − 4 = 18. Add one more value, say 30, and the mean rises to 14.7 while the median stays 15 — a single outlier moving one number and not the other.',
@@ -942,7 +1030,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['standard-deviation-calculator', 'percentage-calculator', 'gpa-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-12-03' },
   },
   {
     id: 'final-grade',
@@ -957,6 +1045,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'FinalGradeCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Exam score needed to hit a target grade',
+          columns: ['Current grade', 'Target', 'Final weight', 'Score needed', 'Gap', 'Best possible'],
+          rows: [
+            ['75%', '80%', '25%', '95.00', '20.00', '81.25'],
+            ['75%', '80%', '40%', '87.50', '12.50', '85.00'],
+            ['85%', '90%', '30%', '101.67', '16.67', '89.50'],
+            ['60%', '70%', '50%', '80.00', '20.00', '80.00'],
+            ['90%', '95%', '20%', '115.00', '25.00', '92.00'],
+          ],
+          note: 'The required score is (target − current × (100 − weight) ÷ 100) ÷ (weight ÷ 100), which is the tool’s formula. Two rows need more than 100%, and the "best possible" column shows why: if even a perfect final exam cannot reach the target, the target is out of range rather than the arithmetic being wrong.',
+        },
+      ],
       intro: 'The Final Grade Calculator works backwards from a target grade to the score the final exam must produce, given your current grade and how much the exam is worth. It also reports the gap between the required score and your current performance, and the highest grade still reachable with a perfect final — which is the fastest way to find out whether a target is realistic before the exam is sat.',
       howItWorks: 'The current grade is weighted by the fraction of the course already completed, one minus the final weight. Subtracting that from the target leaves the points the final must supply, and dividing by the final weight converts those points into the exam score required. The gap is the required score minus your current grade, so a gap of +20 means you must outperform your current average by twenty percentage points. The highest possible grade assumes the final is aced: current grade weighted as before, plus 100 × the final weight.',
       example: 'With a 75% current grade, an 80% target and a final worth 25%: the completed work contributes 75 × 0.75 = 56.25 points, the final must supply 80 − 56.25 = 23.75 points, and 23.75 / 0.25 = 95%. That is a +20 point gap, and with a perfect final the course grade would be 81.25%. Raise the target to 85% and the required score becomes 115% — mathematically impossible, and the calculator flags it rather than returning a number you cannot achieve.',
@@ -982,7 +1084,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['gpa-calculator', 'test-score-percentage-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-12-03' },
   },
   {
     id: 'gcd-lcm',
@@ -1018,6 +1120,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Greatest common divisor and least common multiple',
+          columns: ['Numbers', 'GCD', 'LCM'],
+          rows: [
+            ['12, 18', '6', '36'],
+            ['8, 12', '4', '24'],
+            ['7, 9', '1', '63'],
+            ['15, 25', '5', '75'],
+            ['24, 36', '12', '72'],
+            ['5, 10', '5', '10'],
+          ],
+          note: 'Both columns come from the Euclidean algorithm the calculator runs, with LCM computed as (a × b) ÷ GCD. Coprime pairs such as 7 and 9 have a GCD of 1, so their LCM is simply the product.',
+        },
+      ],
       intro: 'The GCD & LCM Calculator returns the greatest common divisor and the least common multiple of two whole numbers. The GCD is the largest number that divides both without a remainder; the LCM is the smallest number both divide into. They are the two numbers behind simplifying fractions and finding common denominators.',
       howItWorks: 'The GCD comes from the Euclidean algorithm: divide the larger number by the smaller, replace the pair with the smaller number and the remainder, and repeat until the remainder is zero — the last non-zero remainder is the GCD. The LCM is then |a x b| divided by that GCD, which is why the two results are always linked: GCD x LCM = |a x b|. Inputs are rounded to whole numbers and used without their signs.',
       example: 'For 12 and 18: 18 / 12 leaves 6, and 12 / 6 leaves 0, so the GCD is 6. The LCM is 12 x 18 / 6 = 36. For 48 and 180 the GCD is 12 and the LCM is 720. For coprime numbers such as 7 and 13 the GCD is 1 and the LCM is 91.',
@@ -1038,7 +1155,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['prime-number-checker', 'factorial-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-13', title: 'GCD and LCM Calculator', description: 'Find the greatest common divisor and the least common multiple of two whole numbers, with the Euclid method shown and a worked example.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'GCD and LCM Calculator', description: 'Find the greatest common divisor and the least common multiple of two whole numbers, with the Euclid method shown and a worked example.' },
   },
   {
     id: 'factorial',
@@ -1140,6 +1257,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Choosing r items from 10',
+          columns: ['r', 'Combinations C(10,r)', 'Permutations P(10,r)'],
+          rows: [
+            ['0', '1', '1'],
+            ['1', '10', '10'],
+            ['2', '45', '90'],
+            ['3', '120', '720'],
+            ['4', '210', '5,040'],
+            ['5', '252', '30,240'],
+          ],
+          note: 'Combinations ignore order and permutations do not, so every permutation count is the combination count multiplied by r!. Choosing 3 of 10 gives 120 possible groups but 720 possible ordered selections.',
+        },
+      ],
       intro: 'The Combinations & Permutations Calculator counts the ways to choose or arrange items from a set. Combinations ignore order, so picking Alice then Ben is the same group as Ben then Alice; permutations respect order, so the two orders count separately. It is the everyday tool for lottery odds, team selection, seating plans and PIN or password counting.',
       howItWorks: 'Both figures come from factorials. Permutations are n! / (n - r)!, which multiplies the r descending numbers from n. Combinations divide that by r! to remove the duplicate orderings, giving n! / (r! x (n - r)!). The calculator rounds both inputs to whole numbers, and returns 0 when r is larger than n because nothing can be chosen.',
       example: 'From 10 items choose 3: P(10,3) = 10 x 9 x 8 = 720 orderings, and C(10,3) = 720 / (3 x 2 x 1) = 120 groups. For a 4-digit PIN from 10 digits, P(10,4) = 5,040 — order matters, so combinations do not apply.',
@@ -1160,7 +1292,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['factorial-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'quadratic',
@@ -1201,6 +1333,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Discriminant and roots for five quadratics',
+          columns: ['Equation', 'Discriminant', 'Root 1', 'Root 2', 'Imaginary part'],
+          rows: [
+            ['x² − 5x + 6', '1', '3.00', '2.00', '0.00'],
+            ['x² − 9', '36', '3.00', '−3.00', '0.00'],
+            ['2x² + 4x + 2', '0', '−1.00', '−1.00', '0.00'],
+            ['x² + 2x + 5', '−16', '−1.00', '−1.00', '2.00'],
+            ['x² − 2x + 1', '0', '1.00', '1.00', '0.00'],
+          ],
+          note: 'The discriminant b² − 4ac decides the case: positive gives two distinct real roots, zero gives a repeated root, and negative gives a complex pair that shares a real part and differs only in the imaginary part. The tool reports that imaginary part separately rather than printing a complex number.',
+        },
+      ],
       intro: 'The Quadratic Formula Calculator solves equations of the form ax^2 + bx + c = 0 and reports the discriminant alongside the roots. It covers all three cases: two real roots, one repeated root, and a pair of complex roots when the discriminant is negative.',
       howItWorks: 'The discriminant b^2 - 4ac decides everything. Positive gives two distinct real roots from (-b +/- sqrt(d)) / 2a. Zero puts both roots at the same value, -b / 2a. Negative has no real square root, so the calculator returns the shared real part -b / 2a and a separate imaginary part sqrt(-d) / 2a, meaning the roots are that real part plus or minus that imaginary part times i. A value of zero for a is rejected, because the equation is then linear and the quadratic formula does not apply.',
       example: 'x^2 - 5x + 6 = 0: the discriminant is 25 - 24 = 1, so the roots are (5 + 1) / 2 = 3 and (5 - 1) / 2 = 2, with an imaginary part of 0. For x^2 + 2x + 5 the discriminant is 4 - 20 = -16, so both roots have a real part of -1 and an imaginary part of 2: the solutions are -1 + 2i and -1 - 2i.',
@@ -1223,7 +1369,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['slope-calculator', 'distance-formula-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-13', title: 'Quadratic Formula Calculator - Solve ax2+bx+c', description: 'Solve any ax2 + bx + c = 0 equation with the quadratic formula, including complex roots, the vertex, and a worked example.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29', title: 'Quadratic Formula Calculator - Solve ax2+bx+c', description: 'Solve any ax2 + bx + c = 0 equation with the quadratic formula, including complex roots, the vertex, and a worked example.' },
   },
   {
     id: 'pythagorean',
@@ -1253,6 +1399,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Hypotenuse, area and perimeter of right triangles',
+          columns: ['Leg a', 'Leg b', 'Hypotenuse c', 'Area', 'Perimeter'],
+          rows: [
+            ['3', '4', '5.00', '6.00', '12.00'],
+            ['5', '12', '13.00', '30.00', '30.00'],
+            ['8', '15', '17.00', '60.00', '40.00'],
+            ['7', '24', '25.00', '84.00', '56.00'],
+            ['6', '8', '10.00', '24.00', '24.00'],
+            ['9', '12', '15.00', '54.00', '36.00'],
+          ],
+          note: 'The hypotenuse is √(a² + b²), area is a·b ÷ 2, and the perimeter adds all three sides — exactly what the tool computes. Every row except the last two is a primitive triple; 6-8-10 and 9-12-15 are the 3-4-5 triangle scaled by 2 and 3.',
+        },
+      ],
       intro: 'The Pythagorean Theorem Calculator takes the two legs of a right triangle and returns the hypotenuse, along with its area and perimeter. The theorem is the relationship that makes right triangles measurable from two sides, and it is the same equation behind the distance formula, screen diagonals and roof geometry.',
       howItWorks: 'Squaring each leg, adding the two squares and taking the square root gives the hypotenuse: c = √(a² + b²). Area is the two legs multiplied and halved, because in a right triangle one leg can be treated as the base and the other as the height. Perimeter simply adds the three sides, using the hypotenuse the calculator just found. The two legs must be the sides meeting at the right angle — the hypotenuse is always the longest side and is never an input here.',
       example: 'Legs of 3 and 4 give √(9 + 16) = 5, an area of 3 x 4 / 2 = 6 and a perimeter of 12. A 5-12 triangle gives 13, which is the next whole-number triple. A television sold as 55 inches has a 16:9 panel of about 47.9 by 26.9 inches, and the diagonal of those two numbers works out to 55.0 — the advertised size is the hypotenuse.',
@@ -1275,7 +1436,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['distance-formula-calculator', 'slope-calculator', 'circle-area-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'circle',
@@ -1304,6 +1465,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Area and circumference by radius',
+          columns: ['Radius', 'Area', 'Circumference'],
+          rows: [
+            ['1', '3.14', '6.28'],
+            ['5', '78.54', '31.42'],
+            ['7', '153.94', '43.98'],
+            ['10', '314.16', '62.83'],
+            ['20', '1,256.64', '125.66'],
+          ],
+          note: 'Area is πr² and circumference is 2πr, both computed with the full double-precision value of π and rounded only for display. Doubling the radius quadruples the area but only doubles the circumference.',
+        },
+      ],
       intro: 'The Circle Area & Circumference Calculator takes a radius and returns the circle area, the distance around it and its diameter. Area tells you how much surface the circle covers, circumference how much edge it has, and both come from the same constant: pi, the ratio of circumference to diameter.',
       howItWorks: 'Area is pi multiplied by the radius squared. Circumference is 2 x pi x radius, which is the same as pi x diameter. Diameter is simply twice the radius. Enter the radius in any unit and the area comes back in the matching square unit, so a radius in centimetres gives an area in square centimetres.',
       example: 'A circle with radius 7: area = pi x 7 x 7 = 153.94 square units, circumference = 2 x pi x 7 = 43.98 units, diameter = 14. Halving the radius to 3.5 quarters the area to 38.48 while only halving the circumference, because area scales with the square of the radius.',
@@ -1325,7 +1500,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['pythagorean-theorem-calculator', 'distance-formula-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'slope',
@@ -1356,6 +1531,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Slope and y-intercept for pairs of points',
+          columns: ['Points', 'Slope (m)', 'y-intercept (b)'],
+          rows: [
+            ['(2, 3) → (6, 11)', '2.00', '−1.00'],
+            ['(0, 0) → (4, 2)', '0.50', '0.00'],
+            ['(1, 5) → (3, 1)', '−2.00', '7.00'],
+            ['(−2, 3) → (2, 11)', '2.00', '7.00'],
+            ['(0, 4) → (5, 4)', '0.00', '4.00'],
+          ],
+          note: 'Slope is the change in y divided by the change in x, and the intercept is y₁ − m·x₁ — the two steps the calculator takes. A slope of zero gives a horizontal line, and entering the same x for both points makes the slope undefined because the run is zero.',
+        },
+      ],
       intro: 'The Slope Calculator measures how steeply a straight line rises or falls between two points, then uses that slope to write the line equation. Slope is the number that describes change: how much y moves for every one step in x, which is the same idea behind gradient, rate of change and unit price.',
       howItWorks: 'Slope is the change in y divided by the change in x — rise over run — so the order of the two points does not matter as long as you subtract in the same direction both times. The y-intercept is then found by taking a point and walking back to x = 0: b = y1 - m x x1. Together the two results give the line in slope-intercept form, y = mx + b.',
       example: 'Points (2, 3) and (6, 11): the rise is 11 - 3 = 8 and the run is 6 - 2 = 4, so the slope is 8 / 4 = 2. The intercept is 3 - 2 x 2 = -1, giving y = 2x - 1. Swapping the points gives the same line; a run of zero, such as x = 5 for both points, has no defined slope.',
@@ -1376,7 +1565,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['quadratic-formula-calculator', 'distance-formula-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'exponent-root',
@@ -1405,6 +1594,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Powers and matching roots',
+          columns: ['Base', 'Exponent', 'Power', 'Root'],
+          rows: [
+            ['2', '2', '4', '1.414'],
+            ['2', '3', '8', '1.260'],
+            ['2', '0.5', '1.414', '4'],
+            ['2', '−1', '0.500', '0.500'],
+            ['27', '3', '19,683', '3'],
+            ['16', '0.5', '4', '256'],
+          ],
+          note: 'The power is base to the exponent and the root is base to the reciprocal of the exponent, so the two columns invert each other. A negative exponent gives a fraction, and an exponent of 0 leaves the root undefined because 1 ÷ 0 has no value.',
+        },
+      ],
       intro: 'The Exponent & Root Calculator raises a base to a power and, from the same two inputs, returns the matching root of that base. Power and root are inverses: cubing 3 gives 27, and the cube root of 27 gives back 3, so one pair of numbers answers both directions.',
       howItWorks: 'The power is the base multiplied by itself exponent times, computed as base^exponent. The root is base^(1/exponent), which is the number that, raised to the exponent, returns the base. That is why the two results describe the same relationship in opposite directions: entering base 27 with exponent 3 gives 19,683, and the cube root of 27 is 3. Exponents may be fractional or negative, since the same formulas still apply.',
       example: 'Base 27 with exponent 3: 27^3 = 19,683 and the cube root of 27 is 3, because 3 x 3 x 3 = 27. Base 64 with exponent 3 gives a power of 262,144 and a root of 4. Base 9 with exponent 0.5 gives a power of 3 — the square root — and a root of 81.',
@@ -1426,7 +1630,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['rounding-calculator', 'gcd-lcm-calculator', 'scientific-notation-calculator', 'scientific-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'rounding',
@@ -1454,6 +1658,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '3.14159 rounded to each decimal place',
+          columns: ['Decimal places', 'Result'],
+          rows: [
+            ['0', '3'],
+            ['1', '3.1'],
+            ['2', '3.14'],
+            ['3', '3.142'],
+            ['4', '3.1416'],
+          ],
+          note: 'Each value is the input multiplied by 10 to the chosen power, rounded to a whole number, then divided back — the calculator’s exact method. Halves round away from zero here, so 2.5 becomes 3; some financial standards round halves to the nearest even number instead and would return 2.',
+        },
+      ],
       intro: 'The Rounding Calculator rounds a number to a chosen number of decimal places using the standard round-to-nearest rule. You pick the precision, it keeps every digit up to that place and discards the rest, adjusting the last kept digit when the next one is 5 or more.',
       howItWorks: 'The number is multiplied by 10 raised to the number of decimal places, rounded to the nearest whole number, then divided back by the same power of ten. Zero decimal places therefore rounds to a whole number, one place rounds to tenths, and so on up to ten places. Exact halves go to the larger value, so 2.5 becomes 3 while -2.5 becomes -2.',
       example: '3.14159 to 2 places: the digit after 3.14 is 1, so it stays 3.14. To 4 places the next digit is 5, giving 3.1416. To 0 places it rounds to 3, while 9.999 to 2 places carries all the way up to 10.',
@@ -1474,7 +1692,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['percentage-calculator', 'exponent-root-calculator', 'significant-figures-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'prime-check',
@@ -1580,6 +1798,26 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Absolute value of small integers',
+          columns: ['Input', '|x|'],
+          rows: [
+            ['-5', '5'],
+            ['-4', '4'],
+            ['-3', '3'],
+            ['-2', '2'],
+            ['-1', '1'],
+            ['0', '0'],
+            ['1', '1'],
+            ['2', '2'],
+            ['3', '3'],
+            ['4', '4'],
+            ['5', '5'],
+          ],
+          note: 'Absolute value strips the sign and keeps the distance from zero, so −5 and 5 both return 5. It is the same operation as Math.abs in JavaScript and |x| in standard notation.',
+        },
+      ],
       intro: 'The Absolute Value Calculator returns how far a number sits from zero on the number line, with the sign removed. The absolute value of -7 is 7, and so is the absolute value of 7, because both points are seven steps from zero.',
       howItWorks: 'A number that is zero or positive is returned unchanged; a negative number has its sign flipped, which is the same as multiplying by -1. Because the output is a distance, it is never negative, which makes absolute value the standard way to express magnitude without direction — error margins, tolerances and differences between two figures.',
       example: 'Entering -7 returns 7. Entering 7 also returns 7, entering 0 returns 0, and entering -12.5 returns 12.5. Notice that the sign disappears but the size of the number never changes.',
@@ -1599,7 +1837,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['distance-formula-calculator', 'modulo-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-29' },
   },
   {
     id: 'modulo',
@@ -1757,6 +1995,19 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Distance between pairs of points',
+          columns: ['Points', 'Distance'],
+          rows: [
+            ['(0, 0) → (3, 4)', '5.00'],
+            ['(1, 2) → (4, 6)', '5.00'],
+            ['(−2, 5) → (3, −7)', '13.00'],
+            ['(0, 0) → (10, 0)', '10.00'],
+          ],
+          note: 'The formula is √((x₂−x₁)² + (y₂−y₁)²), the Pythagorean theorem applied to the horizontal and vertical gaps. Reversing the two points squares the same differences, so the order never changes the answer.',
+        },
+      ],
       intro: 'The Distance Formula Calculator measures the straight-line distance between two points on a flat coordinate plane. It is the Pythagorean theorem written in coordinates: the horizontal and vertical gaps between the points are the two legs of a right triangle, and the distance is the hypotenuse.',
       howItWorks: 'Subtract the x-coordinates to get the horizontal gap, subtract the y-coordinates to get the vertical gap, square both, add them and take the square root. Squaring removes the signs, so the order of the points does not matter. This version works in two dimensions; a third coordinate would add one more squared gap under the same root.',
       example: 'For points (1, 2) and (4, 6): the gaps are 4 - 1 = 3 and 6 - 2 = 4, so d = sqrt(9 + 16) = sqrt(25) = 5. That is the 3-4-5 triangle from the Pythagorean theorem. Points (0, 0) and (0, 5) are 5 apart, and identical points give a distance of 0.',
@@ -1776,7 +2027,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['pythagorean-theorem-calculator', 'slope-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-13', title: 'Distance Formula Calculator - Two Points', description: 'Measure the straight-line distance between two points on a flat plane with the distance formula, then check the midpoint and the line slope.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'Distance Formula Calculator - Two Points', description: 'Measure the straight-line distance between two points on a flat plane with the distance formula, then check the midpoint and the line slope.' },
   },
   {
     id: 'fraction',
@@ -1790,6 +2041,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'FractionCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Worked fraction operations, reduced to lowest terms',
+          columns: ['Expression', 'Result'],
+          rows: [
+            ['1/2 + 1/3', '5/6'],
+            ['3/4 − 1/8', '5/8'],
+            ['2/3 × 3/4', '1/2'],
+            ['1/2 ÷ 3/4', '2/3'],
+            ['5/6 + 1/6', '1'],
+            ['7/8 − 3/8', '1/2'],
+          ],
+          note: 'Every result is reduced by dividing the numerator and denominator by their greatest common divisor, which is exactly what the calculator does before it displays an answer. Adding and subtracting use a common denominator; dividing multiplies by the reciprocal.',
+        },
+      ],
       intro: 'The Fraction Calculator performs addition, subtraction, multiplication, and division on two fractions. It reduces the answer to simplest form and shows the arithmetic used to reach it.',
       howItWorks: 'For addition and subtraction, the calculator finds a common denominator. For multiplication it multiplies numerators and denominators; for division it multiplies by the reciprocal. It then divides both parts by their greatest common divisor.',
       example: 'To add 1/2 and 1/3, use a common denominator of 6: (1 × 3 + 1 × 2) / (2 × 3) = 5/6.',
@@ -1814,7 +2080,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['fraction-to-percent-calculator', 'ratio-proportion-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'graphing',
@@ -1887,6 +2153,22 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ZScoreCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Z-scores for a mean of 80 and a standard deviation of 5',
+          columns: ['Observed value', 'Z-score'],
+          rows: [
+            ['65', '-3'],
+            ['70', '-2'],
+            ['75', '-1'],
+            ['80', '0'],
+            ['85', '1'],
+            ['90', '2'],
+            ['95', '3'],
+          ],
+          note: 'Each row is (x − 80) ÷ 5, the same subtraction and division the calculator performs. A z-score of 0 sits exactly at the mean; ±1 is one standard deviation away. Converting a z-score into a probability also requires knowing that the data are normally distributed.',
+        },
+      ],
       intro:
         'Calculate a z-score from an observed value, a mean, and a standard deviation. The result expresses the observation’s signed distance from the mean in standard-deviation units.',
       howItWorks:
@@ -1909,7 +2191,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['standard-deviation-calculator', 'graphing-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'solid-volume',
@@ -2046,6 +2328,18 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ApsCalculator',
     content: {
+      tables: [
+        {
+          caption: 'APS totals with Life Orientation excluded',
+          columns: ['Six subject percentages', 'NSC levels', 'APS total', 'Life Orientation', 'LO level'],
+          rows: [
+            ['85 / 78 / 72 / 65 / 58 / 45', '7+6+6+5+4+3', '31', '78', '6'],
+            ['90 / 82 / 74 / 68 / 60 / 52', '7+7+6+5+5+4', '34', '80', '7'],
+            ['75 / 70 / 66 / 58 / 50 / 42', '6+6+5+4+4+3', '28', '75', '6'],
+          ],
+          note: 'Each percentage is converted to a National Senior Certificate achievement level from 7 (80–100%) down to 1 (0–29%), and the APS is the sum of those levels. With Life Orientation excluded the maximum is 42 across six subjects; including it at half weight adds up to 4 points and at full weight up to 7.',
+        },
+      ],
       intro:
         'The APS Score Calculator converts National Senior Certificate (NSC) subject percentages into the seven-point admission scale used by South African universities and colleges. It totals your points, shows the level earned in each subject, and checks the statutory minimum for a Bachelor pass, Diploma, or Higher Certificate.',
       howItWorks:
@@ -2115,7 +2409,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['gpa-calculator', 'test-score-percentage-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'confidence-interval',
@@ -2137,6 +2431,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ConfidenceIntervalCalculator',
     content: {
+      tables: [
+        {
+          caption: '95% interval for a mean of 100 and a standard deviation of 15',
+          columns: ['Sample size', 'Standard error', 'Margin of error', 'Interval'],
+          rows: [
+            ['9', '5.000', '9.800', '90.20 – 109.80'],
+            ['16', '3.750', '7.350', '92.65 – 107.35'],
+            ['25', '3.000', '5.880', '94.12 – 105.88'],
+            ['36', '2.500', '4.900', '95.10 – 104.90'],
+            ['100', '1.500', '2.940', '97.06 – 102.94'],
+          ],
+          note: 'Standard error is s ÷ √n and the margin of error multiplies that by the z-critical value of 1.96 for 95% confidence — exactly what the calculator does. Quadrupling the sample from 25 to 100 halves the margin, because the square root of 4 is 2.',
+        },
+      ],
       intro:
         'The Confidence Interval Calculator turns a sample mean, standard deviation, and sample size into an interval estimate for the population mean. It reports the margin of error, standard error, and critical value at 90%, 95%, 98%, or 99% confidence.',
       howItWorks:
@@ -2210,7 +2518,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['standard-deviation-calculator', 'z-score-calculator', 'sample-size-calculator', 'mean-median-mode-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Confidence Interval Calculator - 95% CI', description: 'Build a confidence interval for a population mean from a sample mean, standard deviation and sample size, with the critical value shown.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'Confidence Interval Calculator - 95% CI', description: 'Build a confidence interval for a population mean from a sample mean, standard deviation and sample size, with the critical value shown.' },
   },
   {
     id: 'sample-size',
@@ -2232,6 +2540,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'SampleSizeCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Required responses from an infinite population at p = 50%',
+          columns: ['Confidence and margin', 'Sample size'],
+          rows: [
+            ['90% ±3%', '752'],
+            ['95% ±3%', '1,068'],
+            ['95% ±5%', '385'],
+            ['99% ±5%', '664'],
+            ['95% ±10%', '97'],
+          ],
+          note: 'These come from Cochran’s formula, n₀ = z²·p·(1−p) ÷ e², with p fixed at 0.5 because that proportion maximises the required sample. Halving the margin of error roughly quadruples the sample: ±10% needs 97 responses, ±5% needs 385.',
+        },
+      ],
       intro:
         'The Sample Size Calculator estimates how many completed responses a survey or study needs to reach a chosen margin of error at a chosen confidence level. It uses Cochran\'s formula and applies the finite population correction when you know the size of the population.',
       howItWorks:
@@ -2296,7 +2618,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['confidence-interval-calculator', 'z-score-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'variance',
@@ -2319,6 +2641,19 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'VarianceCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Sample and population variance for four small data sets',
+          columns: ['Data set', 'Mean', 'Sample variance', 'Population variance', 'Sample SD'],
+          rows: [
+            ['6 values', '20.50', '48.30', '40.25', '6.95'],
+            ['4 values, all equal', '4.00', '0.00', '0.00', '0.00'],
+            ['2, 4, 6, 8, 10', '6.00', '10.00', '8.00', '3.16'],
+            ['10, 20, 30, 40, 50, 60', '35.00', '350.00', '291.67', '18.71'],
+          ],
+          note: 'Sample variance divides the squared deviations by n − 1 and population variance by n, so the sample figure is always the larger of the two. When every value is identical both are zero, which is the only case where the two definitions agree exactly.',
+        },
+      ],
       intro:
         'The Variance Calculator measures how far a set of numbers spreads around its mean. Paste your data and it returns both sample and population variance, the matching standard deviations, the mean, count, and range.',
       howItWorks:
@@ -2385,7 +2720,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['standard-deviation-calculator', 'mean-median-mode-calculator', 'percentile-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'percentile',
@@ -2407,6 +2742,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PercentileCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Percentiles of the set 15, 20, 35, 40, 50, 62, 71, 80',
+          columns: ['Percentile', 'Value'],
+          rows: [
+            ['P10', '18.5'],
+            ['P25', '31.25'],
+            ['P50', '45'],
+            ['P75', '64.25'],
+            ['P90', '73.70'],
+          ],
+          note: 'The tool sorts the values, places them at evenly spaced positions from 0 to 100, and interpolates linearly between the two nearest — the Excel PERCENTILE.INC convention. With only eight observations the interpolation step is large, so P90 sits close to the maximum of 80 rather than at a stable cut-off.',
+        },
+      ],
       intro:
         'The Percentile Calculator answers two related questions: which value sits at a given percentile, and what percentile a particular value occupies. It sorts the data, interpolates between observations, and splits ties evenly.',
       howItWorks:
@@ -2467,7 +2816,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['mean-median-mode-calculator', 'standard-deviation-calculator', 'z-score-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'margin-of-error',
@@ -2518,6 +2867,20 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Margin of error for simple random samples',
+          columns: ['Sample size', 'Proportion', 'z', 'Margin of error', 'Interval'],
+          rows: [
+            ['400', '50%', '1.96', '4.90', '45.1% – 54.9%'],
+            ['100', '50%', '1.96', '9.80', '40.2% – 59.8%'],
+            ['1,000', '50%', '1.96', '3.10', '46.9% – 53.1%'],
+            ['400', '20%', '1.96', '3.92', '16.1% – 23.9%'],
+            ['400', '50%', '2.576', '6.44', '43.6% – 56.4%'],
+          ],
+          note: 'The margin is z × √(p(1−p)/n), reported in percentage points, with the interval adding and subtracting it from the observed proportion. A proportion near 50% maximises the term, which is why pollsters assume it when planning a sample rather than guessing the result.',
+        },
+      ],
       intro:
         'The Margin of Error Calculator turns a survey sample size and proportion into a plus-or-minus range at your chosen confidence level. It reports the margin of error in percentage points and the lower and upper bounds of the confidence interval.',
       howItWorks:
@@ -2588,7 +2951,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['sample-size-calculator', 'confidence-interval-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'probability',
@@ -2626,6 +2989,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Probability and odds for equally likely outcomes',
+          columns: ['Outcomes', 'Probability', 'Decimal', 'Odds in favour', 'Odds against'],
+          rows: [
+            ['1 of 6', '16.67%', '0.1667', '0.20', '5.00'],
+            ['1 of 2', '50.00%', '0.5000', '1.00', '1.00'],
+            ['2 of 6', '33.33%', '0.3333', '0.50', '2.00'],
+            ['3 of 6', '50.00%', '0.5000', '1.00', '1.00'],
+            ['1 of 10', '10.00%', '0.1000', '0.11', '9.00'],
+            ['5 of 6', '83.33%', '0.8333', '5.00', '0.20'],
+          ],
+          note: 'Probability is favourable ÷ total; odds in favour are favourable ÷ unfavourable. They are different scales: 1 in 6 is 16.67% but 1:5 odds, and a coin flip is 50% with even odds.',
+        },
+      ],
       intro:
         'The Probability Calculator converts a count of favourable outcomes and total possible outcomes into a probability, a decimal, and odds in favour and against. It is the single-event case behind dice, cards, raffles, and simple quality checks.',
       howItWorks:
@@ -2691,7 +3069,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['combinations-permutations-calculator', 'percentage-calculator', 'z-score-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-14', title: 'Probability Calculator - Odds & Percentage', description: 'Turn favourable and total outcomes into a probability, a decimal, and odds in favour, with the formula and the complement worked out.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29', title: 'Probability Calculator - Odds & Percentage', description: 'Turn favourable and total outcomes into a probability, a decimal, and odds in favour, with the formula and the complement worked out.' },
   },
   {
     id: 'normal-distribution',
@@ -2714,6 +3092,18 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'NormalDistributionCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Probabilities for a mean of 100 and a standard deviation of 15',
+          columns: ['Lower', 'Upper', 'P(X < lower)', 'P(X < upper)', 'P(lower ≤ X ≤ upper)'],
+          rows: [
+            ['85', '115', '15.87%', '84.13%', '68.27%'],
+            ['70', '130', '2.28%', '97.72%', '95.45%'],
+            ['90', '110', '25.25%', '74.75%', '49.50%'],
+          ],
+          note: 'The tool converts each bound to a z-score and integrates the standard normal curve, so one standard deviation either side of the mean captures 68.27% and two capture 95.45%. For this distribution the middle 68% runs from 85.08 to 114.92 and the middle 95% from 70.60 to 129.40.',
+        },
+      ],
       intro:
         'The Normal Distribution Calculator returns the probability that a normally distributed value falls between two bounds. It also reports the matching z-scores, the cumulative probabilities, and the middle 68% and 95% ranges for your mean and standard deviation.',
       howItWorks:
@@ -2784,7 +3174,7 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['z-score-calculator', 'standard-deviation-calculator', 'confidence-interval-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'triangle',
@@ -2901,6 +3291,21 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'FractionToDecimalCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Common fractions as decimals',
+          columns: ['Fraction', 'Decimal'],
+          rows: [
+            ['1/2', '0.5'],
+            ['1/3', '0.333333'],
+            ['3/8', '0.375'],
+            ['5/16', '0.3125'],
+            ['7/8', '0.875'],
+            ['2/3', '0.666667'],
+          ],
+          note: 'The decimal is the numerator divided by the denominator, shown to six places. Thirds, sixths and sevenths repeat forever, so they are rounded; halves, quarters, eighths and sixteenths always terminate because their denominators are powers of two.',
+        },
+      ],
       intro:
         'The Fraction to Decimal Calculator converts any fraction into a decimal and a percentage, and reduces it to lowest terms. It also reports the mixed-number form when the numerator is larger than the denominator.',
       howItWorks:
@@ -2970,6 +3375,6 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['fraction-to-percent-calculator', 'fraction-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   }
 ];

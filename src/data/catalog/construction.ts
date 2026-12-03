@@ -29,6 +29,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Floor area and perimeter for common room sizes',
+          columns: ['Length × width (ft)', 'Area (sq ft)', 'Area (m²)', 'Perimeter (ft)'],
+          rows: [
+            ['10 × 10', '100', '9.29', '40'],
+            ['12 × 10', '120', '11.15', '44'],
+            ['15 × 12', '180', '16.72', '54'],
+            ['20 × 15', '300', '27.87', '70'],
+          ],
+          note: 'Area is length × width and perimeter is 2 × (length + width), both applied exactly as the calculator does; square metres multiply by 0.092903. Perimeter is the run of skirting or trim before deducting doorways, so subtract roughly 3 ft per door.',
+        },
+      ],
       intro:
         'The Room Area Calculator multiplies a room\u2019s length and width into floor area in square feet and square metres, and also reports the perimeter. Area is what flooring, tile and carpet are ordered by; perimeter is what skirting boards, coving and edge trim are ordered by, so the tool answers both questions from the same two measurements.',
       howItWorks:
@@ -77,7 +90,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -109,6 +122,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Volume in cubic feet, yards and metres',
+          columns: ['Length × width × height (ft)', 'Cubic feet', 'Cubic yards', 'Cubic metres'],
+          rows: [
+            ['12×10×8', '960', '35.56', '27.18'],
+            ['10×10×8', '800', '29.63', '22.65'],
+            ['15×12×9', '1,620', '60.00', '45.87'],
+            ['20×15×10', '3,000', '111.11', '84.95'],
+          ],
+          note: 'Volume is length × width × height; cubic yards divide by 27 and cubic metres multiply by 0.0283168, the two conversions the tool applies. Bulk materials such as fill and concrete are ordered by the cubic yard, so that column is the one to quote to a supplier.',
+        },
+      ],
       intro:
         'The Room Volume Calculator multiplies a room\u2019s length, width and height into its interior volume in cubic feet, cubic yards and cubic metres. Floor area answers how much carpet a room needs; volume answers how much air it holds, which is the figure behind heating, cooling and ventilation decisions.',
       howItWorks:
@@ -157,7 +183,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -190,6 +216,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Volume, bag counts and weight for slab sizes',
+          columns: ['Slab (ft × ft × in)', 'Volume (cu yd)', '60 lb bags', '80 lb bags', 'Weight (tons)'],
+          rows: [
+            ['10×8×4 in', '0.99', '59', '45', '2.00'],
+            ['20×12×6 in', '4.44', '262', '203', '9.00'],
+            ['12×10×3 in', '1.11', '66', '51', '2.25'],
+            ['30×20×4 in', '7.41', '436', '337', '15.00'],
+          ],
+          note: 'Volume is length × width × thickness in feet ÷ 27. A 60 lb bag yields about 0.017 cu yd and an 80 lb bag about 0.022 cu yd, so the same slab needs roughly a third more 60 lb bags. Bag counts are rounded up because a part bag cannot be bought.',
+        },
+      ],
       intro:
         'The Concrete Calculator estimates how much concrete a slab needs in cubic yards, how many pre-mixed bags that represents at two common sizes, and roughly what the pour will weigh. Volume is what you order; weight is what decides whether the load can be moved and how much a delivery will cost.',
       howItWorks:
@@ -242,7 +281,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -274,6 +313,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Paint for different areas, coats and coverage rates',
+          columns: ['Wall area (sq ft)', 'Coats', 'Coverage (sq ft/gal)', 'Gallons', 'Litres', 'One coat (gal)'],
+          rows: [
+            ['400', '2', '350', '2.29', '8.65', '1.14'],
+            ['800', '2', '350', '4.57', '17.30', '2.29'],
+            ['250', '1', '400', '0.63', '2.37', '0.63'],
+            ['1,200', '3', '300', '12.00', '45.42', '4.00'],
+          ],
+          note: 'Gallons = area × coats ÷ coverage per gallon, and litres are gallons × 3.78541. Coverage falls on rough or porous surfaces, so a wall that needs 2.29 gallons at the nominal 350 sq ft per gallon can need more if the surface drinks the first coat.',
+        },
+      ],
       intro:
         'The Paint Calculator converts a wall area into the gallons or litres of paint a job needs, allowing for the number of coats and the coverage of the paint you are using. It also shows the one-coat figure, which is the number that tells you whether a second coat is affordable or whether you should be buying a bigger tin.',
       howItWorks:
@@ -321,7 +373,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -354,6 +406,26 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Flooring with a waste allowance',
+          columns: [
+            'Room (ft)',
+            'Area (sq ft)',
+            'Waste',
+            'Flooring needed (sq ft)',
+            'Square yards',
+            'Waste (sq ft)',
+          ],
+          rows: [
+            ['12×10', '120', '10%', '132.00', '14.67', '12.00'],
+            ['20×15', '300', '5%', '315.00', '35.00', '15.00'],
+            ['10×10', '100', '15%', '115.00', '12.78', '15.00'],
+            ['8×6', '48', '10%', '52.80', '5.87', '4.80'],
+          ],
+          note: 'Flooring needed is area × (1 + waste ÷ 100), and square yards divide that by 9. A straight lay usually needs 5–10% waste; diagonal or patterned layouts need up to 15%, which is why the same 100 sq ft room moves from 105 to 115 sq ft of flooring.',
+        },
+      ],
       intro:
         'The Flooring Calculator estimates the material a room needs once cutting waste is included, showing the bare room area, the waste allowance and the total to buy in both square feet and square yards. Waste is not padding for a mistake — it is the unavoidable offcut produced when boards and tiles are cut around walls, doorways and pipes.',
       howItWorks:
@@ -406,7 +478,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-06',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -439,6 +511,27 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Board feet from nominal dimensions',
+          columns: [
+            'Pieces',
+            'Length (ft)',
+            'Width (in)',
+            'Thickness (in)',
+            'Board ft each',
+            'Board ft total',
+            'Volume (cu ft)',
+          ],
+          rows: [
+            ['10', '8', '6', '1', '4.00', '40.00', '3.33'],
+            ['20', '12', '4', '2', '8.00', '160.00', '13.33'],
+            ['5', '10', '8', '1', '6.67', '33.33', '2.78'],
+            ['12', '16', '2', '4', '10.67', '128.00', '10.67'],
+          ],
+          note: 'Board feet per piece is length × width × thickness ÷ 12, and volume in cubic feet is the same product ÷ 144. A 2×4 is priced on its nominal 2 in by 4 in size, not the 1½ in by 3½ in finished dimensions, which is why the board-foot figure is larger than the timber actually measures.',
+        },
+      ],
       intro:
         'The Lumber & Board Foot Calculator converts a count of boards and their dimensions into total board feet, the unit lumber yards price and invoice in. It also reports the single-piece figure for comparing options and the total volume in cubic feet for shipping and storage.',
       howItWorks:
@@ -487,7 +580,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -502,6 +595,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'TileCalculator',
     content: {
+      tables: [
+        {
+          caption: '600 × 600 mm tiles at 10% waste, 10 tiles a box',
+          columns: ['Room area (sq ft)', 'Order area (sq ft)', 'Tiles', 'Boxes'],
+          rows: [
+            ['50', '55.0', '15', '2'],
+            ['100', '110.0', '29', '3'],
+            ['200', '220.0', '57', '6'],
+            ['400', '440.0', '114', '12'],
+          ],
+          note: 'A 600 mm tile covers 3.875 sq ft, so tile count is order area divided by that and rounded up; boxes then round up again because tiles are sold in packs of 10. Waste covers cuts and breakage — 10% suits a simple rectangular room, and diagonal or herringbone layouts need more.',
+        },
+      ],
       intro: 'The Tile Calculator estimates the total number of tiles and full purchase boxes needed to cover a room or wall surface. Enter room square footage, individual tile dimensions in inches, a waste factor, and tiles per box to generate an accurate material estimate.',
       howItWorks: 'Tile surface area is converted to square feet (length × width / 144). The order area applies the waste allowance percentage (typically 10% to 15% for cuts and breakage). Dividing the order area by tile coverage and rounding up gives total tiles, which is then divided by tiles per box and rounded up to full boxes.',
       example: 'A 120 sq ft room using 12x12 inch tiles with a 10% waste allowance requires 132 sq ft of coverage. At 10 tiles per box, you need 132 individual tiles, which rounds up to 14 full boxes.',
@@ -526,7 +632,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['flooring-calculator', 'room-area-calculator', 'area-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'landscape-material',
@@ -540,6 +646,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'LandscapeMaterialCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Material for a bed at 2–3 inches deep, in 0.75 cu ft bags',
+          columns: ['Area (sq ft)', 'Depth (in)', 'Cubic feet', 'Cubic yards', 'Bags'],
+          rows: [
+            ['100', '2', '16.7', '0.62', '23'],
+            ['500', '2', '83.3', '3.09', '112'],
+            ['1,000', '3', '250.0', '9.26', '334'],
+            ['2,000', '2', '333.3', '12.35', '445'],
+          ],
+          note: 'Volume is area × depth ÷ 12, cubic yards divide that by 27, and bags round up because you cannot buy part of a bag. Bulk delivery is usually sold by the cubic yard, so the yard column is the number to quote.',
+        },
+      ],
       intro: 'The Landscape Material Calculator computes bulk volume in cubic yards and the exact number of retail bags needed for mulch, gravel, or topsoil. Enter ground area in square feet, desired application depth in inches, and package bag size.',
       howItWorks: 'Depth in inches is converted to feet by dividing by twelve and multiplied by surface area to get cubic feet. Dividing by 27 converts cubic feet to cubic yards for bulk deliveries. Dividing cubic feet by bag volume (typically 2 cubic feet for mulch or 0.5 cubic feet for gravel/soil) and rounding up gives total retail bags.',
       example: 'A 200 sq ft garden bed mulched to a 3-inch depth requires 50 cubic feet (1.85 cubic yards) of material, which equals 25 standard 2-cubic-foot bags.',
@@ -563,7 +682,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['concrete-calculator', 'room-area-calculator', 'solid-volume-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'roofing',
@@ -577,6 +696,20 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'RoofingCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Roof area for a 1,000 sq ft footprint with 10% waste',
+          columns: ['Pitch (rise per 12)', 'Pitch multiplier', 'Order area (sq ft)', 'Squares', 'Bundles'],
+          rows: [
+            ['0/12', '1.000', '1,100', '11.0', '34'],
+            ['4/12', '1.054', '1,160', '11.6', '35'],
+            ['6/12', '1.118', '1,230', '12.3', '37'],
+            ['9/12', '1.250', '1,375', '13.8', '42'],
+            ['12/12', '1.414', '1,556', '15.6', '47'],
+          ],
+          note: 'The multiplier is √(1 + (rise ÷ 12)²), the slope length over the run, so a 12/12 roof needs 41% more material than its footprint suggests. Order area adds 10% waste and bundles assume 33.3 sq ft of coverage each, rounded up.',
+        },
+      ],
       intro: 'The Roofing Calculator computes total sloped roof surface area, industry roofing squares (100 sq ft units), and standard shingle bundle counts from a ground building footprint, roof pitch slope, and waste allowance.',
       howItWorks: 'Roof slope pitch (rise in inches per 12 inches of run) calculates a geometric multiplier via the Pythagorean theorem: sqrt(1 + (rise/12)^2). Multiplying ground footprint by this factor yields actual sloped surface area. Factoring in waste (typically 10% to 15%) gives total order area, which is divided by 100 for roofing squares and by bundle coverage (typically 33.3 sq ft, or 3 bundles per square).',
       example: 'A 2,000 sq ft footprint with a 6/12 pitch has a multiplier of 1.118, yielding 2,236 sq ft of roof area. With 10% waste, order coverage is 2,460 sq ft (24.6 squares), which rounds up to 74 shingle bundles.',
@@ -601,7 +734,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['area-converter', 'room-area-calculator', 'flooring-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'roof-pitch',
@@ -642,6 +775,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Rise per 12 inches of run converted to angle, grade and slope',
+          columns: ['Pitch', 'Angle', 'Grade', 'Slope multiplier'],
+          rows: [
+            ['4:12', '18.43°', '33.33%', '1.054'],
+            ['6:12', '26.57°', '50.00%', '1.118'],
+            ['8:12', '33.69°', '66.67%', '1.202'],
+            ['12:12', '45.00°', '100.00%', '1.414'],
+          ],
+          note: 'The angle is atan(rise ÷ run), the grade is rise ÷ run × 100, and the multiplier is √(1 + (rise ÷ run)²). The multiplier is the one to use for materials: a 1,000 sq ft footprint at 6:12 needs 1,118 sq ft of roofing, not 1,000.',
+        },
+      ],
       intro:
         'The Roof Pitch Calculator converts a roof\u2019s rise and run into the four numbers trades actually use: pitch as x:12, angle in degrees, percentage grade, and the slope multiplier that turns a building footprint into roof surface area.',
       howItWorks:
@@ -707,7 +853,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['roofing-calculator', 'room-area-calculator', 'triangle-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'drywall',
@@ -748,6 +894,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '4 × 8 ft sheets at 10% waste',
+          columns: ['Area (sq ft)', 'Sheets', 'Joint compound (gal)', 'Tape (ft)', 'Screws'],
+          rows: [
+            ['500', '18', '2.2', '550', '525'],
+            ['1,000', '35', '4.4', '1,100', '1,050'],
+            ['1,500', '52', '6.6', '1,650', '1,575'],
+            ['2,000', '69', '8.8', '2,200', '2,100'],
+          ],
+          note: 'A 4 × 8 sheet covers 32 sq ft, so sheets are the area plus waste divided by 32 and rounded up. The compound, tape and screw figures are the tool’s planning ratios — 250 sq ft per gallon, 1.1 ft of tape and 1.05 screws per square foot — and should be checked against the board layout.',
+        },
+      ],
       intro:
         'The Drywall Calculator estimates how many sheets of drywall a job needs, plus planning quantities for joint compound, tape, and screws. It works from total wall and ceiling area, sheet size, and a waste allowance.',
       howItWorks:
@@ -818,7 +977,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['room-area-calculator', 'paint-calculator', 'lumber-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'siding',
@@ -846,9 +1005,9 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
         { id: 'waste', label: 'Waste allowance', type: 'number', defaultValue: 10, min: 0, max: 30, suffix: '%' },
       ],
       results: [
-        { label: 'Siding pieces', formulaCode: 'Math.ceil((area * (1 + waste / 100)) / coverage)', suffix: 'pieces', accent: true },
+        { label: 'Siding pieces', formulaCode: 'Math.ceil(Math.round(area * (1 + waste / 100) * 1e6) / 1e6 / coverage)', suffix: 'pieces', accent: true },
         { label: 'Squares', formulaCode: '(area * (1 + waste / 100)) / 100', suffix: 'squares' },
-        { label: 'Boxes', formulaCode: 'Math.ceil(Math.ceil((area * (1 + waste / 100)) / coverage) / piecesPerBox)', suffix: 'boxes' },
+        { label: 'Boxes', formulaCode: 'Math.ceil(Math.ceil(Math.round(area * (1 + waste / 100) * 1e6) / 1e6 / coverage) / piecesPerBox)', suffix: 'boxes' },
       ],
       formulaDescription: 'Pieces = ceil(Area × (1 + waste) / coverage per piece); 1 square = 100 sq ft',
       tips: [
@@ -857,6 +1016,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Siding for 8 sq ft pieces with 10% waste, 20 pieces a box',
+          columns: ['Wall area (sq ft)', 'Pieces', 'Squares', 'Boxes'],
+          rows: [
+            ['800', '110', '8.8', '6'],
+            ['1,200', '165', '13.2', '9'],
+            ['1,600', '220', '17.6', '11'],
+            ['2,400', '330', '26.4', '17'],
+          ],
+          note: 'Pieces are the wall area plus 10% waste divided by the coverage per piece, rounded up; boxes then round up again. A square is 100 sq ft of wall, which is the unit most suppliers quote for bulk orders.',
+        },
+      ],
       intro:
         'The Siding Calculator estimates how many siding pieces, squares, and boxes an exterior job needs. It accounts for coverage per piece and a waste allowance for cuts, corners, and mistakes.',
       howItWorks:
@@ -926,7 +1098,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['paint-calculator', 'roofing-calculator', 'room-area-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'gravel',
@@ -967,6 +1139,18 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Gravel at 3 inches deep and 1.4 tons per cubic yard',
+          columns: ['Area (sq ft)', 'Cubic yards', 'Weight (tons)', 'Bags (0.5 cu ft)'],
+          rows: [
+            ['100', '0.93', '1.30', '50'],
+            ['300', '2.78', '3.89', '150'],
+            ['500', '4.63', '6.48', '250'],
+          ],
+          note: 'Cubic yards are area × depth ÷ 12 ÷ 27 and weight multiplies that by the bulk density. Crushed stone usually runs 1.35–1.5 tons per cubic yard; ordering 5–10% extra covers spreading loss and settling.',
+        },
+      ],
       intro:
         'The Gravel Calculator converts a coverage area and depth into cubic yards, tons, and bags. It handles driveways, paths, drainage beds, and decorative borders, where the supplier may quote in any of those three units.',
       howItWorks:
@@ -1036,7 +1220,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['landscape-material-calculator', 'topsoil-calculator', 'concrete-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'topsoil',
@@ -1076,6 +1260,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Topsoil for 6 inches of cover at 1.1 tons per cubic yard',
+          columns: ['Area (sq ft)', 'Cubic yards', 'Weight (tons)', 'Bags (0.75 cu ft)'],
+          rows: [
+            ['100', '1.85', '2.04', '67'],
+            ['300', '5.56', '6.11', '200'],
+            ['500', '9.26', '10.19', '334'],
+            ['1,000', '18.52', '20.37', '667'],
+          ],
+          note: 'Volume is area × depth ÷ 12 ÷ 27, weight multiplies that by the bulk density, and bags round up from the cubic-foot figure. Screened topsoil usually runs 1.0–1.3 tons per cubic yard, and damp soil weighs more than the same volume of dry soil.',
+        },
+      ],
       intro:
         'The Topsoil Calculator estimates how much soil a lawn, bed, or raised area needs in cubic yards, tons, and bags. It uses the same volume arithmetic as gravel or mulch, with a density suited to moist soil.',
       howItWorks:
@@ -1140,7 +1337,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['mulch-calculator', 'gravel-calculator', 'landscape-material-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'mulch',
@@ -1181,6 +1378,18 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Mulch at 3 inches deep in 2 cu ft bags',
+          columns: ['Bed area (sq ft)', 'Cubic yards', 'Cubic feet', 'Bags', 'Weight (tons)'],
+          rows: [
+            ['100', '0.93', '25', '13', '0.37'],
+            ['300', '2.78', '75', '38', '1.11'],
+            ['500', '4.63', '125', '63', '1.85'],
+          ],
+          note: 'Volume is area × depth ÷ 12, cubic yards divide by 27, and bags round up from cubic feet. Three inches is the usual depth: more than four can smother roots, and less lets weeds through.',
+        },
+      ],
       intro:
         'The Mulch Calculator estimates how much mulch a bed needs in cubic yards, cubic feet, and bags. It uses the standard 2–3 inch application depth that suppresses weeds and retains moisture without smothering roots.',
       howItWorks:
@@ -1250,7 +1459,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['topsoil-calculator', 'gravel-calculator', 'landscape-material-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'fence',
@@ -1294,6 +1503,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Posts, rails and pickets for a 5.5 in picket with a 1/8 in gap',
+          columns: ['Run (ft)', 'Posts', 'Sections', 'Rails', 'Pickets', 'Concrete bags'],
+          rows: [
+            ['50', '8', '7', '14', '107', '16'],
+            ['100', '14', '13', '26', '214', '28'],
+            ['150', '20', '19', '38', '320', '40'],
+            ['200', '26', '25', '50', '427', '52'],
+          ],
+          note: 'Sections are the run divided by post spacing and rounded up, and posts are always one more than sections because both ends need one. Pickets are the run in inches divided by the picket width plus gap, so a 5.625 in module fits 214 pickets into 100 ft.',
+        },
+      ],
       intro:
         'The Fence Calculator estimates the main materials for a straight run: posts, sections, rails, pickets, and concrete bags. It works for privacy fences, picket fences, and garden screens where spacing and picket width are known.',
       howItWorks:
@@ -1363,7 +1585,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['deck-calculator', 'lumber-calculator', 'concrete-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'deck',
@@ -1407,6 +1629,19 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '16 ft boards running the length, 5.5 in boards with a 1/8 in gap',
+          columns: ['Deck (ft)', 'Area (sq ft)', 'Boards', 'Board lin ft', 'Joists', 'Joist lin ft', 'Screws'],
+          rows: [
+            ['16×12', '192', '29', '464', '13', '156', '480'],
+            ['20×12', '240', '29', '580', '16', '192', '600'],
+            ['16×16', '256', '38', '608', '13', '208', '640'],
+            ['24×12', '288', '29', '696', '19', '228', '720'],
+          ],
+          note: 'Boards run the deck length, so the count depends only on width: 144 in ÷ 5.625 in = 25.6, plus 10% waste, rounded up to 29. Lengthening the deck from 16 to 20 ft leaves the board count alone but adds three joists, because joists are spaced along the length at 16 in centres plus one at the end.',
+        },
+      ],
       intro:
         'The Deck Calculator estimates decking boards, board linear feet, joists, joist linear feet, and screws from the deck size, board dimensions, and joist spacing. It gives a shopping list rather than a single area figure.',
       howItWorks:
@@ -1482,7 +1717,7 @@ export const CONSTRUCTION_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['lumber-calculator', 'fence-calculator', 'concrete-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'stair',

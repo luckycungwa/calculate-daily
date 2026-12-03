@@ -168,6 +168,15 @@ The footer carries the estimates disclaimer on every page and links to `/disclai
 
 None of these are content defects; they are launch steps.
 
+0. **The canonical host does not resolve.** On 2026-12-03 `www.totalcalculation.com`
+   returns NXDOMAIN from both Cloudflare nameservers (`devin.ns.cloudflare.com`,
+   `leah.ns.cloudflare.com`) and from public resolvers, while the apex
+   `totalcalculation.com` resolves to Vercel and 308-redirects to the `www` host that does
+   not exist. Every request from a crawler or a reviewer therefore fails at DNS. The fix is
+   in Cloudflare/Vercel, not in this repository: add a `www` CNAME (or add `www` as a Vercel
+   domain), or point the apex at the build and drop the apex-to-`www` redirect. Until then
+   nothing on this page can be crawled, ranked, or reviewed.
+
 1. **Consent management platform.** A Google-certified CMP must be configured in AdSense
    (Privacy & messaging) before ads serve in the EEA, the UK, or Switzerland. It is a
    publisher-side setting; there is no CMP code in this repository.
@@ -222,6 +231,29 @@ of the site.
 | `src/lib/router.tsx`, `src/App.tsx`, `src/lib/pageRegistry.ts`, `scripts/prerender.ts` | `/disclaimer` route, static page, sitemap, `lastmod`, priority |
 | `src/components/Footer.tsx` | Disclaimer link on every page |
 | `docs/launch-checklist.md` | AdSense gate added |
+
+## Depth pass, 2026-12-03
+
+Measured from `dist/calculators/*.html`, counting only the article body between `<h1>` and
+"Related Calculators", across the ten table batches finished today (batches 1-9 recorded in
+the section below, plus batches 10 and 11 inserted and verified here):
+
+| Measure | At the start of today's last two batches | Now |
+| --- | --- | --- |
+| Pages with a table | 219 of 303 | 244 of 303 |
+| Table-free pages under 800 words | 25 | 0 |
+| Table-free pages, 800+ words | 59 | 59 |
+| Table-free pages in total | 84 | 59 |
+
+Every table is computed from the constants and formula the page itself ships, not typed from
+memory: the resistor table uses the tool's own colour-digit map, the golf table uses its WHS
+rule table, the scientific table uses results asserted in `scientificExpression.test.ts`, and
+so on. Where a page's formula had a rounding quirk (siding, body fat) the quirk was fixed
+first and the table built from the corrected formula.
+
+The site now has no page that is both table-free and under 800 words. That is a content
+floor, not a ranking guarantee: it removes the thin-page defect a reviewer can see, and it
+does not make up for the DNS outage above.
 
 ## Risk sweep, 2026-11-29
 

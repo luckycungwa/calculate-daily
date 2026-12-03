@@ -64,6 +64,19 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Percent change, absolute change and the reverse direction',
+          columns: ['Starting value', 'New value', 'Change', 'Absolute change', 'Multiple', 'Reverse change'],
+          rows: [
+            ['80', '100', '25.00%', '+20', '1.250×', '−20.00%'],
+            ['100', '80', '−20.00%', '−20', '0.800×', '25.00%'],
+            ['50', '150', '200.00%', '+100', '3.000×', '−66.67%'],
+            ['200', '150', '−25.00%', '−50', '0.750×', '33.33%'],
+          ],
+          note: 'Percent change is (new − old) ÷ |old| × 100, so the starting value is always the denominator. That is why a rise from 80 to 100 is 25% but the fall back from 100 to 80 is only 20% — the reverse column shows the same move measured the other way, and the two never cancel out.',
+        },
+      ],
       intro:
         'The Percent Change Calculator answers one question: how much did this number change, as a percentage of where it started. Enter the value before and the value after, and it gives the percentage increase or decrease, the size of the change in the original units, the multiplier that connects the two values, and the same change run backwards. It is the calculator for price rises, salary increases, weight changes, and any comparison against a starting point.',
       howItWorks:
@@ -133,7 +146,7 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-12-03',
       title: 'Percent Change Calculator - Increase or Decrease',
       description:
         'Calculate the percentage increase or decrease between two values, with the formula, the change in the original units, and the reverse percentage.',
@@ -191,6 +204,20 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Percent difference and the two one-sided percentages',
+          columns: ['Values', 'Percent difference', 'Absolute difference', 'A as % of B', 'B as % of A'],
+          rows: [
+            ['80 & 120', '40.00%', '40', '66.7%', '150.0%'],
+            ['50 & 60', '18.18%', '10', '83.3%', '120.0%'],
+            ['100 & 90', '10.53%', '10', '111.1%', '90.0%'],
+            ['200 & 150', '28.57%', '50', '133.3%', '75.0%'],
+            ['10 & 40', '120.00%', '30', '25.0%', '400.0%'],
+          ],
+          note: 'Percent difference divides the gap by the average of the two values, which is why 80 and 120 give 40% while the one-sided percentages are 67% and 150%. Percent change is different: it divides by the starting value and is the right measure when one number came first.',
+        },
+      ],
       intro:
         'The Percent Difference Calculator compares two values when neither one is the original - two prices, two measurements, two scores. Because there is no starting point, the comparison uses the average of the two numbers as the base, which is the standard definition and the only one that treats both values equally. It also shows the absolute gap and each value as a percentage of the other, so you can see the comparison from both directions.',
       howItWorks:
@@ -255,7 +282,7 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.85,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-11-29',
       title: 'Percent Difference Calculator - Compare Two Values',
       description:
         'Calculate the percent difference between two values using the average as the base, with the absolute gap and each value as a percentage of the other.',
@@ -313,6 +340,20 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Percentage amounts and the remainder',
+          columns: ['Question', 'Amount', 'Remainder', 'As a decimal'],
+          rows: [
+            ['10% of 240', '24.00', '216.00', '0.1000'],
+            ['15% of 240', '36.00', '204.00', '0.1500'],
+            ['25% of 80', '20.00', '60.00', '0.2500'],
+            ['50% of 300', '150.00', '150.00', '0.5000'],
+            ['7.5% of 200', '15.00', '185.00', '0.0750'],
+          ],
+          note: 'The amount is the percentage divided by 100, multiplied by the number; the remainder is the number minus that amount. The two always add back to the original, which is a quick way to check the arithmetic.',
+        },
+      ],
       intro:
         'The What Is X% of Y Calculator answers the percentage question people ask most: what is this percentage of this number. Enter a percentage and a number, and it gives the amount, what is left over, the percentage written as a fraction, and the same relationship expressed in the other direction. It is the tool for a 15% tip on a R240 bill, a 20% discount on a price, and every other "what is X% of Y" calculation.',
       howItWorks:
@@ -384,7 +425,7 @@ export const PERCENT_INTENT_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-11-29',
       title: 'What Is X% of Y? - Percent of a Number Calculator',
       description:
         'Find what percentage of a number is: 15% of 240 is 36. Includes the remainder, the fraction form, and how to work out an unknown percentage.',

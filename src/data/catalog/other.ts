@@ -31,6 +31,19 @@ export const FOOD_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Scaling a 250-unit ingredient amount',
+          columns: ['Servings', 'Scale factor', 'Scaled amount', 'Per serving'],
+          rows: [
+            ['2 → 4', '2.00x', '500.0', '125.0'],
+            ['4 → 6', '1.50x', '375.0', '62.5'],
+            ['6 → 4', '0.67x', '166.7', '41.7'],
+            ['8 → 12', '1.50x', '375.0', '31.3'],
+          ],
+          note: 'The scale factor is desired servings ÷ original servings, and the amount per serving stays fixed at the original amount divided by original servings — that invariant is what makes the scaling correct. Leavening, salt and strong spices often need less than a linear increase when a batch grows.',
+        },
+      ],
       intro:
         'The Recipe Scaler converts one ingredient amount from the recipe\u2019s original serving count to the number you actually want to cook. It reports the scale factor as well, so you can apply the same multiplier to the rest of the ingredients without recalculating each one.',
       howItWorks:
@@ -78,7 +91,7 @@ export const FOOD_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-13',
+      updatedAt: '2026-11-29',
       title: 'Recipe Scaler - Scale Any Recipe by Servings',
       description: 'Scale every ingredient in a recipe up or down to the number of servings you need, keeping the ratios exactly the same. Includes a worked example.',
     },
@@ -110,6 +123,19 @@ export const FOOD_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Cost per serving and per 30 servings',
+          columns: ['Recipe cost', 'Servings', 'Cost per serving', 'Cost per 30 servings'],
+          rows: [
+            ['$12', '4', '$3.00', '$90.00'],
+            ['$18', '4', '$4.50', '$135.00'],
+            ['$24', '6', '$4.00', '$120.00'],
+            ['$30', '8', '$3.75', '$112.50'],
+          ],
+          note: 'Cost per serving is total recipe cost ÷ servings, and the 30-serving column simply multiplies it, which is the calculator’s second formula. The figure only holds if the recipe cost includes everything used — oil, spices and stock are the usual omissions.',
+        },
+      ],
       intro:
         'The Cost per Meal Calculator divides what a recipe cost to make by the number of servings it produced, giving the price of one plate. It also restates that figure across thirty servings, which is the comparison that matters when the decision is whether to cook at home through a working month.',
       howItWorks:
@@ -152,7 +178,7 @@ export const FOOD_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
 ];
@@ -187,6 +213,19 @@ export const FITNESS_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Pace and speed for common race distances',
+          columns: ['Distance (km)', 'Time', 'Pace (min/km)', 'Pace (min/mi)', 'Speed (km/h)'],
+          rows: [
+            ['10', '55:00', '5.50', '8.85', '10.91'],
+            ['21.0975', '90:00', '4.27', '6.87', '14.06'],
+            ['5', '25:00', '5.00', '8.05', '12.00'],
+            ['42.195', '210:30', '4.99', '8.03', '12.03'],
+          ],
+          note: 'Pace is total minutes ÷ distance, miles multiply that by 1.609344, and speed is distance ÷ hours — the three results the tool reports. A half marathon in 90 minutes is 4.27 min/km, which is faster than the 5.50 min/km of a 55-minute 10 km even though the total time is longer.',
+        },
+      ],
       intro:
         'The Running Pace Calculator converts a distance and a finish time into pace per kilometre, the same pace per mile, and average speed. All three describe one run, but they answer different questions: pace is what you hold in a session, per-mile pace is what a race plan written in miles needs, and speed is the figure that compares across distances.',
       howItWorks:
@@ -235,7 +274,7 @@ export const FITNESS_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -346,6 +385,19 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'TipCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Tip and split with and without rounding up',
+          columns: ['Bill', 'Tip rate', 'People', 'Tip', 'Total', 'Per person', 'Effective tip'],
+          rows: [
+            ['$120.00', '18%', '4', '$21.60', '$141.60', '$35.40', '18.00%'],
+            ['$87.50', '15%', '2', '$13.50', '$101.00', '$50.50', '15.43%'],
+            ['$240.00', '20%', '6', '$48.00', '$288.00', '$48.00', '20.00%'],
+            ['$65.00', '25%', '1', '$16.25', '$81.25', '$81.25', '25.00%'],
+          ],
+          note: 'The tip is bill × rate, and each person pays total ÷ people. The second row has round-up switched on: $87.50 plus 15% is $100.63, which rounds to $101.00, so the tip becomes $13.50 and the effective rate rises to 15.43%.',
+        },
+      ],
       intro:
         'The Tip & Bill Splitter adds a tip to a restaurant bill and divides the result evenly between diners, showing the per-person share of both the food and the tip. It exists because the awkward part of a shared meal is not the tip rate but the division, and doing it once in a calculator avoids the round-robin arithmetic at the table.',
       howItWorks:
@@ -392,7 +444,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.9,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -424,6 +476,19 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Fuel cost at $3.50 a gallon',
+          columns: ['Distance (mi)', 'MPG', 'Gallons', 'Cost', 'Cost per mile'],
+          rows: [
+            ['100', '30', '3.33', '$11.67', '$0.117'],
+            ['300', '30', '10.00', '$35.00', '$0.117'],
+            ['300', '20', '15.00', '$52.50', '$0.175'],
+            ['500', '25', '20.00', '$70.00', '$0.140'],
+          ],
+          note: 'Gallons are distance ÷ MPG and cost multiplies that by the pump price, so cost per mile is simply price ÷ MPG and does not depend on trip length. Dropping from 30 to 20 mpg on the same 300-mile trip adds $17.50.',
+        },
+      ],
       intro:
         'The Fuel Cost Calculator turns a trip distance, a vehicle efficiency and a pump price into the fuel bill for the journey. It also shows the gallons the trip consumes and the cost per mile, which is the figure worth comparing between two cars or two routes.',
       howItWorks:
@@ -475,7 +540,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-14',
+      updatedAt: '2026-11-29',
       title: 'Fuel Cost Calculator - Trip & Cost Per Mile',
       description: 'Work out what a journey costs in fuel from the distance, the vehicle efficiency and the pump price, and see the cost per mile and per kilometre.',
     },
@@ -510,6 +575,19 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Monthly and annual cost at $0.16 per kWh',
+          columns: ['Wattage', 'Hours/day', 'kWh/month', 'Monthly cost', 'Yearly cost'],
+          rows: [
+            ['100', '5', '15.00', '$2.40', '$28.80'],
+            ['1,200', '2', '72.00', '$11.52', '$138.24'],
+            ['2,000', '4', '240.00', '$38.40', '$460.80'],
+            ['60', '24', '43.20', '$6.91', '$82.94'],
+          ],
+          note: 'Energy is watts ÷ 1,000 × hours × days, and cost multiplies by the rate — the formula the calculator applies. A small 60 W device left on all day uses more than a 1,200 W heater run for two hours, which is why duty cycle matters more than the rating on the label.',
+        },
+      ],
       intro:
         'The Electricity Cost Calculator turns an appliance\\u2019s wattage and usage pattern into kilowatt-hours and money per month and per year. A single electricity bill tells you the total; this tells you which device is responsible for it, which is the only version of the number you can act on.',
       howItWorks:
@@ -561,7 +639,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-11-05',
+      updatedAt: '2026-12-03',
     },
   },
   {
@@ -592,6 +670,22 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Hourly against daily-rate parking at $3 an hour and $15 a day',
+          columns: ['Hours parked', 'Total cost'],
+          rows: [
+            ['1', '$3'],
+            ['2', '$6'],
+            ['4', '$12'],
+            ['6', '$15'],
+            ['8', '$15'],
+            ['24', '$15'],
+            ['48', '$30'],
+          ],
+          note: 'The calculator charges the lower of the hourly total and the daily maximum, which is why six hours costs the same as eight. Every 24-hour block counts as a new day, so a 48-hour stay is charged two day passes.',
+        },
+      ],
       intro: 'The Parking Cost Calculator estimates what a stay will cost when a car park charges both an hourly rate and a daily maximum. It charges whichever is cheaper, so a long day at an hourly meter never costs more than the daily cap.',
       howItWorks: 'The hourly total is the hourly rate multiplied by the hours parked. The day-pass total is the daily rate multiplied by the number of calendar days the stay touches, rounded up. The calculator charges the lower of the two, which is how a daily maximum behaves in practice. The days figure shows how many day passes are being counted.',
       example: 'Eight hours at $3 an hour would be $24, but with a $15 daily maximum the charge is $15. A 30-hour stay spans two days, so the day-pass total is $30 against $90 hourly, and $30 is charged instead.',
@@ -612,7 +706,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['budget-calculator', 'fuel-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-14', title: 'Parking Cost Calculator - Hourly & Daily Rates', description: 'Work out what a car park costs for a stay when it charges an hourly rate and a daily maximum, with the cheapest way to pay worked out.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29', title: 'Parking Cost Calculator - Hourly & Daily Rates', description: 'Work out what a car park costs for a stay when it charges an hourly rate and a daily maximum, with the cheapest way to pay worked out.' },
   },
   {
     id: 'pet-food',
@@ -713,6 +807,18 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Electricity cost at $0.15 per kWh for 8 hours a day',
+          columns: ['Device wattage', 'Daily', 'Monthly', 'Annual'],
+          rows: [
+            ['40 W', '$0.048', '$1.44', '$17.52'],
+            ['60 W', '$0.072', '$2.16', '$26.28'],
+            ['100 W', '$0.120', '$3.60', '$43.80'],
+          ],
+          note: 'Cost is watts × hours × rate ÷ 1,000, then scaled by 30 days or 365 — exactly what the calculator computes. A monitor rated at 100 W on the power brick usually draws less at normal brightness, so treat the result as an upper bound.',
+        },
+      ],
       intro: 'The Screen Time Cost Calculator converts a display wattage and daily viewing hours into the electricity it costs per day, month and year. A monitor is a small, constant load, so the daily figure looks trivial while the annual number is the one worth checking against your bill.',
       howItWorks: 'Watts multiplied by hours gives watt-hours per day, and dividing by 1,000 converts that to kilowatt-hours — the unit your electricity bill actually uses. Multiplying by the price per kWh gives the daily cost, and stretching it over 30 days or 365 days gives the monthly and annual figures. Nothing is added for the computer driving the screen, which is a separate and usually larger load.',
       example: 'A 40 W monitor for 8 hours a day at $0.15 per kWh: 40 x 8 = 320 Wh, or 0.32 kWh, costing $0.048 a day. That is about $1.44 a month and $17.52 a year. A 150 W television watched for 4 hours a day costs $0.09 a day, roughly $32.85 a year.',
@@ -734,7 +840,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['budget-calculator', 'fuel-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-14', title: 'Screen Time Cost Calculator - Electricity Cost', description: 'Convert a display wattage and your daily viewing hours into the electricity it costs per day, per month and per year, at your own tariff.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29', title: 'Screen Time Cost Calculator - Electricity Cost', description: 'Convert a display wattage and your daily viewing hours into the electricity it costs per day, per month and per year, at your own tariff.' },
   },
   {
     id: 'subscription-total',
@@ -837,6 +943,19 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'UK alcohol units in common serves',
+          columns: ['Drink', 'ABV', 'Volume (ml)', 'Units'],
+          rows: [
+            ['Beer', '5%', '568', '2.84'],
+            ['Wine', '13%', '175', '2.27'],
+            ['Spirits', '40%', '25', '1.00'],
+            ['Cider', '4.5%', '500', '2.25'],
+          ],
+          note: 'One UK unit is 10 ml of pure alcohol, so units = ABV% × millilitres ÷ 1,000 — the formula the calculator uses. A pint of 5% beer is close to three units, and the UK weekly guideline of 14 units is about six pints.',
+        },
+      ],
       intro: 'The Alcohol Units Calculator converts a drink strength and volume into standard alcohol units, then multiplies by how many you had. A UK unit is 10 ml of pure alcohol, so a 568 ml pint at 5% ABV works out at 2.84 units.',
       howItWorks: 'Pure alcohol in millilitres is the drink volume multiplied by ABV and divided by 100. Dividing that by 10 gives standard units, which is the same as ABV x volume / 1,000. Total units then multiply the per-drink figure by the number of drinks, so mixing different drinks means running each one separately and adding the totals.',
       example: 'A 568 ml pint at 5% ABV: 5 x 568 / 1,000 = 2.84 units per pint, and three pints total 8.52 units. A 175 ml glass of 13% wine is 2.28 units, a 25 ml shot of 40% spirits is exactly 1.0 unit, and a 330 ml bottle of 4.5% beer is 1.49 units.',
@@ -857,7 +976,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['calorie-deficit-calculator', 'bmi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'coffee-ratio',
@@ -886,6 +1005,20 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Coffee dose for 350 ml of water',
+          columns: ['Ratio (1:X)', 'Coffee (g)', 'Strength'],
+          rows: [
+            ['1:12', '29.2', '8.33%'],
+            ['1:14', '25.0', '7.14%'],
+            ['1:16', '21.9', '6.25%'],
+            ['1:18', '19.4', '5.56%'],
+            ['1:20', '17.5', '5.00%'],
+          ],
+          note: 'Coffee is water divided by the ratio, and strength is 100 divided by the ratio — the two formulas the tool applies. A 1:16 ratio sits in the drip-coffee range; French press usually runs stronger at 1:12 to 1:15.',
+        },
+      ],
       intro: 'The Coffee Ratio Calculator turns a brew ratio and a water volume into the weight of coffee to grind. Ratios are written as 1:X, meaning one part coffee to X parts water by weight, so 1:16 with 350 ml of water needs about 22 g of coffee.',
       howItWorks: 'Water in millilitres is treated as grams, which is accurate enough for brewing water. Dividing that weight by the X in the ratio gives the dose of coffee in grams. The strength figure is 100 divided by the same ratio: a 1:16 brew is about 6.25% coffee by weight before any water is absorbed by the grounds, which is why the brewed liquid tastes weaker than that number suggests.',
       example: '350 ml of water at 1:16: 350 / 16 = 21.9 g of coffee, with a strength reading of 6.25%. The same water at a stronger 1:12 needs 29.2 g, and at 1:18 only 19.4 g. Doubling the water to 700 ml doubles every dose.',
@@ -907,7 +1040,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['caffeine-limit-calculator', 'budget-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-14', title: 'Coffee Ratio Calculator - Grams of Coffee', description: 'Turn a brew ratio and a water volume into the weight of coffee to grind, with the dose for common brew ratios and a 1:16 starting point.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-29', title: 'Coffee Ratio Calculator - Grams of Coffee', description: 'Turn a brew ratio and a water volume into the weight of coffee to grind, with the dose for common brew ratios and a 1:16 starting point.' },
   },
   {
     id: 'boiling-point',
@@ -935,6 +1068,22 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Boiling point by elevation, using 1 °C per 300 m',
+          columns: ['Elevation (m)', 'Boiling point (°C)', 'Boiling point (°F)'],
+          rows: [
+            ['0', '100.00', '212.0'],
+            ['500', '98.33', '209.0'],
+            ['1,000', '96.67', '206.0'],
+            ['1,500', '95.00', '203.0'],
+            ['2,000', '93.33', '200.0'],
+            ['3,000', '90.00', '194.0'],
+            ['4,000', '86.67', '188.0'],
+          ],
+          note: 'The tool applies a straight 1 °C drop per 300 m, which is a close approximation up to about 6,000 m; the real curve steepens as pressure falls. Because water boils cooler, food cooked in it needs longer — roughly an extra minute per 300 m for boiled items.',
+        },
+      ],
       intro: 'The Boiling Point Altitude Calculator estimates the temperature at which water boils at a given elevation. Because atmospheric pressure falls as you climb, water boils cooler the higher you go — which is why pasta stays firm and rice stays crunchy on a mountain even after the water has been at a rolling boil.',
       howItWorks: 'The calculator uses a linear approximation: the boiling point drops about 1 °C for every 300 m of elevation, so the result is 100 − (elevation / 300) in Celsius, converted to Fahrenheit by multiplying by 9/5 and adding 32. The relationship is not truly linear, but between sea level and roughly 6,000 m the approximation holds within about half a degree, which is closer than a kitchen thermometer will resolve.',
       example: 'At sea level water boils at 100 °C. At 1,500 m the estimate is 100 − 5 = 95 °C, or 203 °F. Denver, at about 1,600 m, comes out at 94.7 °C. At 3,000 m it is 90 °C, at 5,000 m 83.3 °C, and at the summit of Everest (8,848 m) about 70.5 °C, which is well below the temperature a cup of tea is normally brewed at.',
@@ -957,7 +1106,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['recipe-scaling-calculator', 'temperature-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-29' },
   },
   {
     id: 'daily-commute-cost',
@@ -1095,6 +1244,19 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'FuelEconomyCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Fuel economy over 500 km',
+          columns: ['Fuel used (L)', 'L/100 km', 'US mpg', 'Imperial mpg'],
+          rows: [
+            ['30', '6.00', '39.2', '47.1'],
+            ['40', '8.00', '29.4', '35.3'],
+            ['50', '10.00', '23.5', '28.2'],
+            ['60', '12.00', '19.6', '23.5'],
+          ],
+          note: 'Litres per 100 km is litres ÷ kilometres × 100; the two mpg figures convert kilometres to miles and litres to the US (3.785 L) or imperial (4.546 L) gallon. US and imperial mpg differ by about 20% for the same car, which is why the unit has to be stated.',
+        },
+      ],
       intro: 'The Gas Mileage & Fuel Economy Calculator computes vehicle fuel efficiency from distance traveled and fuel consumed. It displays equivalent ratings across US miles per gallon (MPG), UK Imperial miles per gallon, and metric liters per 100 kilometers (L/100 km).',
       howItWorks: 'Distance and fuel volume are converted to standard units. US MPG is miles divided by US gallons. Imperial MPG is miles divided by UK imperial gallons (1 Imperial gallon ≈ 1.20095 US gallons). L/100 km is calculated as (liters / kilometers) × 100.',
       example: 'Driving 300 miles on 10 US gallons of gasoline yields 30.00 US MPG, 36.03 Imperial MPG, and 7.84 L/100 km.',
@@ -1119,7 +1281,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['fuel-cost-calculator', 'daily-commute-cost-calculator', 'speed-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'word-counter',
@@ -1133,6 +1295,21 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'WordCounterCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Reading time at 238 words per minute',
+          columns: ['Words', 'Estimated reading time'],
+          rows: [
+            ['250', '1.1 min'],
+            ['500', '2.1 min'],
+            ['1,000', '4.2 min'],
+            ['2,000', '8.4 min'],
+            ['5,000', '21.0 min'],
+            ['10,000', '42.0 min'],
+          ],
+          note: 'Each value is words divided by the 238 wpm default the tool uses, the average silent reading speed for adults reading English. Change the speed field and the estimate scales linearly; the tool counts whitespace-separated tokens, so hyphenated words count as one.',
+        },
+      ],
       intro: 'The Word & Character Counter provides real-time text statistics including word count, character count (with and without spaces), sentence count, paragraph count, and an estimated reading time based on an adjustable words-per-minute speed.',
       howItWorks: 'Text is parsed using Unicode whitespace patterns to isolate words. Sentences are counted using terminal punctuation markers (. ! ?), paragraphs are separated by newlines, and reading duration is calculated by dividing total words by the reading speed (defaulting to 238 words per minute).',
       example: 'Pasting a 500-word essay reveals 3,150 characters with spaces, 2,650 characters without spaces, 24 sentences, 5 paragraphs, and an estimated reading time of 2.1 minutes at 238 WPM.',
@@ -1156,7 +1333,7 @@ export const DAILY_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['screen-time-cost-calculator', 'scientific-calculator', 'percentage-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'dimensional-weight',

@@ -49,6 +49,20 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Molarity for common lab preparations',
+          columns: ['Mass (g)', 'Molar mass (g/mol)', 'Volume (mL)', 'Molarity (M)', 'Moles'],
+          rows: [
+            ['5.844', '58.44', '1000', '0.100', '0.1000'],
+            ['5.844', '58.44', '500', '0.200', '0.1000'],
+            ['11.688', '58.44', '1000', '0.200', '0.2000'],
+            ['2.922', '58.44', '250', '0.200', '0.0500'],
+            ['4', '40', '500', '0.200', '0.1000'],
+          ],
+          note: 'Moles are mass ÷ molar mass, and molarity divides that by the volume in litres — the two steps the calculator takes. Note that halving the volume doubles the molarity while leaving the moles unchanged, because concentration is a ratio.',
+        },
+      ],
       intro:
         'The Molarity Calculator turns a weighed mass of solute and a final solution volume into molar concentration. It also reports the amount of substance in moles and millimoles, which is the bridge between a balance reading and the concentration written on a lab label.',
       howItWorks:
@@ -113,7 +127,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['molecular-weight-calculator', 'dilution-calculator', 'density-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'molecular-weight',
@@ -266,6 +280,19 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Stock volume from C₁V₁ = C₂V₂',
+          columns: ['Stock (M)', 'Target (M)', 'Final volume (mL)', 'Stock needed (mL)', 'Diluent (mL)', 'Factor'],
+          rows: [
+            ['1', '0.1', '100', '10.00', '90.00', '10.0×'],
+            ['1', '0.01', '100', '1.00', '99.00', '100.0×'],
+            ['5', '0.5', '250', '25.00', '225.00', '10.0×'],
+            ['2', '0.1', '50', '2.50', '47.50', '20.0×'],
+          ],
+          note: 'The stock volume is target concentration × final volume ÷ stock concentration, and the diluent is whatever is left of the final volume. The dilution factor is simply stock ÷ target, so a 100× dilution needs one part stock in a hundred parts total — not one part stock plus a hundred parts diluent.',
+        },
+      ],
       intro:
         'The Dilution Calculator solves the standard dilution equation for the volume of stock you need. Enter the stock concentration, the concentration you want, and the final volume, and it returns the stock volume, the diluent volume, and the dilution factor.',
       howItWorks:
@@ -336,7 +363,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['molarity-calculator', 'molecular-weight-calculator', 'volume-converter'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'ph',
@@ -359,6 +386,20 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PhCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Hydrogen-ion concentration to pH',
+          columns: ['Hydrogen-ion concentration', 'pH'],
+          rows: [
+            ['1 × 10⁻¹', '1'],
+            ['1 × 10⁻²', '2'],
+            ['1 × 10⁻³', '3'],
+            ['1 × 10⁻⁵', '5'],
+            ['1 × 10⁻⁷', '7'],
+          ],
+          note: 'pH is the negative base-10 logarithm of hydrogen-ion concentration, so each step of 1 is a tenfold change in acidity. A pH of 7 is neutral at 25 °C; below 7 is acidic and above 7 is alkaline.',
+        },
+      ],
       intro:
         'The pH Calculator converts between pH, pOH, hydrogen-ion concentration, and hydroxide-ion concentration. Enter whichever value you have and it returns the rest, with the solution labelled acidic, neutral, or basic.',
       howItWorks:
@@ -419,7 +460,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['molarity-calculator', 'dilution-calculator', 'molecular-weight-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-11-29' },
   },
   {
     id: 'half-life',
@@ -470,6 +511,21 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Decay of 100 units with a half-life of 5 time units',
+          columns: ['Elapsed time', 'Remaining', 'Decayed', 'Share remaining'],
+          rows: [
+            ['0', '100.00', '0.00', '100.00%'],
+            ['5', '50.00', '50.00', '50.00%'],
+            ['10', '25.00', '75.00', '25.00%'],
+            ['15', '12.50', '87.50', '12.50%'],
+            ['20', '6.25', '93.75', '6.25%'],
+            ['25', '3.13', '96.88', '3.13%'],
+          ],
+          note: 'Every row is 100 × 0.5 raised to (elapsed ÷ half-life), the formula the calculator applies. Each half-life removes half of whatever is left, so the amount never reaches zero — after five half-lives about 3% remains.',
+        },
+      ],
       intro:
         'The Half-Life Calculator projects exponential decay: how much of a substance remains after a chosen time, how much has decayed, and how many half-lives have elapsed. The units are yours to choose, as long as the half-life and elapsed time match.',
       howItWorks:
@@ -539,7 +595,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['molarity-calculator', 'percentage-calculator', 'density-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'ohms-law',
@@ -562,6 +618,20 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'OhmsLawCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Any two known values fix the other two',
+          columns: ['Known pair', 'Voltage', 'Current', 'Resistance', 'Power'],
+          rows: [
+            ['12 V, 2 A', '12 V', '2 A', '6 Ω', '24 W'],
+            ['12 V, 6 Ω', '12 V', '2 A', '6 Ω', '24 W'],
+            ['2 A, 6 Ω', '12 V', '2 A', '6 Ω', '24 W'],
+            ['12 V, 24 W', '12 V', '2 A', '6 Ω', '24 W'],
+            ['2 A, 24 W', '12 V', '2 A', '6 Ω', '24 W'],
+          ],
+          note: 'All five rows describe the same 6 Ω resistor, which is the point: V = IR, P = VI, P = I²R and P = V²/R are one relationship seen from different angles. The calculator refuses zero or negative inputs, because a purely resistive load cannot have negative resistance.',
+        },
+      ],
       intro:
         "The Ohm's Law Calculator solves a resistive circuit from any two known quantities. Choose which pair you have — voltage and current, voltage and resistance, and so on — and it returns voltage, current, resistance, and power with consistent units.",
       howItWorks:
@@ -626,7 +696,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['voltage-drop-calculator', 'wire-size-calculator', 'resistor-color-code-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.95, updatedAt: '2026-11-29' },
   },
   {
     id: 'voltage-drop',
@@ -694,6 +764,28 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Drop, percentage and wasted power for copper cable',
+          columns: [
+            'Supply (V)',
+            'Current (A)',
+            'One-way (m)',
+            'Area (mm²)',
+            'Drop (V)',
+            'Drop (%)',
+            'At load (V)',
+            'Cable loss (W)',
+          ],
+          rows: [
+            ['230', '20', '30', '4', '5.25', '2.28', '224.75', '105.0'],
+            ['230', '10', '50', '2.5', '7.00', '3.04', '223.00', '70.0'],
+            ['120', '16', '20', '1.5', '7.47', '6.22', '112.53', '119.5'],
+            ['400', '32', '80', '10', '8.96', '2.24', '391.04', '286.7'],
+          ],
+          note: 'The tool uses resistivity 0.0175 Ω·mm²/m for copper and counts the out-and-back path, so drop = current × (2 × resistivity × length ÷ area). Halving the cross-section from 4 mm² to 2.5 mm² on the same 230 V circuit raises the drop from 2.28% to 3.04%.',
+        },
+      ],
       intro:
         'The Voltage Drop Calculator works out how many volts are lost in a cable run and what voltage remains at the load. It models the out-and-back loop resistance of a two-wire circuit using conductor length, cross-section, and resistivity.',
       howItWorks:
@@ -760,7 +852,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['wire-size-calculator', 'ohms-law-calculator', 'electricity-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'wire-size',
@@ -837,6 +929,28 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Minimum cross-section for a chosen drop limit',
+          columns: [
+            'Supply (V)',
+            'Current (A)',
+            'One-way (m)',
+            'Max drop',
+            'Allowed drop (V)',
+            'Minimum area (mm²)',
+            'Cable loss (W)',
+            'Loop resistance (Ω)',
+          ],
+          rows: [
+            ['230', '20', '30', '3%', '6.90', '3.04', '138.0', '0.345'],
+            ['230', '10', '50', '3%', '6.90', '2.54', '69.0', '0.690'],
+            ['120', '16', '20', '5%', '6.00', '1.87', '96.0', '0.375'],
+            ['400', '32', '80', '2%', '8.00', '11.20', '256.0', '0.250'],
+          ],
+          note: 'Area = (2 × resistivity × length × current) ÷ allowable drop, with the allowable drop being supply × percentage ÷ 100. The result is the copper needed to satisfy the drop limit; it is not a check on ampacity, insulation or breaker coordination, which come from the wiring regulations.',
+        },
+      ],
       intro:
         'The Wire Size Calculator finds the smallest conductor cross-section that keeps voltage drop within a limit you choose. It inverts the voltage-drop equation, so instead of checking a cable you already have, it tells you what to buy.',
       howItWorks:
@@ -906,7 +1020,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['voltage-drop-calculator', 'ohms-law-calculator', 'electricity-cost-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'resistor-color-code',
@@ -929,6 +1043,20 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ResistorColorCodeCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Four-band codes decoded to value and tolerance range',
+          columns: ['Bands', 'Nominal (Ω)', 'Minimum (Ω)', 'Maximum (Ω)', 'Tolerance'],
+          rows: [
+            ['Brown Black Red Gold', '1,000', '950', '1,050', '5%'],
+            ['Yellow Violet Orange Silver', '47,000', '42,300', '51,700', '10%'],
+            ['Red Red Brown Gold', '220', '209', '231', '5%'],
+            ['Green Blue Red Gold', '5,600', '5,320', '5,880', '5%'],
+            ['Orange Orange Yellow Gold', '330,000', '313,500', '346,500', '5%'],
+          ],
+          note: 'The first two bands form a two-digit number, the third multiplies it by a power of ten, and the fourth sets the tolerance. A 1,000 Ω resistor at 5% is therefore anything from 950 Ω to 1,050 Ω, so a reading inside that band is in specification rather than faulty.',
+        },
+      ],
       intro:
         'The Resistor Color Code Calculator turns four colour bands into a resistance value and a tolerance range. Pick the colours from the dropdowns and it shows the exact value, the minimum and maximum within tolerance, and a visual band preview.',
       howItWorks:
@@ -999,7 +1127,7 @@ export const SCIENCE_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['ohms-law-calculator', 'voltage-drop-calculator', 'wire-size-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'specific-heat',

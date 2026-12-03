@@ -91,6 +91,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Mifflin-St Jeor BMR and activity estimates',
+          columns: ['Sex', 'Weight (kg)', 'BMR', 'Sedentary (×1.2)', 'Moderate (×1.55)'],
+          rows: [
+            ['Male', '60', '1,549', '1,859', '2,401'],
+            ['Male', '70', '1,649', '1,979', '2,556'],
+            ['Male', '80', '1,749', '2,099', '2,711'],
+            ['Male', '90', '1,849', '2,219', '2,866'],
+            ['Female', '60', '1,320', '1,584', '2,046'],
+            ['Female', '70', '1,420', '1,704', '2,201'],
+          ],
+          note: 'Men are calculated at 175 cm and 30 years, women at 165 cm and 30 years, using 10 × weight + 6.25 × height − 5 × age + 5 (men) or − 161 (women). BMR is resting energy only; the multiplier columns are the same figure scaled by an assumed activity level, not a measurement.',
+        },
+      ],
       intro:
         'The BMR Calculator estimates the calories your body burns at rest using the Mifflin-St Jeor equation, the most accurate standard formula for everyday use. It also applies common activity multipliers for maintenance planning.',
       howItWorks:
@@ -136,7 +151,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.8,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -165,6 +180,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Calories burned in 30 minutes at 70 kg',
+          columns: ['Activity', 'MET', 'Calories'],
+          rows: [
+            ['Walking, moderate', '3.5', '129'],
+            ['Cycling, moderate', '7', '257'],
+            ['Swimming, laps', '8', '294'],
+            ['Running, 8 km/h', '9.8', '360'],
+          ],
+          note: 'Each row is MET × 3.5 × 70 ÷ 200 × 30, the calculator formula with the weight and duration fixed. MET values are standard activity intensities; a heavier person burns proportionally more for the same activity and time, and a lighter person less.',
+        },
+      ],
       intro:
         'The Calories Burned Calculator estimates energy expenditure during exercise using metabolic equivalents, known as METs. Runners, cyclists, and gym-goers use it to quantify each session and balance their training against nutrition.',
       howItWorks:
@@ -200,7 +228,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.75,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -222,7 +250,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
         { id: 'sex', label: 'Sex (1 = Male, 0 = Female)', type: 'number', defaultValue: 1, min: 0, max: 1, step: 1 },
       ],
       results: [
-        { label: 'Body Fat Percentage', formulaCode: 'sex === 1 ? (86.01 * Math.log10(waistCm - neckCm) - 70.041 * Math.log10(heightCm) + 36.76) : (163.205 * Math.log10(waistCm + hipCm - neckCm) - 97.684 * Math.log10(heightCm) - 78.387)', suffix: '%', accent: true },
+        { label: 'Body Fat Percentage', formulaCode: '(function(){ var w = waistCm / 2.54, n = neckCm / 2.54, h = heightCm / 2.54, hip = hipCm / 2.54; return sex === 1 ? (86.01 * Math.log10(w - n) - 70.041 * Math.log10(h) + 36.76) : (163.205 * Math.log10(w + hip - n) - 97.684 * Math.log10(h) - 78.387); })()', suffix: '%', accent: true },
       ],
       formulaDescription: 'U.S. Navy tape method using waist, neck, hip (females), and height',
       tips: [
@@ -231,20 +259,40 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'U.S. Navy tape estimate at typical measurements',
+          columns: ['Sex', 'Waist (cm)', 'Neck (cm)', 'Hip (cm)', 'Height (cm)', 'Body fat'],
+          rows: [
+            ['Male', '75', '37', '—', '175', '9.1%'],
+            ['Male', '80', '37', '—', '175', '13.7%'],
+            ['Male', '85', '37', '—', '175', '17.8%'],
+            ['Male', '90', '37', '—', '175', '21.5%'],
+            ['Male', '95', '37', '—', '175', '24.9%'],
+            ['Female', '65', '32', '95', '165', '22.4%'],
+            ['Female', '70', '32', '95', '165', '25.1%'],
+            ['Female', '75', '32', '95', '165', '27.7%'],
+            ['Female', '80', '32', '95', '165', '30.2%'],
+          ],
+          note: 'Each row applies the Navy equations to measurements converted to inches, because the published constants are inch-based. The method is a circumference estimate, not a scan: published comparisons put it within about 3–4 percentage points of DEXA when the tape is level and snug.',
+        },
+      ],
       intro:
         'The Body Fat Percentage Calculator estimates body composition using the U.S. Navy tape method, which needs only waist, neck, height, and hip measurements. It gives a more meaningful health picture than weight alone.',
       howItWorks:
         'The Navy method uses logarithms of circumference measurements. Men rely on waist, neck, and height; women add the hip. The result estimates the percentage of body mass that is fat to within a few points of lab methods.',
       example:
-        'A male with an 82 cm waist, 37 cm neck, and 175 cm height gets a body-fat estimate near 18%, a healthy athletic range.',
+        'A male with an 82 cm waist, 37 cm neck, and 175 cm height gets an estimate near 15%, inside the healthy range for men.',
       formulas: [
         {
           label: 'Body Fat (Male)',
           expression: '%BF = 86.01 × log10(waist − neck) − 70.041 × log10(height) + 36.76',
+          note: 'The published constants are inch-based, so the calculator converts every centimetre measurement to inches before applying them.',
         },
         {
           label: 'Body Fat (Female)',
           expression: '%BF = 163.205 × log10(waist + hip − neck) − 97.684 × log10(height) − 78.387',
+          note: 'Same inch-based constants as the male equation, with the hip measurement added to the circumference term.',
         },
       ],
       resultExplanations: [
@@ -269,7 +317,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.7,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -298,6 +346,23 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Devine ideal body weight by height',
+          columns: ['Height (cm)', 'Sex', 'Ideal weight (kg)', 'Pounds'],
+          rows: [
+            ['150', 'Male', '47.8', '105.4'],
+            ['160', 'Male', '56.9', '125.4'],
+            ['170', 'Male', '65.9', '145.4'],
+            ['180', 'Male', '75.0', '165.3'],
+            ['190', 'Male', '84.0', '185.3'],
+            ['160', 'Female', '52.4', '115.5'],
+            ['170', 'Female', '61.4', '135.4'],
+            ['180', 'Female', '70.5', '155.4'],
+          ],
+          note: 'The Devine formula gives 50 kg for a man and 45.5 kg for a woman at 5 feet (152.4 cm), then adds 2.3 kg for every inch above that. It was designed for drug dosing, not for judging a body, and it ignores frame size and muscle mass.',
+        },
+      ],
       intro:
         'The Ideal Weight Calculator estimates a healthy target weight for your height using the widely referenced Devine formula. It is a practical reference for setting goals, not a medical prescription.',
       howItWorks:
@@ -333,7 +398,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -362,6 +427,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Daily water target at 45 minutes of activity',
+          columns: ['Body weight (kg)', 'Litres', 'Fluid ounces'],
+          rows: [
+            ['50', '2.18', '74'],
+            ['60', '2.51', '85'],
+            ['70', '2.84', '96'],
+            ['80', '3.17', '107'],
+            ['90', '3.50', '118'],
+            ['100', '3.83', '129'],
+          ],
+          note: 'Each row is weight × 0.033 plus (45 ÷ 30) × 0.35 litres, the calculator formula with activity fixed. About a fifth of daily water normally comes from food, so drinking roughly 80% of the target is the usual advice.',
+        },
+      ],
       intro:
         'The Daily Water Intake Calculator estimates how much fluid your body needs based on weight and activity. It converts the recommendation into liters and fluid ounces so the goal is easy to track.',
       howItWorks:
@@ -397,7 +477,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.6,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -426,6 +506,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Daily protein at 1.6 g per kg of body weight',
+          columns: ['Body weight (kg)', 'Protein (g)', 'Protein calories'],
+          rows: [
+            ['50', '80', '320'],
+            ['60', '96', '384'],
+            ['70', '112', '448'],
+            ['80', '128', '512'],
+            ['90', '144', '576'],
+            ['100', '160', '640'],
+          ],
+          note: 'Each row is weight × 1.6 grams, then multiplied by 4 kcal per gram — the two formulas the calculator runs. The 1.6 g/kg point sits in the middle of the 1.2–1.6 g/kg range used for weight loss and the 1.6–2.2 g/kg range used for muscle gain.',
+        },
+      ],
       intro:
         'The Protein Intake Calculator sets a daily protein target scaled to your body weight and goal. Whether you train for muscle, manage weight, or simply want balanced nutrition, the number removes the guesswork.',
       howItWorks:
@@ -470,7 +565,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.65,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -501,6 +596,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '70% training zone with a resting heart rate of 65 bpm',
+          columns: ['Age', 'Maximum HR', 'Target HR', '50% floor'],
+          rows: [
+            ['20', '200', '160', '133'],
+            ['30', '190', '153', '128'],
+            ['40', '180', '146', '123'],
+            ['50', '170', '139', '118'],
+            ['60', '160', '132', '113'],
+          ],
+          note: 'This is the Karvonen method: resting rate plus 70% of the gap between resting and maximum, with maximum estimated as 220 − age. The 220 − age formula has a standard deviation of roughly 10–12 bpm, so treat the zone as a starting band rather than a precise prescription.',
+        },
+      ],
       intro:
         'The Target Heart Rate Calculator finds your cardio training zone using the Karvonen method, which accounts for both age and resting heart rate. Runners and cyclists use it to stay in the effort range that matches each workout.',
       howItWorks:
@@ -547,7 +656,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       reviewStatus: 'reviewed',
       priority: 0.6,
       // Age and resting-heart-rate bounds added (T-12 field-level min/max).
-      updatedAt: '2026-11-02',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -574,6 +683,27 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Dog age to human age on the 16 ln(age) + 31 curve',
+          columns: ['Dog age (years)', 'Equivalent human age'],
+          rows: [
+            ['1', '31'],
+            ['2', '42'],
+            ['3', '49'],
+            ['4', '53'],
+            ['5', '57'],
+            ['6', '60'],
+            ['7', '62'],
+            ['8', '64'],
+            ['9', '66'],
+            ['10', '68'],
+            ['11', '69'],
+            ['12', '71'],
+          ],
+          note: 'The curve comes from a 2020 study of DNA methylation in dogs and humans, which found that dogs age quickly at first and then slow down. It is a population average: small breeds generally live longer and large breeds age faster, so a Great Dane at 8 is older physiologically than a Chihuahua at 8.',
+        },
+      ],
       intro:
         'The Dog Age Calculator converts your dog age into human years using the DNA-based formula developed by researchers at the University of California, San Diego, which is far more accurate than the old multiply-by-7 rule.',
       howItWorks:
@@ -609,7 +739,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       status: 'index',
       reviewStatus: 'reviewed',
       priority: 0.55,
-      updatedAt: '2026-08-21',
+      updatedAt: '2026-11-29',
     },
   },
   {
@@ -626,6 +756,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'TdeeCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Mifflin-St Jeor TDEE for a 30-year-old man at 175 cm',
+          columns: ['Weight (kg)', 'Activity factor', 'BMR', 'TDEE', 'Cut (−500)', 'Bulk (+300)'],
+          rows: [
+            ['60', '1.2', '1,549', '1,859', '1,359', '2,159'],
+            ['75', '1.55', '1,699', '2,633', '2,133', '2,933'],
+            ['75', '1.725', '1,699', '2,930', '2,430', '3,230'],
+            ['90', '1.55', '1,849', '2,866', '2,366', '3,166'],
+          ],
+          note: 'BMR is 10 × weight + 6.25 × height − 5 × age + 5, and TDEE multiplies that by the activity factor the calculator offers. Moving from a 1.55 to a 1.725 factor adds nearly 300 kcal a day without changing the person — activity multipliers are estimates, not measurements.',
+        },
+      ],
       intro: 'The TDEE Calculator estimates how many calories you burn in a day using the Mifflin-St Jeor equation for basal metabolic rate, scaled by an activity multiplier. It reports BMR, maintenance calories, and three targets either side of maintenance, which is the range most people actually need: a mild cut, a full deficit, and a lean bulk.',
       howItWorks: 'BMR is the energy needed at complete rest and comes from weight, height, age and sex — 10 × weight in kg, plus 6.25 × height in cm, minus 5 × age, plus 5 for men or minus 161 for women. That resting figure is then multiplied by an activity factor from 1.2 for sedentary to 1.9 for a highly active athlete, giving total daily energy expenditure. The targets are fixed offsets from TDEE: 250 below for a mild cut, 500 below for steady loss, and 300 above for a lean bulk. Mifflin-St Jeor is used because it outperforms the older Harris-Benedict equation in most validation studies, but any formula is an estimate of a population average, not a measurement of you.',
       example: 'A 30-year-old man at 75 kg and 175 cm has a BMR of 750 + 1,093.75 − 150 + 5 = 1,699 kcal. At moderate activity, TDEE is 1,699 × 1.55 = 2,633 kcal, so a mild cut is 2,383, weight loss is 2,133 and a lean bulk is 2,933. A woman of the same height and weight has a BMR of 1,533 and a TDEE of 2,376 — the 166-calorie difference is the sex term, not a difference in effort.',
@@ -652,7 +795,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmr-calculator', 'protein-intake-calculator', 'calories-burned-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-06' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'sleep-cycle',
@@ -667,6 +810,18 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'SleepCycleCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Bedtimes for a 07:00 wake-up',
+          columns: ['Cycles', 'Bedtime', 'Time asleep'],
+          rows: [
+            ['6', '21:45', '9h'],
+            ['5', '23:15', '7.5h'],
+            ['4', '00:45', '6h'],
+          ],
+          note: 'Each bedtime is 07:00 minus 90 minutes per cycle, minus the 15 minutes the calculator allows to fall asleep. Most adults complete four to six cycles a night, which is why those three options are offered.',
+        },
+      ],
       intro: 'The Sleep Cycle Calculator determines the best bedtime or wake-up time based on 90-minute sleep cycles. Waking up at the end of a cycle means feeling more refreshed.',
       howItWorks: 'A full sleep cycle is approximately 90 minutes. It takes about 15 minutes to fall asleep. The calculator counts backward from your wake time in 90-minute increments, minus 15 minutes for sleep onset.',
       example: 'If you need to wake at 7:00 AM, ideal bedtimes are: 11:15 PM (5 cycles, 7h 45m), 9:45 PM (6 cycles, 9h 15m), or 12:45 AM (4 cycles, 6h 15m).',
@@ -688,7 +843,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['work-hours-calculator', 'bmr-calculator', 'tdee-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'steps-to-miles',
@@ -703,6 +858,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'StepsToMilesCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Distance and calories at a 76 cm stride and 70 kg body weight',
+          columns: ['Steps', 'Kilometres', 'Miles', 'Calories'],
+          rows: [
+            ['2,000', '1.52', '0.94', '56'],
+            ['5,000', '3.80', '2.36', '141'],
+            ['10,000', '7.60', '4.72', '282'],
+            ['15,000', '11.40', '7.08', '423'],
+            ['20,000', '15.20', '9.44', '564'],
+          ],
+          note: 'Distance is steps × stride length in centimetres ÷ 100,000, and calories are distance in km × body weight × 0.53 — the two formulas the tool runs. Stride length is the biggest lever: the same 10,000 steps covers 7.6 km at a 76 cm stride but 9 km at 90 cm.',
+        },
+      ],
       intro: 'The Steps to Miles Calculator converts a step count into distance in kilometres and miles, then estimates the calories the walk burned from your body weight. Step counters report a number; distance and energy are what make it comparable with a walk you already know.',
       howItWorks: 'Distance is steps multiplied by stride length in centimetres, divided by 100,000 to give kilometres, and multiplied by 0.621371 for miles. Calories use a simple net walking estimate of 0.53 kcal per kilogram per kilometre, which is why the result rises with both weight and distance. The calorie figure is the energy spent walking, not total daily burn, so it excludes what you would have used sitting still.',
       example: 'The defaults of 10,000 steps, a 76 cm stride and 70 kg give 10,000 × 76 / 100,000 = 7.6 km, which is 4.72 miles, and 7.6 × 70 × 0.53 = 282 kcal. A shorter 67 cm stride covers only 6.7 km for the same 10,000 steps, and at 90 kg the same 7.6 km costs about 363 kcal.',
@@ -728,7 +897,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['tdee-calculator', 'bmr-calculator', 'calories-burned-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'waist-to-hip-ratio',
@@ -755,6 +924,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Waist-to-hip ratio at common measurements',
+          columns: ['Waist (cm)', 'Hip (cm)', 'Ratio'],
+          rows: [
+            ['70', '95', '0.737'],
+            ['80', '95', '0.842'],
+            ['85', '100', '0.850'],
+            ['90', '100', '0.900'],
+            ['95', '105', '0.905'],
+            ['100', '105', '0.952'],
+          ],
+          note: 'The World Health Organization treats a ratio of 0.90 or above in men, and 0.85 or above in women, as abdominal obesity carrying increased metabolic and cardiovascular risk. The ratio alone is a screening signal, not a diagnosis, and it does not account for height or build.',
+        },
+      ],
       intro: 'The Waist-to-Hip Ratio Calculator measures body fat distribution by dividing waist circumference by hip circumference. A higher ratio signals more abdominal fat, which correlates strongly with cardiovascular and metabolic risk independent of BMI.',
       howItWorks: 'Measure your waist at the navel and hips at the widest point of the buttocks. Divide waist by hips. The WHO classifies risk for men at 0.90 or above and women at 0.85 or above.',
       example: 'A man with a 94 cm waist and 96 cm hips has a WHR of 0.98, placing him in the high-risk category.',
@@ -773,7 +957,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmi-calculator', 'body-fat-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-08-22' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'waist-to-height-ratio',
@@ -803,6 +987,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Waist against the half-your-height threshold',
+          columns: ['Waist (cm)', 'Height (cm)', 'Ratio', 'Threshold (cm)', 'Above threshold (cm)'],
+          rows: [
+            ['70', '160', '0.438', '80.0', '−10.0'],
+            ['75', '170', '0.441', '85.0', '−10.0'],
+            ['82', '175', '0.469', '87.5', '−5.5'],
+            ['90', '180', '0.500', '90.0', '0.0'],
+            ['100', '175', '0.571', '87.5', '12.5'],
+          ],
+          note: 'The ratio is waist ÷ height, and the threshold column is simply half the height, so a ratio of 0.5 is exactly "waist equals half your height". Because both measurements share a unit, the rule works identically in centimetres or inches.',
+        },
+      ],
       intro: 'The Waist-to-Height Ratio Calculator divides your waist circumference by your height to produce a single number with a simple rule attached: keep your waist under half your height. It also reports the waist measurement that would sit exactly on that line, so the result becomes a target rather than just a verdict.',
       howItWorks: 'Waist is divided by height in the same unit, so the ratio is dimensionless — 82 cm over 175 cm gives 0.47 whether you measure in centimetres or inches, as long as both are converted consistently. Below 0.5 is the healthy band, 0.5 to 0.6 indicates elevated risk, and above 0.6 indicates high risk. The threshold column converts that rule into centimetres: half of 175 cm is 87.5 cm, which is the waist at which the ratio reaches 0.5. Unlike BMI, the measure requires no weight and no assumptions about muscle mass, because abdominal fat is the tissue most strongly linked to metabolic and cardiovascular risk.',
       example: 'A waist of 82 cm and a height of 175 cm give a ratio of 0.47, comfortably inside the healthy band. The 0.5 threshold for that height is 87.5 cm, so there are 5.5 cm of headroom — the calculator reports that as −5.5 cm. At 92 cm the ratio becomes 0.53, inside the elevated band, and at 108 cm it reaches 0.62, which is the high-risk range.',
@@ -826,7 +1024,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmi-calculator', 'waist-to-hip-ratio-calculator', 'body-fat-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-06' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-12-03' },
   },
   {
     id: 'blood-pressure',
@@ -925,6 +1123,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'A1C converted to average glucose in both units',
+          columns: ['A1C (%)', 'Average glucose (mg/dL)', 'Average glucose (mmol/L)', 'IFCC (mmol/mol)'],
+          rows: [
+            ['5.0', '96.8', '5.38', '31.1'],
+            ['5.7', '116.9', '6.49', '38.8'],
+            ['6.0', '125.5', '6.97', '42.1'],
+            ['6.5', '139.8', '7.77', '47.5'],
+            ['7.0', '154.2', '8.57', '53.0'],
+            ['8.0', '182.9', '10.16', '63.9'],
+          ],
+          note: 'The tool uses the ADAG equation, mg/dL = 28.7 × A1C − 46.7, then divides by 18 for mmol/L and applies (A1C − 2.15) × 10.929 for the IFCC scale. The thresholds most labs quote are under 5.7% for normal, 5.7–6.4% for pre-diabetes and 6.5% or above for diabetes.',
+        },
+      ],
       intro: 'The A1C to Blood Sugar Converter turns a hemoglobin A1C percentage into estimated average glucose in both mg/dL and mmol/L, and converts the same result into the IFCC units used by laboratories outside the United States. A single A1C number means different things depending on where you read it, and this puts all three representations side by side.',
       howItWorks: 'The ADAG study established the relationship eAG (mg/dL) = 28.7 × A1C − 46.7, which the American Diabetes Association endorses; dividing by 18 converts to mmol/L, since glucose has a molar mass that makes 18 mg/dL equal one mmol/L. The IFCC conversion is a separate linear relationship, (A1C% − 2.15) × 10.929, giving mmol/mol. The two scales are offset rather than scaled: 7% NGSP is 53 mmol/mol IFCC, and a lab reporting 53 is reporting the same result in different units. A1C reflects average glucose over roughly the lifespan of a red blood cell, about two to three months, weighted toward the most recent weeks.',
       example: 'An A1C of 7.0% converts to an estimated average glucose of 154.2 mg/dL, which is 8.6 mmol/L, and to 53 mmol/mol on the IFCC scale. At 5.7% — the top of the normal range — the figures are 116.9 mg/dL, 6.5 mmol/L and 39 mmol/mol. At 6.5%, the diabetes threshold, they are 139.9 mg/dL, 7.8 mmol/L and 48 mmol/mol.',
@@ -948,7 +1161,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmi-calculator', 'water-intake-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-06' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'lean-body-mass',
@@ -1034,6 +1247,27 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Time to goal at a fixed daily deficit',
+          columns: [
+            'Current (kg)',
+            'Goal (kg)',
+            'Deficit (kcal/day)',
+            'To lose (kg)',
+            'Days',
+            'Weeks',
+            'Total deficit (kcal)',
+          ],
+          rows: [
+            ['80', '70', '500', '10', '154', '22.0', '77,000'],
+            ['90', '80', '750', '10', '103', '14.7', '77,000'],
+            ['65', '60', '300', '5', '128', '18.3', '38,500'],
+            ['100', '85', '1000', '15', '116', '16.5', '115,500'],
+          ],
+          note: 'The tool values a kilogram of body mass at 7,700 kcal, so days = kilograms to lose × 7,700 ÷ daily deficit. Doubling the deficit halves the time on paper, but the estimate assumes the deficit stays constant as weight falls, which it does not — maintenance energy drops with body mass.',
+        },
+      ],
       intro: 'The Calorie Deficit Calculator turns a weight-loss target and a daily deficit into a timeline, converting kilograms of fat into the calories they represent and dividing by the deficit you can sustain. It reports the total energy gap, the days and the weeks, which is the form a plan is actually made in.',
       howItWorks: 'A kilogram of body fat stores roughly 7,700 kcal, so losing 10 kg requires a cumulative deficit of about 77,000 kcal. Dividing that by a daily deficit gives the number of days; dividing again by seven gives weeks. The 7,700 figure is an approximation drawn from the energy density of fat tissue, and it overstates the cost slightly as you get leaner, because some of the lost mass is lean tissue and because a smaller body burns fewer calories. That is why real timelines tend to run a little longer than the arithmetic predicts, and why a fixed deficit produces slower loss over time.',
       example: 'Losing 10 kg at a 500 kcal daily deficit needs 10 × 7,700 = 77,000 kcal of cumulative deficit, which at 500 a day is 154 days — about 22 weeks, or roughly five months. Halving the deficit to 250 kcal doubles the timeline to 308 days. Raising it to 750 kcal brings it to 103 days, but that is a steeper deficit than most people sustain without hunger and muscle loss.',
@@ -1058,7 +1292,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmr-calculator', 'protein-intake-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-06' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'body-surface-area',
@@ -1086,6 +1320,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Body surface area by weight and height',
+          columns: ['Weight (kg)', 'Height (cm)', 'BSA (m²)'],
+          rows: [
+            ['60', '160', '1.63'],
+            ['70', '175', '1.84'],
+            ['80', '180', '2.00'],
+            ['90', '185', '2.15'],
+            ['100', '190', '2.30'],
+          ],
+          note: 'The Mosteller formula is √(weight × height ÷ 3,600), which is what the calculator applies. A typical adult is about 1.7 m²; BSA is used for chemotherapy dosing and cardiac index, not for judging body composition.',
+        },
+      ],
       intro: 'The Body Surface Area Calculator estimates total skin surface area from height and weight using the Mosteller formula. BSA is the number clinicians use when a drug dose or a physiological measurement needs to scale with body size rather than with weight alone.',
       howItWorks: 'Mosteller\u2019s formula is BSA = √(height in cm × weight in kg / 3600). It needs only two measurements, which is why it became the default in clinical practice, and it tracks more elaborate formulas closely for most adults. Body surface area scales less steeply than weight, so a person twice as heavy does not have twice the skin area — which is exactly why some drug doses are written per m² instead of per kg.',
       example: 'For 175 cm and 70 kg: 175 × 70 = 12,250, divided by 3,600 gives 3.403, and the square root is 1.84 m². At 90 kg the figure rises to 2.09 m², and at 50 kg it falls to 1.56 m². The reference adult of 70 kg and 175 cm is often quoted as 1.73 m² in clinical literature, so a result of 1.84 m² is at the upper end of typical.',
@@ -1106,7 +1354,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmi-calculator', 'lean-body-mass-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-29' },
   },
   {
     id: 'vo2-max',
@@ -1134,6 +1382,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: '1.5-mile run time to VO2 max',
+          columns: ['1.5-mile time (min)', 'Estimated VO2 max'],
+          rows: [
+            ['9', '57.2'],
+            ['10', '51.8'],
+            ['11', '47.4'],
+            ['12', '43.8'],
+            ['13', '40.7'],
+            ['15', '35.7'],
+          ],
+          note: 'The estimate is 483 ÷ minutes + 3.5, the formula the calculator applies to the 1.5-mile (2.4 km) run test. It is a field estimate for that distance, not a lab measurement, and it assumes a maximal effort over the full 2.4 km.',
+        },
+      ],
       intro: 'The VO2 Max Estimator turns a hard 1.5-mile (2.4 km) run into an estimate of your maximal oxygen uptake, the standard measure of aerobic fitness. Faster times mean a higher number, and the estimate is comparable with the laboratory values quoted in training books and race-pace tables.',
       howItWorks: 'The calculator applies the Cooper 1.5-mile equation: 483 divided by the run time in minutes, plus 3.5 for the oxygen you use at rest. Seconds are converted to a fraction of a minute first, so 12 minutes 30 seconds is treated as 12.5. The equation is calibrated for that exact distance at maximal effort, which is why a time from another distance cannot simply be substituted.',
       example: 'A 1.5-mile run in 12 minutes 00 seconds: 483 / 12 = 40.25, plus 3.5 gives 43.75 ml/kg/min. The same distance in 15 minutes gives 483 / 15 + 3.5 = 35.7, and an elite 9-minute run gives 57.2 — the steep curve is why a minute either way moves the estimate so much.',
@@ -1153,7 +1416,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['target-heart-rate-calculator', 'calories-burned-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'carb-intake',
@@ -1183,6 +1446,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Daily carbohydrate target at 4 g per kg',
+          columns: ['Body weight (kg)', 'Carbs (g)', 'Carb calories', 'Per meal (4 meals)'],
+          rows: [
+            ['50', '200', '800', '50.0'],
+            ['60', '240', '960', '60.0'],
+            ['70', '280', '1,120', '70.0'],
+            ['80', '320', '1,280', '80.0'],
+            ['90', '360', '1,440', '90.0'],
+          ],
+          note: 'Grams are weight × grams per kg, calories multiply by 4 kcal per gram, and the meal column divides by four — the three formulas the tool runs. At 4 g/kg a 70 kg person takes 1,120 kcal from carbohydrate, which has to fit inside the daily calorie budget alongside protein and fat.',
+        },
+      ],
       intro: 'The Carb Intake Calculator sets a daily carbohydrate target from your body weight and a grams-per-kilogram figure chosen for your training load. It turns a range from sports-nutrition guidance into a single number, and shows what that number costs in calories and how it divides across meals.',
       howItWorks: 'Body weight in kilograms is multiplied by grams per kilogram to give the daily total. That figure is multiplied by 4 — the energy in one gram of carbohydrate — to show how much of the day\u2019s calorie budget it consumes, and divided by four to suggest a per-meal share. The grams-per-kilogram input is the only judgement in the calculation: sedentary adults sit around 2-3, moderate training at 4-6, and heavy endurance work at 6-10.',
       example: 'A 70 kg runner at 5 g/kg needs 350 g of carbohydrate a day, which is 1,400 kcal — about 70% of a 2,000 kcal diet, and 88 g per meal across four meals. At 3 g/kg the same person needs 210 g and 840 kcal, a much easier fit alongside protein and fat. A 90 kg endurance athlete at 8 g/kg is at 720 g and 2,880 kcal, which only works with a large total intake.',
@@ -1206,7 +1483,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['tdee-calculator', 'protein-intake-calculator', 'macro-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'fat-intake',
@@ -1235,6 +1512,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Fat grams at 2,000 kcal a day',
+          columns: ['Fat share of calories', 'Fat (g)', 'Fat calories'],
+          rows: [
+            ['20%', '44', '400'],
+            ['25%', '56', '500'],
+            ['30%', '67', '600'],
+            ['35%', '78', '700'],
+          ],
+          note: 'Fat supplies 9 kcal per gram, so grams are calories × share ÷ 9 — the formula the calculator uses. Most guidelines place total fat at 20–35% of calories, with saturated fat under 10%.',
+        },
+      ],
       intro: 'The Daily Fat Intake Calculator converts a fat percentage into grams per day. Fat is the most calorie-dense macronutrient at 9 kcal per gram, so a percentage target on a food label or diet plan is easier to follow once it becomes a daily gram figure.',
       howItWorks: 'Calories are multiplied by the fat percentage to give the calories that should come from fat, and that figure is divided by 9, the energy in one gram of fat. The second result simply repeats the calorie figure, which is useful when comparing a gram target against a food label that lists fat calories directly.',
       example: 'On 2,000 kcal at 30% fat: 2,000 x 0.30 = 600 kcal from fat, and 600 / 9 = 66.7 grams. Dropping to 25% gives 500 kcal and 55.6 grams; raising to 35% gives 700 kcal and 77.8 grams. The same 30% on a 2,500 kcal diet is 83.3 grams.',
@@ -1255,7 +1545,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['tdee-calculator', 'protein-intake-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'macro-calculator',
@@ -1288,6 +1578,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Grams from calorie splits',
+          columns: ['Calories', 'Split (P/C/F)', 'Protein', 'Carbs', 'Fat', 'Calories from split'],
+          rows: [
+            ['2,000', '30/40/30', '150', '200', '67', '2,000'],
+            ['2,000', '40/30/30', '200', '150', '67', '2,000'],
+            ['2,500', '30/40/30', '188', '250', '83', '2,500'],
+            ['1,800', '30/50/20', '135', '225', '40', '1,800'],
+          ],
+          note: 'Protein and carbohydrate grams are calories × share ÷ 4, and fat grams are calories × share ÷ 9 — the energy densities the calculator applies. The last column exists as a check: if it does not match the calorie target, the three percentages do not add to 100.',
+        },
+      ],
       intro: 'The Complete Macro Calculator splits a daily calorie target into protein, carbohydrate and fat grams. It converts the percentage split on a diet plan into the three numbers you actually weigh and log, and it shows how many calories the split really adds up to.',
       howItWorks: 'Each percentage is applied to the daily calorie target to give the calories from that macronutrient, then divided by its energy value: 4 kcal per gram for protein and carbohydrate, 9 for fat. The fourth result adds the three percentages together and applies that total to the calorie target. If the split totals 100%, this equals the calorie target; if it totals 110%, it shows 10% more calories than intended, which is the arithmetic slips most often missed.',
       example: '2,500 kcal split 30% protein, 40% carbs and 30% fat: protein is 2,500 × 0.30 / 4 = 187.5 g, carbs 2,500 × 0.40 / 4 = 250 g, and fat 2,500 × 0.30 / 9 = 83.3 g. The split totals 100%, so Calories from Split reads 2,500. Setting protein to 40% and leaving the others alone gives 2,750 kcal — a 250 kcal overshoot that the gram figures alone would not reveal.',
@@ -1312,7 +1615,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['tdee-calculator', 'protein-intake-calculator', 'carb-intake-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-29' },
   },
   {
     id: 'sleep-debt',
@@ -1343,6 +1646,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Sleep debt over seven nights against an 8-hour target',
+          columns: ['Average sleep', 'Nightly shortfall', 'Total debt', 'Recovery nights'],
+          rows: [
+            ['6.0', '2.0', '14.0', '7'],
+            ['6.5', '1.5', '10.5', '6'],
+            ['7.0', '1.0', '7.0', '4'],
+            ['7.5', '0.5', '3.5', '2'],
+          ],
+          note: 'Debt is the nightly shortfall multiplied by the days in deficit, and recovery nights divide that by the 2 extra hours a night the tool assumes. Sleeping more than the target produces a shortfall of zero rather than a credit, because the model does not treat surplus sleep as repayment.',
+        },
+      ],
       intro: 'The Sleep Debt Calculator multiplies a nightly shortfall by the number of nights it has run to give the total hours owed, plus the number of nights needed to repay it at two extra hours a night. It puts a figure on something that is otherwise easy to wave away, because the deficit accumulates faster than it feels like it does.',
       howItWorks: 'Target sleep minus average actual sleep gives the shortfall for one night, floored at zero so a surplus night does not offset a deficit. Multiplying by the days in the window gives total debt, and dividing that debt by two gives the recovery nights required at an extra two hours each. The window matters: a 7-day figure describes last week, not a permanent biological account.',
       example: 'Targeting 8 hours but averaging 6.5 over 7 days: the shortfall is 1.5 hours a night and the debt is 10.5 hours. At two extra hours a night that takes six nights to clear. Over 14 days at the same rate the debt reaches 21 hours, which is why a single lie-in cannot undo a fortnight of short sleep.',
@@ -1366,7 +1682,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['sleep-cycle-calculator', 'sleep-hours-calculator', 'caffeine-limit-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-05' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.75, updatedAt: '2026-11-29' },
   },
   {
     id: 'body-frame-size',
@@ -1395,6 +1711,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Height-to-wrist ratio',
+          columns: ['Wrist (cm)', 'Height (cm)', 'Ratio'],
+          rows: [
+            ['15', '160', '10.67'],
+            ['16', '170', '10.63'],
+            ['17', '175', '10.29'],
+            ['18', '180', '10.00'],
+            ['19', '185', '9.74'],
+          ],
+          note: 'The ratio is height divided by wrist circumference, so a smaller number means a thicker wrist relative to height and therefore a larger frame. The cut-offs are population conventions rather than measurements, and frame size says nothing about body fat or fitness.',
+        },
+      ],
       intro: 'The Body Frame Size Calculator compares your height with your wrist circumference to classify your frame as small, medium or large. Frame size is bone structure, not body composition, and it explains why two people of the same height can have different healthy weight ranges without either being over- or under-weight.',
       howItWorks: 'Height in centimetres is divided by wrist circumference in centimetres, giving a ratio with no units. For men, above 10.4 indicates a small frame, 9.6 to 10.4 a medium frame, and below 9.6 a large frame. For women the bands shift up because average wrist circumference is smaller relative to height: above 11.0 small, 10.1 to 11.0 medium, below 10.1 large. The inversion catches people out — a bigger number means a smaller frame, because a narrow wrist divided into a fixed height gives a larger quotient. The wrist is used because it is a bony site with very little subcutaneous fat, so the tape measures structure rather than today diet.',
       example: 'A 175 cm man with a 17 cm wrist has a ratio of 175 / 17 = 10.29, which sits inside the medium band of 9.6 to 10.4. The same height with a 15.5 cm wrist gives 11.29 — a small frame — while a 19 cm wrist gives 9.21, a large frame. For a 165 cm woman, a 15 cm wrist gives 11.0, right at the small/medium boundary, and a 17 cm wrist gives 9.71, which is a large frame.',
@@ -1416,7 +1746,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['ideal-weight-calculator', 'bmi-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-06' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'metabolic-age',
@@ -1518,6 +1848,21 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Daily caffeine cap by body weight',
+          columns: ['Weight (kg)', 'Limit (mg)', '240 ml coffees'],
+          rows: [
+            ['50', '150', '1.5'],
+            ['60', '180', '1.8'],
+            ['70', '210', '2.1'],
+            ['80', '240', '2.4'],
+            ['100', '300', '3.0'],
+            ['140', '400', '4.0'],
+          ],
+          note: 'The calculator takes the lower of 3 mg per kg and the 400 mg general adult ceiling, so the cap stops rising at about 133 kg. The coffee column assumes 100 mg a cup; a large filter coffee or an energy drink can carry 150–200 mg in one serving.',
+        },
+      ],
       intro: 'The Caffeine Intake Limit Calculator gives the daily caffeine ceiling that applies to you, using the 3 mg per kilogram of body weight guidance and the 400 mg daily cap for healthy adults. The lower of the two always wins, so a very heavy person still stops at 400 mg.',
       howItWorks: 'Weight in kilograms is multiplied by 3 to get a weight-based limit in milligrams. That figure is then compared with the 400 mg general ceiling for healthy adults and the calculator reports whichever is lower. A second result divides the answer by 100 mg, the approximate caffeine in a cup of filter coffee, to put the number in cups rather than milligrams.',
       example: 'A 70 kg adult: 70 x 3 = 210 mg, which is below the 400 mg cap, so 210 mg is the answer — about two 100 mg cups of coffee. At 90 kg the weight-based figure is 270 mg. From about 134 kg the calculation would pass 400 mg, so the cap takes over and the limit stays at 400 mg.',
@@ -1538,7 +1883,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['bmr-calculator', 'water-intake-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-29' },
   },
   {
     id: 'body-type',
@@ -1568,6 +1913,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Wrist and ankle ratios at a 17 cm wrist and 23 cm ankle',
+          columns: ['Height (cm)', 'Wrist ratio', 'Ankle ratio'],
+          rows: [
+            ['160', '10.63%', '14.37%'],
+            ['170', '10.00%', '13.53%'],
+            ['175', '9.71%', '13.14%'],
+            ['180', '9.44%', '12.78%'],
+          ],
+          note: 'The tool divides each circumference by height and reports a percentage, so a larger ratio means a heavier frame for that height. Frame size says nothing about body fat or fitness, and most people fall between the tidy categories used in textbooks.',
+        },
+      ],
       intro: 'The Body Type Calculator expresses your wrist and ankle circumference as a percentage of your height. Those two ratios are the measurement behind everyday talk of a small, medium or large frame — the frame that somatotype language (ectomorph, mesomorph, endomorph) loosely refers to.',
       howItWorks: 'Each circumference is divided by height in the same unit and multiplied by 100, giving a percentage of height. Wrist and ankle are used because they carry very little fat, so their girth tracks bone and joint size rather than body composition. The two ratios are reported separately rather than collapsed into a score, because a large wrist with narrow ankles is a real pattern and a single averaged number would hide it.',
       example: 'A 175 cm person with a 17 cm wrist and 23 cm ankle: 17 / 175 x 100 = 9.71% and 23 / 175 x 100 = 13.14%. At the same height, a 15.5 cm wrist gives 8.86% and a 19 cm wrist gives 10.86% — the range the terms small and large frame are describing.',
@@ -1589,7 +1947,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['body-fat-calculator', 'bmi-calculator', 'body-frame-size-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-04' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.65, updatedAt: '2026-11-29' },
   },
   {
     id: 'ideal-body-fat',
@@ -1978,6 +2336,18 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ConceptionCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Conception date working back from a due date',
+          columns: ['Due date', 'Conception', 'Window opens', 'Window closes', 'Last period'],
+          rows: [
+            ['2027-01-01', '2026-04-10', '2026-04-05', '2026-04-11', '2026-03-27'],
+            ['2027-03-15', '2026-06-22', '2026-06-17', '2026-06-23', '2026-06-08'],
+            ['2026-12-25', '2026-04-03', '2026-03-29', '2026-04-04', '2026-03-20'],
+          ],
+          note: 'A due date is 280 days after the last period and 266 days after conception, which is the subtraction the tool performs. The window opens five days before conception because sperm survive that long, and closes a day after because the egg is fertilisable for roughly 12–24 hours.',
+        },
+      ],
       intro:
         'The Conception Date Calculator estimates the date of fertilisation from either an estimated due date or the first day of your last period. It also shows the intercourse window that could have led to conception, plus the implied last period and due date.',
       howItWorks:
@@ -2052,7 +2422,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['due-date-calculator', 'ovulation-calculator', 'date-difference-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'pregnancy-week',
@@ -2311,6 +2681,20 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'MAP and pulse pressure from a blood-pressure reading',
+          columns: ['Systolic', 'Diastolic', 'MAP', 'Pulse pressure', 'Diastolic share of MAP'],
+          rows: [
+            ['120', '80', '93.33', '40', '85.71%'],
+            ['140', '90', '106.67', '50', '84.38%'],
+            ['90', '60', '70.00', '30', '85.71%'],
+            ['160', '100', '120.00', '60', '83.33%'],
+            ['100', '70', '80.00', '30', '87.50%'],
+          ],
+          note: 'MAP is diastolic + one third of the pulse pressure, and pulse pressure is systolic − diastolic. Because two thirds of the weight sits on the diastolic figure, a reading of 160/100 has a MAP of 120 even though the systolic number is only 60% higher than the 100 diastolic.',
+        },
+      ],
       intro:
         'The Mean Arterial Pressure Calculator converts a systolic and diastolic reading into mean arterial pressure and pulse pressure. MAP approximates the average pressure in the arteries during one cardiac cycle and is used in critical care to judge organ perfusion.',
       howItWorks:
@@ -2380,7 +2764,7 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['blood-pressure-calculator', 'target-heart-rate-calculator', 'waist-to-height-ratio-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'pack-years',
@@ -2434,6 +2818,19 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Pack-years and total exposure',
+          columns: ['Cigarettes/day', 'Years', 'Pack-years', 'Total cigarettes', 'Packs/year', 'Cigarettes/year'],
+          rows: [
+            ['20', '30', '30.0', '219,000', '365', '7,300'],
+            ['10', '20', '10.0', '73,000', '183', '3,650'],
+            ['30', '40', '60.0', '438,000', '548', '10,950'],
+            ['15', '25', '18.8', '136,875', '274', '5,475'],
+          ],
+          note: 'Pack-years are cigarettes per day ÷ 20 × years smoked, so 10 a day for 20 years and 20 a day for 10 years both give 10 pack-years. The totals use 365 days a year rather than 365.25, which is why 20 a day for 30 years shows 219,000 cigarettes.',
+        },
+      ],
       intro:
         'The Pack Years Calculator converts cigarettes per day and years smoked into pack-years, the standard summary of cumulative smoking exposure. It also reports total cigarettes and packs per year so the history is easy to check.',
       howItWorks:
@@ -2503,6 +2900,6 @@ export const HEALTH_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['alcohol-units-calculator', 'bmi-calculator', 'blood-pressure-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.82, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.82, updatedAt: '2026-12-03' },
   }
 ];

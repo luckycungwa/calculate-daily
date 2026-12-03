@@ -114,6 +114,29 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'GolfHandicapCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Score differentials from score, course rating and slope',
+          columns: ['Score', 'Course rating', 'Slope rating', 'Differential'],
+          rows: [
+            ['85', '72', '113', '13.0'],
+            ['92', '74', '125', '16.3'],
+            ['78', '70', '120', '7.5'],
+            ['88', '73', '113', '15.0'],
+          ],
+          note: 'A differential is (score − course rating) × 113 ÷ slope rating, which puts every round on the same scale regardless of how hard the course is. Shooting 92 off a 74 rating on a 125-slope course is a 16.3 differential, worse than 88 off 73 on a 113-slope course at 15.0, even though the raw score is lower.',
+        },
+        {
+          caption: 'Handicap Index from a set of differentials',
+          columns: ['Differentials', 'Rounds counted', 'Lowest used', 'Adjustment', 'Index'],
+          rows: [
+            ['12.4, 14.1, 10.8', '3', '1', '−2.0', '8.8'],
+            ['12.4, 14.1, 10.8, 13.6, 11.9, 15.2, 9.7', '7', '2', '0.0', '10.3'],
+            ['8.2, 9.4, 7.8, 10.1, 9.9, 8.8, 11.2, 9.1', '8', '2', '0.0', '8.0'],
+          ],
+          note: 'The index averages the lowest differentials under the WHS table — one from three rounds with a −2.0 adjustment, two from five to eight rounds with no adjustment — then rounds to one decimal. Three rounds produce an index only because the table allows it; below three rounds no index is issued at all.',
+        },
+      ],
       intro:
         'The Golf Handicap Calculator converts a score into a score differential using the course rating and slope, then builds a Handicap Index from your recent differentials. It applies the World Handicap System rule that counts only your best rounds from the most recent 20.',
       howItWorks:
@@ -183,7 +206,7 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['percentage-calculator', 'mean-median-mode-calculator', 'confidence-interval-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'pet-calorie',
@@ -206,6 +229,20 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'PetCalorieCalculator',
     content: {
+      tables: [
+        {
+          caption: 'Resting and daily calories by weight and life stage',
+          columns: ['Weight (kg)', 'Species', 'Life stage', 'Resting (kcal)', 'Daily (kcal)'],
+          rows: [
+            ['10', 'Dog', 'Neutered', '394', '630'],
+            ['25', 'Dog', 'Weight loss', '783', '783'],
+            ['15', 'Dog', 'Senior', '534', '747'],
+            ['4.5', 'Cat', 'Neutered', '216', '260'],
+            ['3', 'Cat', 'Growth', '160', '399'],
+          ],
+          note: 'Resting energy requirement is 70 × body weight in kilograms^0.75, and daily energy multiplies that by the life-stage factor the tool applies — 1.6 for a neutered dog, 1.0 for weight loss, 1.4 for a senior dog, 1.2 for a neutered cat and 2.5 for growth. These are starting points for a feeding trial, not a prescription.',
+        },
+      ],
       intro:
         'The Pet Calorie Calculator estimates resting energy requirement and daily maintenance calories for a dog or cat. It uses body weight and a life-stage factor, and shows a practical range plus a treat allowance so the number can be used for feeding rather than just displayed.',
       howItWorks:
@@ -275,7 +312,7 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['dog-age-calculator', 'pet-food-calculator', 'ideal-weight-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'aquarium-volume',
@@ -352,6 +389,18 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Gross and net water volume after substrate and decor',
+          columns: ['Tank (cm)', 'Gross (L)', 'Net (L)', 'US gallons', 'UK gallons'],
+          rows: [
+            ['100×50×50', '250.00', '202.50', '53.49', '44.54'],
+            ['60×30×30', '54.00', '46.17', '12.20', '10.16'],
+            ['120×45×60', '324.00', '238.68', '63.05', '52.50'],
+          ],
+          note: 'Gross volume is length × width × height ÷ 1,000. Net volume subtracts the substrate depth from the height and then removes the decor displacement percentage, which is why a tank sold as 250 litres holds about 202 litres of water once 5 cm of substrate and 10% displacement are counted.',
+        },
+      ],
       intro:
         'The Aquarium Volume Calculator works out how much water a tank actually holds, not just the outside dimensions. It subtracts the substrate layer and a displacement allowance for rock and decoration, then reports litres, US gallons, UK gallons, and the weight of the water.',
       howItWorks:
@@ -418,7 +467,7 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['pond-volume-calculator', 'volume-converter', 'room-volume-calculator', 'solid-volume-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-28' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-12-03' },
   },
   {
     id: 'fertilizer',
@@ -633,6 +682,18 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Pond volume with a shape factor for irregular edges',
+          columns: ['Length × width × depth (m)', 'Shape factor', 'Volume (m³)', 'Litres', 'US gallons'],
+          rows: [
+            ['5×3×1.5', '0.80', '18.00', '18,000', '4,755'],
+            ['8×4×2', '0.90', '57.60', '57,600', '15,216'],
+            ['3×2×1', '0.70', '4.20', '4,200', '1,110'],
+          ],
+          note: 'Volume is length × width × average depth × shape factor, and one cubic metre is 1,000 litres and about 264.17 US gallons. The shape factor exists because a pond is rarely a true rectangle; 0.8 is a reasonable starting point for a rounded or kidney-shaped pond.',
+        },
+      ],
       intro:
         'The Pond Volume Calculator estimates how much water a pond holds from its average length, width, and depth, with a shape factor for irregular outlines. The result is given in cubic metres, litres, US gallons, and tonnes of water, which are the units used for pumps, filters, and treatments.',
       howItWorks:
@@ -699,7 +760,7 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['aquarium-volume-calculator', 'volume-converter', 'gravel-calculator', 'solid-volume-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-11-28' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'salary-increase',
@@ -890,6 +951,18 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
     },
     content: {
+      tables: [
+        {
+          caption: 'Itemised move costs at different distances',
+          columns: ['Distance (km)', 'Transport', 'Labour', 'Packing and extras', 'Total', 'Cost per km'],
+          rows: [
+            ['500', '$1,200', '$400', '$400', '$2,000', '$4.00'],
+            ['100', '$450', '$225', '$150', '$825', '$8.25'],
+            ['1200', '$2,510', '$660', '$950', '$4,120', '$3.43'],
+          ],
+          note: 'Transport is the base fee plus distance × rate, labour is hours × hourly rate, and packing, supplies and other costs are added separately. Cost per kilometre falls as the distance grows because the base fee and labour are spread over more kilometres — a short move is expensive per km without being expensive in total.',
+        },
+      ],
       intro:
         'The Moving Cost Calculator itemises a move into transport, labour, and extras, then totals it and shows the cost per kilometre. It is built for comparing quotes or building your own estimate rather than accepting a single lump sum.',
       howItWorks:
@@ -956,7 +1029,7 @@ export const SPORTS_AND_HOME_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['salary-increase-calculator', 'fuel-cost-calculator', 'car-depreciation-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.8, updatedAt: '2026-12-03' },
   },
   {
     id: 'swim-pace',

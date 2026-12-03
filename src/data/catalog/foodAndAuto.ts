@@ -139,6 +139,19 @@ export const FOOD_AND_AUTO_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'ButterConverter',
     content: {
+      tables: [
+        {
+          caption: 'Butter equivalents, with one stick at 113.4 g',
+          columns: ['Amount', 'Grams', 'Sticks', 'Cups', 'Tablespoons', 'Ounces'],
+          rows: [
+            ['1 stick', '113.4', '1.00', '0.50', '8.00', '4.00'],
+            ['1 cup', '226.8', '2.00', '1.00', '16.00', '8.00'],
+            ['1 tbsp', '14.2', '0.13', '0.06', '1.00', '0.50'],
+            ['100 g', '100.0', '0.88', '0.44', '7.05', '3.53'],
+          ],
+          note: 'Every unit is derived from grams, with one US stick fixed at 113.4 g, a cup at two sticks, a tablespoon at one eighth of a stick and an ounce at 28.35 g. European butter blocks are usually sold by 250 g, which is a little over two US sticks.',
+        },
+      ],
       intro:
         'The Butter Converter translates a quantity of butter between the units recipes actually use: US sticks, cups, tablespoons, teaspoons, grams, and ounces. It is built for the moment a European recipe says 250 g and the wrapper in your fridge is marked in sticks.',
       howItWorks:
@@ -205,7 +218,7 @@ export const FOOD_AND_AUTO_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['ingredient-weight-converter', 'cups-to-grams-calculator', 'recipe-scaling-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.85, updatedAt: '2026-11-29' },
   },
   {
     id: 'flour',
@@ -228,6 +241,20 @@ export const FOOD_AND_AUTO_CALCULATORS: CalculatorMeta[] = [
     kind: 'custom',
     componentId: 'FlourConverter',
     content: {
+      tables: [
+        {
+          caption: 'Grams per cup by flour type',
+          columns: ['Flour', 'Grams per cup', 'Half cup (g)', 'Quarter cup (g)', 'Two cups (g)'],
+          rows: [
+            ['All-purpose', '120', '60', '30.0', '240'],
+            ['Bread', '127', '64', '31.8', '254'],
+            ['Cake', '114', '57', '28.5', '228'],
+            ['Whole-wheat', '120', '60', '30.0', '240'],
+            ['Self-raising', '120', '60', '30.0', '240'],
+          ],
+          note: 'Each flour type has a fixed grams-per-cup density in the tool, and every other figure is a simple multiple of it. Bread flour is the densest at 127 g a cup and cake flour the lightest at 114 g, which is why swapping flours by volume changes the amount of flour in a recipe by more than 10%.',
+        },
+      ],
       intro:
         'The Flour Converter converts between cups and grams for all-purpose, bread, cake, whole-wheat, and self-raising flour. Each type has its own weight per cup, because milling, protein content, and particle size all change how much flour fits in the same volume.',
       howItWorks:
@@ -294,7 +321,7 @@ export const FOOD_AND_AUTO_CALCULATORS: CalculatorMeta[] = [
       ],
       related: ['ingredient-weight-converter', 'cups-to-grams-calculator', 'pizza-dough-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-10-26' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.9, updatedAt: '2026-12-03' },
   },
   {
     id: 'oven-temperature',
