@@ -2207,11 +2207,11 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
     componentId: 'SolidVolumeCalculator',
     content: {
       intro:
-        'Find the geometric volume of a cube, rectangular prism, sphere, cylinder, or cone. Enter dimensions in one selected linear unit; the answer is expressed in that unit cubed.',
+        'Find the volume of a cube, rectangular prism, sphere, cylinder or cone from its dimensions, in cubic units of whichever length unit you enter. The page also carries the formula, a worked example and the conversion factors for turning a volume into liters, milliliters or gallons.',
       howItWorks:
-        'Choose a solid and enter its required dimensions. The calculator applies the corresponding geometric formula: for example, a cylinder uses V = πr²h and a cone uses one-third of that cylinder volume. It does not estimate material quantities or account for waste.',
+        'Pick the solid, enter its dimensions in one linear unit, and the calculator applies that solid\'s geometric formula: a cube uses s³, a prism l × w × h, a sphere 4πr³/3, a cylinder πr²h and a cone one third of the cylinder volume. The answer is in the same unit cubed, so centimeters in gives cubic centimeters out. Capacity conversions then use the exact identities 1 cm³ = 1 mL and 1,000 cm³ = 1 L.',
       example:
-        'A cylinder with radius 2 cm and height 5 cm has volume π × 2² × 5 = 20π ≈ 62.83 cm³. The displayed unit is cubic centimetres because the input dimensions are in centimetres.',
+        'A cylinder of radius 2 cm and height 5 cm holds π × 2² × 5 = 20π ≈ 62.83 cm³, which is 62.83 mL. The same cylinder at 10 cm radius and 20 cm height holds 6,283.19 cm³, or 6.283 L. A sphere of radius 3 cm is 113.10 cm³.',
       formulas: [
         { label: 'Cube', expression: 'V = s³' },
         { label: 'Rectangular prism', expression: 'V = lwh' },
@@ -2228,29 +2228,55 @@ export const MATH_CALCULATORS: CalculatorMeta[] = [
         { slug: 'graphing-calculator', step: 'Plot explicit functions that describe a two-dimensional cross-section.' },
       ],
       faqs: [
-        { q: 'What is the difference between volume and surface area?', a: 'Volume measures the three-dimensional space inside a solid and uses cubic units. Surface area measures the total area of its outside faces or curved surface and uses square units.' },
-        { q: 'Can I mix centimetres and metres for dimensions?', a: 'No. Convert every dimension to the same linear unit first. The result is displayed in the selected unit cubed.' },
-        { q: 'Does this estimate gravel, concrete, or material needed?', a: 'No. It calculates ideal geometric volume only. Construction estimates may require shape-specific adjustments, depth, compaction, waste, and product coverage.' },
-        { q: 'What if my shape is not on the list?', a: 'Split it into shapes that are. An L-shaped room is two prisms, a capsule is a cylinder plus two half-spheres, and a frustum (a cone with the top cut off) is a whole cone minus the missing tip.' }
+        { q: 'What is the difference between volume and surface area?', a: 'Volume is the space inside a solid and is measured in cubic units; surface area is the area of its outside and is measured in square units. A 10 cm cube has a volume of 1,000 cm³ and a surface area of 600 cm².' },
+        { q: 'How do I convert cm³ to liters?', a: 'Divide by 1,000. 2,500 cm³ is 2.5 L. The identity holds exactly because a liter is defined as one cubic decimetre, which is 1,000 cm³.' },
+        { q: 'How many liters are in a cubic meter?', a: '1,000 liters. A cubic meter is 100 cm on each side, so it is 100³ = 1,000,000 cm³, and at 1,000 cm³ per liter that is 1,000 L.' },
+        { q: 'Can I mix centimeters and meters for the dimensions?', a: 'No. Convert every dimension to the same unit first, or the result will be wrong by a factor of 100 for each mismatched dimension. The calculator reports the answer in the unit you selected.' },
+        { q: 'What is the volume of a sphere with radius 10 cm?', a: '4π × 10³ / 3 = 4,188.79 cm³, or 4.189 L. Doubling the radius to 20 cm multiplies the volume by eight, to 33,510 cm³.' },
+        { q: 'Does this estimate gravel, concrete or paint?', a: 'No. It gives ideal geometric volume. Material estimates need shape adjustments, compaction, waste and product coverage, which is why the construction calculators exist separately.' },
+        { q: 'What if my shape is not listed?', a: 'Split it into shapes that are. An L-shaped room is two prisms, a capsule is a cylinder plus two half-spheres, and a frustum is a whole cone minus the missing tip.' },
       ],
       tables: [
         {
-          caption: 'Each solid worked through with real dimensions',
-          columns: ['Solid', 'Formula', 'Dimensions used', 'Volume'],
+          caption: 'Volume formulas with a worked example for each solid',
+          columns: ['Solid', 'Formula', 'Example dimensions', 'Volume'],
           rows: [
-            ['Cube', 'V = s³', 's = 5 cm', '125 cm³'],
-            ['Rectangular prism', 'V = lwh', '5 x 4 x 3 cm', '60 cm³'],
-            ['Sphere', 'V = 4πr³ / 3', 'r = 3 cm', '113.10 cm³'],
-            ['Cylinder', 'V = πr²h', 'r = 2, h = 5 cm', '62.83 cm³'],
-            ['Cone', 'V = πr²h / 3', 'r = 2, h = 5 cm', '20.94 cm³'],
-            ['Square pyramid', 'V = a²h / 3', 'a = 4, h = 6 cm', '32 cm³'],
+            ['Cube', 'V = s³', 'side 4 cm', '64 cm³'],
+            ['Rectangular prism', 'V = l × w × h', '5 × 3 × 2 cm', '30 cm³'],
+            ['Sphere', 'V = 4πr³ / 3', 'radius 3 cm', '113.10 cm³'],
+            ['Cylinder', 'V = πr²h', 'radius 2 cm, height 5 cm', '62.83 cm³'],
+            ['Cone', 'V = πr²h / 3', 'radius 2 cm, height 6 cm', '25.13 cm³'],
           ],
-          note: 'Each row is evaluated with the same formula the calculator uses, at the dimensions shown. A cone is exactly one third of the cylinder with the same radius and height, which is why its row is 62.83 / 3.',
+          note: 'Every example uses the same formula the calculator runs. The cone is exactly one third of a cylinder with the same radius and height, which is the quickest way to sanity-check a result.',
+        },
+        {
+          caption: 'Converting a volume between cubic and capacity units',
+          columns: ['From', 'Equals', 'Note'],
+          rows: [
+            ['1 cm³', '1 milliliter (mL)', '—'],
+            ['1,000 cm³', '1 liter (L)', '—'],
+            ['1 m³', '1,000 liters', '—'],
+            ['1 liter', '1,000 cm³', '—'],
+            ['1 cubic foot', '28.3168 liters', '—'],
+            ['1 US gallon', '3.78541 liters', '—'],
+            ['1 Imperial gallon', '4.54609 liters', '—'],
+          ],
+          note: 'Cubic centimeters and milliliters are identical by definition, and a cubic meter is 1,000 liters. US and Imperial gallons differ, so state which one a figure uses.',
+        },
+        {
+          caption: 'Cylinder volume at a fixed 10 cm radius',
+          columns: ['Dimensions', 'Volume', 'Capacity'],
+          rows: [
+            ['10 cm radius, 10 cm high', '3,141.59 cm³', '3.142 L'],
+            ['10 cm radius, 20 cm high', '6,283.19 cm³', '6.283 L'],
+            ['10 cm radius, 30 cm high', '9,424.78 cm³', '9.425 L'],
+          ],
+          note: 'Volume grows in proportion to height at a fixed radius, so doubling the height doubles the capacity. Doubling the radius would quadruple it.',
         },
       ],
       related: ['room-volume-calculator', 'volume-converter', 'density-calculator', 'aquarium-volume-calculator', 'scientific-calculator'],
     },
-    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-11-27', title: 'Volume Calculator - Cube, Sphere & Cylinder', description: 'Find the volume of a cube, rectangular prism, sphere, cylinder, cone, or pyramid from the dimensions you enter, with the formula and a worked example for each.' },
+    seo: { status: 'index', reviewStatus: 'reviewed', priority: 0.7, updatedAt: '2026-12-06', title: 'Volume Calculator - Cube, Sphere & Cylinder', description: 'Work out the volume of a cube, prism, sphere, cylinder or cone, with the formula, a worked example for each solid and cubic-to-liter conversions.' },
   },
   {
     id: 'density',

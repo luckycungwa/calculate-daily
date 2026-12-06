@@ -302,6 +302,38 @@ Checked against the live host, not the local build:
 - IndexNow re-submitted the deployed sitemap after the DNS fix: 336 URLs accepted (HTTP 200).
   The post-deploy workflow had run while the host was unreachable.
 
+## Cluster-page pass, 2026-12-06
+
+The pages carrying the most Search impressions were single-answer templates: one worked
+example, one small table, 430–590 words. They were rebuilt as **query-family pages** that
+answer every variant of the query on one URL, after the pattern that ranks for these terms
+(RapidTables answers four variants with two tables per page).
+
+Ten pages were rebuilt. Every number in every new table is computed at build time from the
+exact definition of the unit, not typed from memory:
+
+| Page | Before | After |
+| --- | --- | --- |
+| `meters-to-feet-calculator` | 480 w, 1 table | 1,038 w, 5 tables, 36 rows, 7 FAQs (m→ft, heights, m²→ft², ft+in→m) |
+| `grams-to-ounces-calculator` | 449 w, 1 table | 851 w, 4 tables, 29 rows (g→oz, oz→g, lb+oz→g) |
+| `inches-to-cm-calculator` | 457 w, 1 table | 905 w, 4 tables, 32 rows (in→cm, screen sizes, ft+in→cm) |
+| `mph-to-kph-calculator` | 584 w, 1 table | 907 w, 4 tables, 31 rows (mph→km/h, km/h→mph, pace per mile/km) |
+| `solid-volume-calculator` | 584 w, 1 table | 898 w, 3 tables (formula + worked example per solid, unit conversions, cylinder series) |
+| `miles-to-km-calculator` | 440 w, 1 table | 926 w, 5 tables, 35 rows (mi→km, km→mi, race distances, drive times) |
+| `km-to-miles-calculator` | 444 w, 1 table | 935 w, 5 tables, 39 rows (km→mi, mi→km, km/h→mph, L/100 km→mpg) |
+| `kg-to-lbs-calculator` | 472 w, 1 table | 1,006 w, 5 tables, 52 rows (kg→lb, lb→kg, body weight in stone, baggage) |
+| `gallons-to-liters-calculator` | 496 w, 1 table | 958 w, 6 tables, 44 rows (US gal→L, L→gal, US vs Imperial, fuel tanks, pools) |
+| `minutes-to-hours-calculator` | 564 w, 1 table | 944 w, 3 tables, 56 rows (h:m + decimal, 1–60 payroll chart, shifts) |
+
+Titles and descriptions were rewritten to lead with the exact factor, which is the answer
+the query is asking for. All ten are inside the 70–160 character description range and the
+70-character title limit including the ` | Total Calculation` suffix.
+
+Why this shape rather than more pages: the site already has 303 calculators against
+calculator.net's 222 sitemap URLs, so volume is not the constraint. The constraint is
+depth per URL and whether a page is the best answer to a whole query family. Consolidating
+a query family onto one strong URL is the change the November data asks for.
+
 ## Risk sweep, 2026-11-29
 
 A second pass looked specifically for claims that were false, tools that did not do what
