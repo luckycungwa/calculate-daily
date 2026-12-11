@@ -35,6 +35,8 @@ function buildSnippet(origin: string, slug: string, name: string): string {
 export const EmbedCard: React.FC<EmbedCardProps> = ({ slug, name }) => {
   const [origin, setOrigin] = useState('');
   const [copied, setCopied] = useState(false);
+  // Closed by default so the same embed copy is not part of every calculator page.
+  const [open, setOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -54,6 +56,14 @@ export const EmbedCard: React.FC<EmbedCardProps> = ({ slug, name }) => {
       toast('Clipboard is unavailable. Select the code and copy it manually.', 'warning');
     }
   };
+
+  if (!open) {
+    return (
+      <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)}>
+        <Code2 className="mr-1.5 h-3.5 w-3.5" /> Embed this calculator
+      </Button>
+    );
+  }
 
   return (
     <Card>
