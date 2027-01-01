@@ -97,6 +97,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/guides" className="inline-block py-1 hover:text-zinc-100">
+                  Calculation Guides
+                </Link>
+              </li>
+              <li>
                 <Link to="/widgets" className="inline-block py-1 hover:text-zinc-100">
                   Embed a Calculator
                 </Link>

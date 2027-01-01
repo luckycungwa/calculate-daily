@@ -12,6 +12,7 @@ import {
   Table2,
 } from 'lucide-react';
 import { ToolContent } from '../../types';
+import { GUIDE_LINKS_BY_CALCULATOR } from '../../data/guideLinks';
 import { getCalculatorLink } from '../../data/catalogLinks';
 import { getIcon } from './iconMap';
 import { Link } from '../../lib/router';
@@ -41,6 +42,8 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
     })
     .filter((c): c is { slug: string; name: string; iconName: string; shortDesc: string } => Boolean(c))
     .filter((c) => c.slug !== currentSlug);
+
+  const guides = GUIDE_LINKS_BY_CALCULATOR[currentSlug] ?? [];
 
   const workflow = (content.workflowLinks || [])
     .map((w) => ({ ...w, meta: getCalculatorLink(w.slug) }))
@@ -208,6 +211,32 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
               References identify the method or data behind this calculator. Where a standard or tariff changes, the
               current edition applies, and the assumptions stated above take precedence over a remembered figure.
             </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {guides.length > 0 && (
+        <Card>
+          <CardContent className="p-6 space-y-3">
+            <div className="flex items-center gap-2 text-primary dark:text-primary-tint">
+              <BookOpen className="w-4 h-4" />
+              <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">Read the Related Guide</h2>
+            </div>
+            <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Go beyond the result with practical explanations, assumptions and examples for this topic.
+            </p>
+            <ul className="space-y-2">
+              {guides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    to={`/guides/${guide.slug}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline dark:text-primary-tint"
+                  >
+                    {guide.name} <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </CardContent>
         </Card>
       )}
