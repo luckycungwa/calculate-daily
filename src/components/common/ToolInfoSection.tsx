@@ -12,7 +12,7 @@ import {
   Table2,
 } from 'lucide-react';
 import { CalculatorCategory, ToolContent } from '../../types';
-import { getGuidesByCategory } from '../../data/guides';
+import { GUIDE_LINKS_BY_CATEGORY } from '../../data/guideLinks';
 import { getCalculatorLink } from '../../data/catalogLinks';
 import { getIcon } from './iconMap';
 import { Link } from '../../lib/router';
@@ -45,9 +45,7 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
     .filter((c): c is { slug: string; name: string; iconName: string; shortDesc: string } => Boolean(c))
     .filter((c) => c.slug !== currentSlug);
 
-  const guides = getGuidesByCategory(category)
-    .filter((guide) => guide.seo?.status === 'index' && guide.seo?.reviewStatus === 'reviewed')
-    .slice(0, 2);
+  const guides = (GUIDE_LINKS_BY_CATEGORY[category] ?? []).slice(0, 2);
 
   const workflow = (content.workflowLinks || [])
     .map((w) => ({ ...w, meta: getCalculatorLink(w.slug) }))
