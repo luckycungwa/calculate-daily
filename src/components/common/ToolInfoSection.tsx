@@ -11,8 +11,8 @@ import {
   FileText,
   Table2,
 } from 'lucide-react';
-import { CalculatorCategory, ToolContent } from '../../types';
-import { GUIDE_LINKS_BY_CATEGORY } from '../../data/guideLinks';
+import { ToolContent } from '../../types';
+import { GUIDE_LINKS_BY_CALCULATOR } from '../../data/guideLinks';
 import { getCalculatorLink } from '../../data/catalogLinks';
 import { getIcon } from './iconMap';
 import { Link } from '../../lib/router';
@@ -27,7 +27,6 @@ interface ToolInfoSectionProps {
   converter?: { unitGroup: string; from: string; to: string };
   /** ISO date of the last real content change, shown in the review byline. */
   updatedAt?: string;
-  category: CalculatorCategory;
 }
 
 export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
@@ -35,7 +34,6 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
   currentSlug,
   converter,
   updatedAt,
-  category,
 }) => {
   const related = (content.related || [])
     .map((slug) => {
@@ -45,7 +43,7 @@ export const ToolInfoSection: React.FC<ToolInfoSectionProps> = ({
     .filter((c): c is { slug: string; name: string; iconName: string; shortDesc: string } => Boolean(c))
     .filter((c) => c.slug !== currentSlug);
 
-  const guides = (GUIDE_LINKS_BY_CATEGORY[category] ?? []).slice(0, 2);
+  const guides = GUIDE_LINKS_BY_CALCULATOR[currentSlug] ?? [];
 
   const workflow = (content.workflowLinks || [])
     .map((w) => ({ ...w, meta: getCalculatorLink(w.slug) }))
