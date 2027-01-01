@@ -58,9 +58,9 @@ export const HomePage: React.FC = () => {
           </div>
 
           <h1 className="font-display-heading text-4xl font-bold leading-[1.05] text-zinc-950 dark:text-zinc-50 sm:text-6xl">
-            Make the numbers
+            Online calculators for real-world decisions.
             <br />
-            <span className="text-brand">make sense.</span>
+            <span className="text-brand">Make numbers make sense.</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
