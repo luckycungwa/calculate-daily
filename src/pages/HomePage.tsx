@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, ArrowRight, Target, Layers, ShieldCheck, BookOpen, Sigma } from 'lucide-react';
+import { Search, ArrowRight, Target, Layers, ShieldCheck, BookOpen, Sigma, Ruler } from 'lucide-react';
 import {
   HOME_CALCULATOR_COUNT,
   HOME_FEATURED,
