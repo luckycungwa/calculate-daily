@@ -70,7 +70,13 @@ export const GUIDE_LINKS_BY_CALCULATOR: Record<
   'running-pace-calculator': [
     { slug: 'running-pace-training-zones-guide', name: 'Running Pace, Heart Rate Zones, and Training Plans' },
   ],
-  'date-planning-calculator': [
+  'date-difference-calculator': [
+    { slug: 'date-planning-countdown-guide', name: 'Date Planning, Countdowns, and Work Hour Calculations' },
+  ],
+  'days-until-calculator': [
+    { slug: 'date-planning-countdown-guide', name: 'Date Planning, Countdowns, and Work Hour Calculations' },
+  ],
+  'work-hours-calculator': [
     { slug: 'date-planning-countdown-guide', name: 'Date Planning, Countdowns, and Work Hour Calculations' },
   ],
 };
